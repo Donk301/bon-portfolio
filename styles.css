@@ -803,7 +803,7 @@ button {
   background: transparent;
   text-align: left;
   cursor: pointer;
-  opacity: 0.42;
+  opacity: 0.72;
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
 }
 
@@ -1594,6 +1594,12 @@ button {
   display: inline-flex;
   align-items: baseline;
   gap: 14px;
+  transition: transform 0.16s var(--ease), opacity 0.16s var(--ease);
+}
+
+.udl-modal-back:active {
+  transform: scale(0.97);
+  opacity: 0.72;
 }
 
 .udl-modal-meta {
@@ -2702,7 +2708,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.06em;
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
+  transition: transform 0.32s var(--ease), box-shadow 0.32s ease;
   cursor: pointer;
 }
 
@@ -3175,7 +3181,7 @@ button {
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.24s var(--ease), background 0.22s ease, border-color 0.22s ease;
 }
 
 .stage-honk .honk-tab:hover {
@@ -3287,7 +3293,7 @@ button {
   opacity: 0;
   transform: translateY(16px) scale(0.97);
   pointer-events: none;
-  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s var(--ease);
 }
 
 .stage-honk .honk-scene.is-active {
@@ -3386,7 +3392,7 @@ button {
   background: #ffffff;
   color: #3f3f46;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .hui-chip.is-on {
@@ -3411,7 +3417,7 @@ button {
   color: #ffffff;
   background: #4f46e5;
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+  transition: transform 0.2s var(--ease), opacity 0.2s ease;
 }
 
 .hui-btn-demo:active {
@@ -3433,7 +3439,7 @@ button {
   align-items: center;
   justify-content: center;
   color: #3f3f46;
-  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.22s var(--ease), opacity 0.22s var(--ease), background-color 0.22s var(--ease), border-color 0.22s var(--ease), color 0.22s var(--ease);
   cursor: pointer;
 }
 
@@ -3614,7 +3620,7 @@ button {
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.32s var(--ease);
 }
 
 .ss-toggle.is-on i {
@@ -3727,7 +3733,7 @@ button {
   padding: 13px 28px;
   box-shadow: 0 10px 24px rgba(59, 130, 246, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   cursor: pointer;
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+  transition: transform 0.22s var(--ease), box-shadow 0.22s ease;
 }
 
 .ss-cta-btn:hover {
@@ -3772,7 +3778,7 @@ button {
   justify-content: center;
   color: #ffffff;
   font-size: 11px;
-  transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.24s var(--ease), opacity 0.24s var(--ease), background-color 0.24s var(--ease), border-color 0.24s var(--ease), color 0.24s var(--ease);
 }
 
 .ss-check-item.is-done .ss-check-dot {
@@ -3926,7 +3932,7 @@ button {
   font-weight: 600;
   box-shadow: 0 5px 0 rgba(135, 32, 12, 0.35), 0 8px 16px rgba(0, 0, 0, 0.12);
   cursor: pointer;
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s ease;
 }
 
 .ss-keycap:hover {
@@ -4059,7 +4065,7 @@ button {
   font-weight: 500;
   color: #52525b;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .wb-view-btn.is-active {
@@ -4185,7 +4191,7 @@ button {
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .wb-preset-btn:hover {
@@ -4265,7 +4271,7 @@ button {
   flex-direction: column;
   gap: 14px;
   flex: 1;
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .wb-preview.is-dark .wb-canvas-card {
@@ -4348,7 +4354,7 @@ button {
   gap: 8px;
   cursor: pointer;
   background: #fafafa;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .wb-icon-tile:hover,
@@ -4790,7 +4796,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   border-radius: 50%;
   background: var(--accent-editorial);
   transform: translateY(-50%) scale(0);
-  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.26s var(--ease);
 }
 
 .works-group-btn:hover {
@@ -5059,7 +5065,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
 
 /* 5. Floating Glass Dock Apple-Spring Micro-Lift */
 .dock-tile {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, color 0.22s ease;
+  transition: transform 0.3s var(--ease), background 0.22s ease, color 0.22s ease;
 }
 
 @media (hover: hover) {
@@ -5269,7 +5275,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
+  transition: transform 0.18s var(--ease), background 0.18s ease;
 }
 
 .soia-btn-pill:active {
@@ -5328,7 +5334,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   height: 16px;
   border-radius: 50%;
   background: #ffffff;
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.28s var(--ease);
 }
 
 .soia-mini-switch.is-on i {
@@ -5408,7 +5414,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   font-family: var(--font-mono);
   font-size: 12px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .soia-skill-pill:hover,
@@ -5510,7 +5516,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   padding: 6px 14px;
   font-size: 12.5px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .soia-git-tab.is-active {
@@ -5725,7 +5731,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease;
+  transition: transform 0.28s var(--ease), background 0.22s ease;
 }
 
 .soia-vs-item:hover .soia-pin {
@@ -5945,7 +5951,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   display: flex;
   flex-direction: column;
   gap: 3px;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .soia-wb-sess strong {
@@ -6083,7 +6089,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: all 0.28s ease;
+  transition: transform 0.28s ease, opacity 0.28s ease, background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
 }
 
 .hs-sim-page.is-dark {
@@ -6133,7 +6139,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: height 0.25s ease, font-size 0.25s ease;
+  transition: transform 0.22s var(--ease), opacity 0.22s var(--ease), background-color 0.22s var(--ease);
 }
 
 .hs-sim-page.is-elder .hs-sim-cta { height: 52px; font-size: 16px; }
@@ -6159,7 +6165,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   color: #ffffff;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 /* Rejected vs Shipped Voice Comparison */
@@ -6507,7 +6513,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
 
 .bon-char {
   display: inline-block;
-  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.24s ease;
+  transition: transform 0.36s var(--ease), color 0.24s ease;
   will-change: transform;
 }
 
@@ -6517,7 +6523,7 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   margin-left: 0.015em;
   transform-origin: center bottom;
   animation: bonDotBreath 3.6s ease-in-out infinite;
-  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.38s var(--ease);
   will-change: transform, opacity;
 }
 
@@ -6532,10 +6538,10 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   }
 }
 
-#heroBon.is-wave .bon-char:nth-child(1) { animation: bonCharWave 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) 0s; }
-#heroBon.is-wave .bon-char:nth-child(2) { animation: bonCharWave 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) 0.06s; }
-#heroBon.is-wave .bon-char:nth-child(3) { animation: bonCharWave 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s; }
-#heroBon.is-wave .bon-dot { animation: bonCharWave 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s; }
+#heroBon.is-wave .bon-char:nth-child(1) { animation: bonCharWave 0.56s var(--ease) 0s; }
+#heroBon.is-wave .bon-char:nth-child(2) { animation: bonCharWave 0.56s var(--ease) 0.06s; }
+#heroBon.is-wave .bon-char:nth-child(3) { animation: bonCharWave 0.56s var(--ease) 0.12s; }
+#heroBon.is-wave .bon-dot { animation: bonCharWave 0.56s var(--ease) 0.18s; }
 
 @keyframes bonDotBreath {
   0%, 100% { opacity: 0.72; transform: scale(0.94); }
@@ -6557,7 +6563,9 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
 
   .reveal-hero,
   .reveal {
+    animation: none !important;
     transform: none !important;
+    opacity: 1 !important;
     transition: opacity 0.16s ease !important;
   }
 }
