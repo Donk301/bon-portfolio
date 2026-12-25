@@ -173,52 +173,32 @@ function initHeroCanvas() {
 
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     const rgb = isDark ? '230, 234, 242' : '28, 28, 32';
-    const pullR = 170;
 
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-
-      // Independent organic drift + gentle unpredictable wander
-      p.x += p.vx + Math.sin(t * p.wanderSpeed + p.wanderPhase) * 0.14 * p.depth;
-      p.y += p.vy + Math.cos(t * p.wanderSpeed * 0.85 + p.wanderPhase) * 0.12 * p.depth;
-
-      // Wrap seamlessly around viewport margins
-      if (p.x < -12) p.x = w + 12;
-      if (p.x > w + 12) p.x = -12;
-      if (p.y < -12) p.y = h * 0.86;
-      if (p.y > h * 0.88) p.y = -12;
-
-      // Soft cursor repulsion with smooth spring return
-      let targetOx = 0;
-      let targetOy = 0;
-      let boost = 0;
-      if (pointerIn) {
-        const dx = p.x - mouseX;
-        const dy = p.y - mouseY;
-        const dist = Math.hypot(dx, dy);
-        if (dist < pullR && dist > 0.001) {
-          const force = (1 - dist / pullR) ** 2;
-          targetOx = (dx / dist) * force * 24 * p.depth;
-          targetOy = (dy / dist) * force * 24 * p.depth;
-          boost = force;
+    // Architectural hairline crosshair coordinate field (replaces generic particle snow)
+    ctx.lineWidth = 1;
+    const step = 96;
+    for (let gx = step; gx < w; gx += step) {
+      for (let gy = step; gy < h * 0.86; gy += step) {
+        let distBoost = 0;
+        if (pointerIn) {
+          const d = Math.hypot(gx - mouseX, gy - mouseY);
+          if (d < 220) distBoost = (1 - d / 220) ** 2;
         }
+        const arm = 3.5 + distBoost * 5.5;
+        if (distBoost > 0.05) {
+          ctx.strokeStyle = isDark
+            ? `rgba(52, 211, 153, ${(0.08 + distBoost * 0.34).toFixed(3)})`
+            : `rgba(22, 121, 75, ${(0.08 + distBoost * 0.32).toFixed(3)})`;
+        } else {
+          ctx.strokeStyle = `rgba(${rgb}, 0.055)`;
+        }
+        ctx.beginPath();
+        ctx.moveTo(gx - arm, gy);
+        ctx.lineTo(gx + arm, gy);
+        ctx.moveTo(gx, gy - arm);
+        ctx.lineTo(gx, gy + arm);
+        ctx.stroke();
       }
-      p.ox += (targetOx - p.ox) * 0.08;
-      p.oy += (targetOy - p.oy) * 0.08;
-
-      const drawX = p.x + p.ox;
-      const drawY = p.y + p.oy;
-
-      // Soft bottom & edge fade so dots never clash with Bon typography
-      const bottomFade = Math.max(0, Math.min(1, (h * 0.84 - drawY) / (h * 0.24)));
-      const breath = 0.65 + 0.35 * Math.sin(t * p.twinkleSpeed + p.twinklePhase);
-      const alpha = (p.baseAlpha * breath + boost * 0.16) * bottomFade;
-      if (alpha <= 0.004) continue;
-
-      ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(drawX, drawY, p.r + boost * 0.55, 0, Math.PI * 2);
-      ctx.fill();
     }
 
     requestAnimationFrame(render);
@@ -271,6 +251,74 @@ function renderHero() {
     <span class="hero-role-domains">${roleDomains}</span>
   `;
   $('#heroHeadline').textContent = loc(profile.heroHeadline);
+  initHeroApertureStage();
+}
+
+let heroApertureTimer = null;
+function initHeroApertureStage() {
+  const stage = $('#heroApertureStage');
+  if (!stage) return;
+  const featuredIds = ['hongsong-ai-design-system', 'hongsong-campaigns', 'blade-of-blood', 'hongsong-xuetang'];
+  const featured = featuredIds
+    .map((id) => PORTFOLIO_DATA.projects.find((p) => p.id === id))
+    .filter((p) => p && p.cover);
+  if (!featured.length) return;
+
+  let idx = 0;
+  stage.innerHTML = `
+    <button type="button" class="aperture-frame" id="apertureOpenBtn" aria-label="查看精选代表作">
+      <div class="aperture-media">
+        <img id="apertureImg" src="${featured[0].cover}" alt="${loc(featured[0].title)}" decoding="async" />
+      </div>
+      <div class="aperture-meta">
+        <span class="aperture-title" id="apertureTitle">${loc(featured[0].title)}</span>
+        <span class="aperture-idx mono" id="apertureIdx">01 / 0${featured.length}</span>
+      </div>
+      <div class="aperture-bars" aria-hidden="true">
+        ${featured.map((_, i) => `<span class="aperture-bar ${i === 0 ? 'is-active' : ''}" data-ap-bar="${i}"></span>`).join('')}
+      </div>
+    </button>
+  `;
+
+  const btn = $('#apertureOpenBtn');
+  const img = $('#apertureImg');
+  const titleEl = $('#apertureTitle');
+  const idxEl = $('#apertureIdx');
+  const bars = Array.from(stage.querySelectorAll('[data-ap-bar]'));
+
+  const show = (nextIdx) => {
+    idx = (nextIdx + featured.length) % featured.length;
+    const proj = featured[idx];
+    img.classList.add('is-swapping');
+    setTimeout(() => {
+      img.src = proj.cover;
+      img.alt = loc(proj.title);
+      titleEl.textContent = loc(proj.title);
+      idxEl.textContent = `0${idx + 1} / 0${featured.length}`;
+      bars.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+      img.classList.remove('is-swapping');
+    }, 140);
+  };
+
+  btn.addEventListener('click', () => openModal(featured[idx].id));
+
+  // Subtle physical 3D tilt on desktop pointer
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    btn.addEventListener('pointermove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -7;
+      const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 9;
+      btn.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = '';
+    });
+  }
+
+  clearInterval(heroApertureTimer);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroApertureTimer = setInterval(() => show(idx + 1), 4600);
+  }
 }
 
 function renderWorkPlate(p, isBanner = false) {
@@ -297,34 +345,44 @@ function renderWorks() {
   const projectMap = new Map(PORTFOLIO_DATA.projects.map((p) => [p.id, p]));
 
   if (indexRoot && groups.length) {
+    // Filter out unfinished placeholder groups (e.g. "待上传") for museum-grade completeness
+    const visibleGroups = groups
+      .map((g) => ({
+        ...g,
+        items: (g.items || []).filter((item) => {
+          const proj = projectMap.get(item.projectId);
+          return proj && !proj.hiddenInGrid && !(item.badge && /待上传|Coming/i.test(loc(item.badge)));
+        }),
+      }))
+      .filter((g) => g.items.length > 0);
+
+    const firstProjId = visibleGroups[0]?.items[0]?.projectId || 'hongsong-ai-design-system';
+    const firstProj = projectMap.get(firstProjId) || PORTFOLIO_DATA.projects[0];
+
     const renderGroup = (g) => `
       <div class="works-group">
         <header class="works-group-head">
-          <span class="works-group-num mono">${g.index}</span>
           <h3 class="works-group-title">${loc(g.title)}</h3>
-          <span class="works-group-count mono">${lang === 'zh' ? `${g.items.length} 项` : `${g.items.length} works`}</span>
-          <span class="works-group-sub">${g.subtitle}</span>
         </header>
         <ul class="works-group-list">
           ${g.items
-            .map(
-              (item) => `
+            .map((item) => {
+              const proj = projectMap.get(item.projectId);
+              const isFirst = item.projectId === firstProjId;
+              return `
             <li class="works-group-item">
-              <button type="button" class="works-group-btn" data-open-work="${item.projectId}">
-                <span>
-                  ${loc(item.title)}
-                  ${item.badge ? `<span class="works-group-badge mono">${loc(item.badge)}</span>` : ''}
+              <button type="button" class="works-group-btn ${isFirst ? 'is-active' : ''}" data-open-work="${item.projectId}">
+                ${proj?.cover ? `<img class="works-mobile-thumb" src="${proj.cover}" alt="${loc(item.title)}" loading="lazy" decoding="async" />` : ''}
+                <span class="works-item-copy">
+                  <span class="works-item-title">${loc(item.title)}</span>
+                  ${proj?.year ? `<span class="works-item-year mono">${proj.year}</span>` : ''}
                 </span>
-                <span class="works-group-arrow" aria-hidden="true">↗</span>
               </button>
-            </li>`
-            )
+            </li>`;
+            })
             .join('')}
         </ul>
       </div>`;
-
-    const leftGroups = groups.filter((g) => g.column === 'left');
-    const rightGroups = groups.filter((g) => g.column === 'right');
 
     indexRoot.innerHTML = `
       <div class="works-index-intro">
@@ -332,32 +390,55 @@ function renderWorks() {
           <span class="works-index-kicker mono">01 / WORKS</span>
           <h2 class="works-index-heading" data-i18n="works.statement">${t('works.statement')}</h2>
         </div>
-        <div class="works-index-preview" id="worksIndexPreview" aria-hidden="true"></div>
+        <button type="button" class="works-index-preview is-visible" id="worksIndexPreview" data-active-work="${firstProj.id}" aria-label="打开当前预览作品">
+          <div class="works-preview-frame">
+            <img id="worksPreviewImg" src="${firstProj.cover}" alt="${loc(firstProj.title)}" decoding="async" />
+          </div>
+          <div class="works-preview-caption">
+            <span class="works-preview-title" id="worksPreviewTitle">${loc(firstProj.title)}</span>
+            <span class="works-preview-cta mono" id="worksPreviewYear">${firstProj.year || ''} · ${lang === 'zh' ? '查看案例' : 'View Case'}</span>
+          </div>
+        </button>
       </div>
 
       <div class="works-index-right">
-        <div class="works-index-columns">
-          <div class="works-index-stack">${leftGroups.map(renderGroup).join('')}</div>
-          <div class="works-index-stack">${rightGroups.map(renderGroup).join('')}</div>
-        </div>
+        <div class="works-index-stack">${visibleGroups.map(renderGroup).join('')}</div>
       </div>`;
 
     const previewBox = $('#worksIndexPreview');
-    indexRoot.querySelectorAll('[data-open-work]').forEach((btn) => {
+    const previewImg = $('#worksPreviewImg');
+    const previewTitle = $('#worksPreviewTitle');
+    const previewYear = $('#worksPreviewYear');
+    const allBtns = Array.from(indexRoot.querySelectorAll('[data-open-work]'));
+
+    const activatePreview = (pid) => {
+      const proj = projectMap.get(pid);
+      if (!proj || !previewBox) return;
+      allBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-open-work') === pid));
+      if (previewBox.getAttribute('data-active-work') === pid) return;
+      previewBox.setAttribute('data-active-work', pid);
+      if (proj.cover && previewImg) {
+        previewImg.classList.add('is-swapping');
+        setTimeout(() => {
+          previewImg.src = proj.cover;
+          previewImg.alt = loc(proj.title);
+          if (previewTitle) previewTitle.textContent = loc(proj.title);
+          if (previewYear) previewYear.textContent = `${proj.year || ''} · ${lang === 'zh' ? '查看案例' : 'View Case'}`;
+          previewImg.classList.remove('is-swapping');
+        }, 120);
+      }
+    };
+
+    previewBox?.addEventListener('click', () => {
+      const pid = previewBox.getAttribute('data-active-work');
+      if (pid) openModal(pid);
+    });
+
+    allBtns.forEach((btn) => {
       const pid = btn.getAttribute('data-open-work');
       btn.addEventListener('click', () => openModal(pid));
-      btn.addEventListener('mouseenter', () => {
-        const proj = projectMap.get(pid);
-        if (previewBox && proj?.cover) {
-          previewBox.innerHTML = `<img src="${proj.cover}" alt="${loc(proj.title)}" />`;
-          previewBox.classList.add('is-visible');
-        } else if (previewBox) {
-          previewBox.classList.remove('is-visible');
-        }
-      });
-    });
-    indexRoot.addEventListener('mouseleave', () => {
-      previewBox?.classList.remove('is-visible');
+      btn.addEventListener('mouseenter', () => activatePreview(pid));
+      btn.addEventListener('focus', () => activatePreview(pid));
     });
   }
 
