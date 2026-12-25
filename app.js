@@ -2513,16 +2513,9 @@ function observeReveals() {
         }
       });
     },
-    { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
+    { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
   );
-  $$('.reveal:not(.is-visible)').forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 80) {
-      el.classList.add('is-visible');
-    } else {
-      revealObserver.observe(el);
-    }
-  });
+  $$('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
 }
 
 function setupScrollSpy() {
