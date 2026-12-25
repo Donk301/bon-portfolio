@@ -6760,11 +6760,11 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   transform: rotate(18deg) scale(1.06);
 }
 
-/* Hero Upper-Right Tactile Film Aperture Stage */
+/* Restore clean bottom-anchored monumental Hero */
 .hero-inner {
-  justify-content: space-between;
-  padding-top: calc(var(--nav-h) + clamp(36px, 5vh, 64px));
-  padding-bottom: clamp(120px, 14vh, 156px);
+  justify-content: flex-end;
+  padding-top: calc(var(--nav-h) + 64px);
+  padding-bottom: clamp(136px, 17vh, 176px);
 }
 
 .hero-aperture-row {
@@ -6894,21 +6894,20 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   height: auto !important;
   min-height: 0 !important;
   aspect-ratio: auto !important;
-  padding: 12px 12px 14px !important;
-  border-radius: 18px !important;
-  background: var(--surface) !important;
-  border: 1px solid var(--line-strong) !important;
-  box-shadow: 0 22px 50px -24px rgba(22, 22, 24, 0.14) !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   opacity: 1 !important;
   transform: none !important;
   pointer-events: auto !important;
   text-align: left;
   overflow: visible !important;
-  transition: border-color 0.25s ease, transform 0.3s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 
 .works-index-preview:hover {
-  border-color: var(--accent-editorial, #16794b);
   transform: translateY(-2px) !important;
 }
 
@@ -6916,9 +6915,10 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   width: 100% !important;
   aspect-ratio: 16 / 10 !important;
   height: auto !important;
-  border-radius: 11px;
+  border-radius: 10px;
   overflow: hidden;
   background: var(--bg-alt);
+  border: 1px solid var(--line);
 }
 
 .works-preview-frame img {
