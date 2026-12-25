@@ -44,7 +44,7 @@ export const PORTFOLIO_DATA = {
         zh: '面向退休人群的兴趣直播与交流平台，上线 16 个月累计用户 1180 万，日活突破 21.8 万。',
         en: 'Interest-based live learning platform reaching 11.8M total users and 218K DAU within 16 months.',
       },
-      cover: '',
+      cover: 'assets/real/hongsong-ui.jpg',
       placeholderTone: '#EAE6DF',
       placeholderInk: '#1A1918',
       client: { zh: '北京红松在线科技有限公司', en: 'Hongsong Online Technology' },
