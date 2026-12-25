@@ -7353,3 +7353,406 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   V120 · Titanium iPhone Duo Live Interactive Showcase Stage
+   ========================================================================== */
+.duo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.duo-title {
+  display: inline-block;
+  margin: 0 0 0 12px;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.duo-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+}
+
+.duo-tab {
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.duo-tab.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.duo-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px);
+  border-radius: 24px;
+  background:
+    radial-gradient(520px 320px at 72% 40%, rgba(22, 121, 75, 0.09), transparent 72%),
+    var(--bg-alt);
+  border: 1px solid var(--line);
+}
+
+.iphone-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.iphone-label {
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+.iphone-label.is-bad { color: #c9352b; }
+.iphone-label.is-good { color: var(--accent-editorial, #16794b); }
+
+/* Brushed Titanium iPhone Pro Hardware Shell */
+.iphone-frame {
+  width: min(286px, 100%);
+  padding: 8px;
+  border-radius: 44px;
+  background: linear-gradient(145deg, #434348 0%, #1c1c1f 48%, #343439 100%);
+  box-shadow:
+    0 32px 64px -20px rgba(0, 0, 0, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.6);
+  transition: transform 0.45s var(--ease);
+}
+
+.iphone-frame.is-left {
+  transform: perspective(1000px) rotateY(4deg);
+}
+
+.iphone-frame.is-right {
+  transform: perspective(1000px) rotateY(-4deg);
+}
+
+.iphone-frame:hover {
+  transform: perspective(1000px) rotateY(0deg) translateY(-4px);
+}
+
+.iphone-bezel {
+  position: relative;
+  height: 492px;
+  border-radius: 36px;
+  background: #f7f7f8;
+  color: #161618;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #0e0e10;
+}
+
+.iphone-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82px;
+  height: 22px;
+  border-radius: 99px;
+  background: #0a0a0c;
+  z-index: 4;
+}
+
+.iphone-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 22px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #161618;
+}
+
+.iphone-screen {
+  flex: 1;
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.iphone-home-bar {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(22, 22, 24, 0.26);
+}
+
+.ip-app {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.ip-nav {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #161618;
+  padding-top: 6px;
+}
+
+.ip-search {
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid rgba(22, 22, 24, 0.1);
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ip-search.is-err { border-color: rgba(201, 53, 43, 0.45); }
+.ip-search.is-ok { border-color: rgba(22, 121, 75, 0.5); }
+
+.ip-voice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 9px;
+  border-radius: 99px;
+  background: #16794b;
+  flex-shrink: 0;
+}
+
+.ip-bar {
+  width: 3px;
+  height: 10px;
+  border-radius: 2px;
+  background: #ffffff;
+  animation: ipWave 0.7s ease-in-out infinite alternate;
+}
+.ip-bar:nth-child(2) { animation-delay: 0.16s; height: 14px; }
+.ip-bar:nth-child(3) { animation-delay: 0.32s; height: 8px; }
+
+@keyframes ipWave {
+  from { transform: scaleY(0.45); }
+  to { transform: scaleY(1.15); }
+}
+
+.ip-toast-err {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(201, 53, 43, 0.1);
+  color: #b42318;
+  font-size: 11.5px;
+  transition: opacity 0.25s ease;
+}
+
+.ip-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #71717a;
+  font-size: 12.5px;
+}
+
+.ip-empty-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(201, 53, 43, 0.12);
+  color: #c9352b;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.ip-result-card,
+.ip-clean-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(22, 22, 24, 0.08);
+  box-shadow: 0 12px 28px -16px rgba(22, 22, 24, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ip-result-card {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.38s var(--ease), transform 0.38s var(--ease);
+}
+
+.ip-result-card.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ip-tag {
+  font-size: 11px;
+  color: #16794b;
+  font-weight: 600;
+}
+
+.ip-card-h,
+.ip-clean-h {
+  font-size: 17px;
+  font-weight: 700;
+  color: #161618;
+  line-height: 1.3;
+}
+
+.ip-clean-sub {
+  font-size: 13px;
+  color: #52525b;
+  line-height: 1.5;
+}
+
+.ip-card-cta {
+  margin-top: 6px;
+  height: 44px;
+  border-radius: 12px;
+  background: #16794b;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+
+.ip-card-cta.is-tall {
+  height: 52px;
+  font-size: 15px;
+}
+
+.ip-clutter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ip-clutter-tags span {
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.ip-clutter-card,
+.ip-tiny-card {
+  padding: 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(201, 53, 43, 0.25);
+}
+
+.ip-clutter-h {
+  font-size: 13px;
+  font-weight: 600;
+  color: #27272a;
+}
+
+.ip-clutter-sub {
+  font-size: 11px;
+  color: #71717a;
+  margin: 6px 0 10px;
+}
+
+.ip-clutter-btns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.ip-clutter-btns span {
+  padding: 6px 2px;
+  border-radius: 6px;
+  background: #f4f4f5;
+  color: #3f3f46;
+}
+
+.ip-clutter-btns span.hot {
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ip-ruler-bad,
+.ip-ruler-ok {
+  margin-top: auto;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.ip-ruler-bad { background: rgba(201, 53, 43, 0.1); color: #b42318; }
+.ip-ruler-ok { background: rgba(22, 121, 75, 0.12); color: #16794b; font-weight: 600; }
+
+/* Minimal 3-Metric Outcome Row */
+.duo-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.duo-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.duo-metric strong {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.duo-metric span {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 760px) {
+  .duo-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .iphone-frame.is-left,
+  .iphone-frame.is-right {
+    transform: none;
+  }
+
+  .duo-metrics {
+    grid-template-columns: 1fr;
+  }
+}
