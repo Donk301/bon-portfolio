@@ -2112,16 +2112,16 @@ button {
     font-size: 12.5px;
   }
 
-  /* Balanced Mobile Hero */
+  /* Full-Screen Immersive Mobile Hero */
   .hero {
-    min-height: 72svh;
+    min-height: 94svh;
   }
 
   .hero-inner {
-    min-height: 72svh;
-    justify-content: center;
+    min-height: 94svh;
+    justify-content: flex-end;
     padding-top: calc(var(--nav-h) + 48px);
-    padding-bottom: 48px;
+    padding-bottom: calc(132px + env(safe-area-inset-bottom));
   }
 
   .hero-grid {
@@ -7027,21 +7027,34 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
     align-items: center !important;
     justify-content: center !important;
     width: auto !important;
-    min-width: 58px !important;
+    min-width: 60px !important;
     height: auto !important;
-    gap: 3px !important;
+    gap: 4px !important;
     padding: 7px 10px !important;
   }
 
   .glass-dock .dock-icon {
     position: static !important;
-    width: 18px !important;
-    height: 18px !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    opacity: 0.92 !important;
+    width: 19px !important;
+    height: 19px !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+
+  .glass-dock .dock-icon svg {
+    width: 19px !important;
+    height: 19px !important;
   }
 
   .glass-dock .dock-label {
     display: block !important;
     position: static !important;
+    left: auto !important;
+    top: auto !important;
     opacity: 0.88 !important;
     transform: none !important;
     font-size: 11px !important;
