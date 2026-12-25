@@ -2910,106 +2910,6 @@ initTheme();
 renderAll();
 runIntroCurtain();
 bindEvents();
-function initMosaicCursor() {
-  const canvas = $('#mosaicCursor');
-  if (!canvas) return;
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (reduced || !finePointer) return;
-
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  const CELL = 8; // 8px crisp mosaic pixel grid
-  const cells = new Map(); // key "gx,gy" -> { gx, gy, life, maxLife, alpha }
-  let rafId = null;
-  let lastGx = null;
-  let lastGy = null;
-
-  const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(window.innerWidth * dpr);
-    canvas.height = Math.floor(window.innerHeight * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-
-  const spawn = (gx, gy, alpha = 0.24, maxLife = 340) => {
-    const key = `${gx},${gy}`;
-    cells.set(key, { gx, gy, born: performance.now(), maxLife, alpha });
-  };
-
-  const render = (now) => {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const baseRgb = isDark ? '236, 236, 240' : '24, 24, 28';
-
-    for (const [key, c] of cells.entries()) {
-      const age = now - c.born;
-      if (age >= c.maxLife) {
-        cells.delete(key);
-        continue;
-      }
-      const p = 1 - age / c.maxLife;
-      // Stepped pixel fade for crisp mosaic feel
-      const stepped = Math.ceil(p * 4) / 4;
-      ctx.fillStyle = `rgba(${baseRgb}, ${(c.alpha * stepped).toFixed(3)})`;
-      ctx.fillRect(c.gx * CELL, c.gy * CELL, CELL - 1, CELL - 1);
-    }
-
-    if (cells.size > 0) {
-      rafId = requestAnimationFrame(render);
-    } else {
-      rafId = null;
-    }
-  };
-
-  const kick = () => {
-    if (!rafId) rafId = requestAnimationFrame(render);
-  };
-
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const gx = Math.floor(e.clientX / CELL);
-      const gy = Math.floor(e.clientY / CELL);
-
-      if (gx === lastGx && gy === lastGy) return;
-
-      // Interpolate cells between previous and current grid pos for silky trail
-      if (lastGx !== null && lastGy !== null) {
-        const dx = gx - lastGx;
-        const dy = gy - lastGy;
-        const steps = Math.min(8, Math.max(Math.abs(dx), Math.abs(dy)));
-        for (let i = 1; i <= steps; i++) {
-          const ix = Math.round(lastGx + (dx * i) / steps);
-          const iy = Math.round(lastGy + (dy * i) / steps);
-          spawn(ix, iy, 0.22, 320);
-          // Subtle 1-bit dither neighbor on fast moves
-          if (steps >= 3 && Math.random() < 0.42) {
-            const ox = Math.random() < 0.5 ? -1 : 1;
-            const oy = Math.random() < 0.5 ? -1 : 1;
-            spawn(ix + ox, iy + oy, 0.12, 220);
-          }
-        }
-      } else {
-        spawn(gx, gy, 0.24, 340);
-      }
-
-      lastGx = gx;
-      lastGy = gy;
-      kick();
-    },
-    { passive: true }
-  );
-
-  window.addEventListener('pointerleave', () => {
-    lastGx = null;
-    lastGy = null;
-  });
-}
 
 const heroBon = $('#heroBon');
 if (heroBon) {
@@ -3023,7 +2923,6 @@ if (heroBon) {
 }
 
 initHeroCanvas();
-initMosaicCursor();
 initMagnetics();
 initSketchbookTilt();
 initDeepLink();

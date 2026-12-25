@@ -6483,25 +6483,6 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
 
 
 /* ==========================================================================
-   Architectural Grey Mosaic Cursor Trail Canvas (Desktop Mouse Only, v101)
-   ========================================================================== */
-.mosaic-cursor-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9000;
-}
-
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce), print {
-  .mosaic-cursor-canvas {
-    display: none !important;
-  }
-}
-
-
-/* ==========================================================================
    Hero "Bon." Swiss Kinetic Typography & Signature Emerald Period (v102)
    ========================================================================== */
 #heroBon {
