@@ -1,0 +1,3026 @@
+import { PORTFOLIO_DATA } from './data/portfolio.js?v=112';
+import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=100';
+
+const UI = {
+  zh: {
+    'nav.works': '作品',
+    'nav.experience': '经历',
+    'nav.about': '关于',
+    'nav.contact': '联系',
+    'hero.viewWorks': '精选作品 ↓',
+    'hero.viewResume': '履历',
+    'hero.printCv': '导出简历',
+    'works.statement': '作品',
+    'modal.backToWorks': '← 返回作品',
+    'modal.closeText': '关闭',
+    'modal.more': '更多 +',
+    'modal.less': '收起 −',
+    'modal.related': '更多作品',
+    'modal.top': '返回顶部 ↑',
+    'exp.title': '经历',
+    'about.title': '关于',
+    'about.bookHint': '悬停翻开速写本',
+    'about.honorsLabel': 'EDUCATION / 教育经历',
+    'badge.hello': 'Hello! I’m...',
+    'badge.role': '设计师 · 10年经验',
+    'contact.headline': '联系',
+    'contact.sub': '设计师 · 产品、品牌与 AI 设计体系',
+    'contact.addWechat': '添加微信',
+    'contact.scanWechat': '微信扫一扫添加',
+    'modal.close': 'ESC',
+    'modal.client': '项目背景 / 客户',
+    'modal.role': '担任角色',
+    'modal.duration': '项目周期',
+    'modal.deliverables': '核心交付物',
+    'modal.overview': '01 / OVERVIEW',
+    'modal.challenge': '02 / CHALLENGE',
+    'modal.approach': '03 / APPROACH',
+    'modal.outcome': '04 / OUTCOME',
+    'modal.prev': '← 上一个作品',
+    'modal.next': '下一个作品 →',
+  },
+  en: {
+    'nav.works': 'Works',
+    'nav.experience': 'Experience',
+    'nav.about': 'About',
+    'nav.contact': 'Contact',
+    'hero.viewWorks': 'Works ↓',
+    'hero.viewResume': 'Experience',
+    'hero.printCv': 'Resume PDF',
+    'works.statement': 'Works',
+    'modal.backToWorks': '← Works',
+    'modal.closeText': 'Close',
+    'modal.more': 'Show more +',
+    'modal.less': 'Show less −',
+    'modal.related': 'Related Works',
+    'modal.top': 'Back to top ↑',
+    'exp.title': 'Experience',
+    'about.title': 'About',
+    'about.bookHint': 'HOVER TO OPEN',
+    'about.honorsLabel': 'EDUCATION',
+    'badge.hello': 'Hello! I’m...',
+    'badge.role': 'Designer · 10 Yrs',
+    'contact.headline': 'Contact',
+    'contact.sub': 'Designer · Product, Brand & AI Systems',
+    'contact.addWechat': 'Add WeChat',
+    'contact.scanWechat': 'Scan with WeChat',
+    'modal.close': 'ESC',
+    'modal.client': 'Client / Context',
+    'modal.role': 'Role',
+    'modal.duration': 'Timeline',
+    'modal.deliverables': 'Deliverables',
+    'modal.overview': '01 / OVERVIEW',
+    'modal.challenge': '02 / CHALLENGE',
+    'modal.approach': '03 / APPROACH',
+    'modal.outcome': '04 / OUTCOME',
+    'modal.prev': '← Previous',
+    'modal.next': 'Next Project →',
+  },
+};
+
+let lang = localStorage.getItem('bon-lang') || 'zh';
+let filter = 'all';
+let activeProjectId = null;
+let revealObserver = null;
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const t = (k) => UI[lang][k] || k;
+const loc = (v) => (typeof v === 'string' ? v : v?.[lang] || v?.zh || v?.en || '');
+
+function initTheme() {
+  applyTheme(localStorage.getItem('bon-theme') || 'light');
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('bon-theme', theme);
+  const meta = $('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0A0A' : '#FFFFFF');
+}
+
+/* ==========================================================================
+   Organic Random Floating Grey Micro-Particles (Non-Uniform, Airy Drift)
+   ========================================================================== */
+function initHeroCanvas() {
+  const canvas = $('#heroCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let w = 0;
+  let h = 0;
+  let mouseX = -9999;
+  let mouseY = -9999;
+  let pointerIn = false;
+  let particles = [];
+
+  const createParticles = () => {
+    const count = w < 768 ? 56 : 115;
+    particles = Array.from({ length: count }, () => {
+      const depth = 0.35 + Math.random() * 0.65; // varied depth for organic parallax
+      const angle = Math.random() * Math.PI * 2;
+      const speed = (0.06 + Math.random() * 0.16) * depth;
+      return {
+        x: Math.random() * w,
+        // Bias gently toward upper 78% breathing space while staying completely random
+        y: Math.pow(Math.random(), 0.85) * h * 0.84,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        ox: 0,
+        oy: 0,
+        r: (0.75 + Math.random() * 1.65) * (0.7 + depth * 0.45),
+        baseAlpha: (0.07 + Math.random() * 0.2) * depth,
+        twinkleSpeed: 0.4 + Math.random() * 1.1,
+        twinklePhase: Math.random() * Math.PI * 2,
+        wanderSpeed: 0.18 + Math.random() * 0.45,
+        wanderPhase: Math.random() * Math.PI * 2,
+        depth,
+      };
+    });
+  };
+
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    createParticles();
+  };
+
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const rect = canvas.getBoundingClientRect();
+      mouseX = e.clientX - rect.left;
+      mouseY = e.clientY - rect.top;
+      pointerIn = e.clientY >= rect.top && e.clientY <= rect.bottom;
+    },
+    { passive: true }
+  );
+
+  resize();
+
+  const startTime = performance.now();
+
+  const render = (now) => {
+    const t = (now - startTime) * 0.001;
+    ctx.clearRect(0, 0, w, h);
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const rgb = isDark ? '230, 234, 242' : '28, 28, 32';
+    const pullR = 170;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      // Independent organic drift + gentle unpredictable wander
+      p.x += p.vx + Math.sin(t * p.wanderSpeed + p.wanderPhase) * 0.14 * p.depth;
+      p.y += p.vy + Math.cos(t * p.wanderSpeed * 0.85 + p.wanderPhase) * 0.12 * p.depth;
+
+      // Wrap seamlessly around viewport margins
+      if (p.x < -12) p.x = w + 12;
+      if (p.x > w + 12) p.x = -12;
+      if (p.y < -12) p.y = h * 0.86;
+      if (p.y > h * 0.88) p.y = -12;
+
+      // Soft cursor repulsion with smooth spring return
+      let targetOx = 0;
+      let targetOy = 0;
+      let boost = 0;
+      if (pointerIn) {
+        const dx = p.x - mouseX;
+        const dy = p.y - mouseY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < pullR && dist > 0.001) {
+          const force = (1 - dist / pullR) ** 2;
+          targetOx = (dx / dist) * force * 24 * p.depth;
+          targetOy = (dy / dist) * force * 24 * p.depth;
+          boost = force;
+        }
+      }
+      p.ox += (targetOx - p.ox) * 0.08;
+      p.oy += (targetOy - p.oy) * 0.08;
+
+      const drawX = p.x + p.ox;
+      const drawY = p.y + p.oy;
+
+      // Soft bottom & edge fade so dots never clash with Bon typography
+      const bottomFade = Math.max(0, Math.min(1, (h * 0.84 - drawY) / (h * 0.24)));
+      const breath = 0.65 + 0.35 * Math.sin(t * p.twinkleSpeed + p.twinklePhase);
+      const alpha = (p.baseAlpha * breath + boost * 0.16) * bottomFade;
+      if (alpha <= 0.004) continue;
+
+      ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(drawX, drawY, p.r + boost * 0.55, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    requestAnimationFrame(render);
+  };
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    requestAnimationFrame(render);
+  }
+}
+
+/* Subtle Magnetic Pull on Primary CTA */
+function initMagnetics() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  $$('.magnetic').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
+      el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.transform = '';
+    });
+  });
+}
+
+function renderI18n() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title =
+    lang === 'zh'
+      ? 'Bon — 何建邦 | 设计师'
+      : 'Bon — Product, Brand & AI Designer';
+  $('#langToggle').textContent = lang === 'zh' ? 'EN' : '中';
+  $$('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+}
+
+function renderHero() {
+  const { profile } = PORTFOLIO_DATA;
+  $('#heroNameZh').textContent = profile.nameZh;
+  const rolePrimary = lang === 'zh' ? '设计师' : 'Designer';
+  const roleDomains =
+    lang === 'zh'
+      ? '产品体验 · 品牌视觉 · AI 设计体系'
+      : 'Product UX · Brand · AI Systems';
+  $('#heroRoleTag').innerHTML = `
+    <span class="hero-role-primary">${rolePrimary}</span>
+    <span class="hero-role-sep" aria-hidden="true"></span>
+    <span class="hero-role-domains">${roleDomains}</span>
+  `;
+  $('#heroHeadline').textContent = loc(profile.heroHeadline);
+}
+
+function renderWorkPlate(p, isBanner = false) {
+  if (p.cover) {
+    return `<img src="${p.cover}" alt="${loc(p.title)}" loading="${isBanner ? 'eager' : 'lazy'}" decoding="async" />`;
+  }
+  const bg = p.placeholderTone || '#EAE6DF';
+  const fg = p.placeholderInk || '#1A1918';
+  return `
+    <div class="udl-plate ${isBanner ? 'udl-plate-banner' : ''}" style="--plate-bg:${bg};--plate-fg:${fg};">
+      <div class="udl-plate-top mono">
+        <span>${p.index}</span>
+        <span>${loc(p.categoryLabel)}</span>
+      </div>
+      <div class="udl-plate-bottom mono">
+        <span>${p.year}</span>
+      </div>
+    </div>`;
+}
+
+function renderWorks() {
+  const indexRoot = $('#worksIndex');
+  const groups = PORTFOLIO_DATA.workIndexGroups || [];
+  const projectMap = new Map(PORTFOLIO_DATA.projects.map((p) => [p.id, p]));
+
+  if (indexRoot && groups.length) {
+    const renderGroup = (g) => `
+      <div class="works-group">
+        <header class="works-group-head">
+          <span class="works-group-num mono">${g.index}</span>
+          <h3 class="works-group-title">${loc(g.title)}</h3>
+          <span class="works-group-count mono">${lang === 'zh' ? `${g.items.length} 项` : `${g.items.length} works`}</span>
+          <span class="works-group-sub">${g.subtitle}</span>
+        </header>
+        <ul class="works-group-list">
+          ${g.items
+            .map(
+              (item) => `
+            <li class="works-group-item">
+              <button type="button" class="works-group-btn" data-open-work="${item.projectId}">
+                <span>
+                  ${loc(item.title)}
+                  ${item.badge ? `<span class="works-group-badge mono">${loc(item.badge)}</span>` : ''}
+                </span>
+                <span class="works-group-arrow" aria-hidden="true">↗</span>
+              </button>
+            </li>`
+            )
+            .join('')}
+        </ul>
+      </div>`;
+
+    const leftGroups = groups.filter((g) => g.column === 'left');
+    const rightGroups = groups.filter((g) => g.column === 'right');
+
+    indexRoot.innerHTML = `
+      <div class="works-index-intro">
+        <div>
+          <span class="works-index-kicker mono">01 / WORKS</span>
+          <h2 class="works-index-heading" data-i18n="works.statement">${t('works.statement')}</h2>
+        </div>
+        <div class="works-index-preview" id="worksIndexPreview" aria-hidden="true"></div>
+      </div>
+
+      <div class="works-index-right">
+        <div class="works-index-columns">
+          <div class="works-index-stack">${leftGroups.map(renderGroup).join('')}</div>
+          <div class="works-index-stack">${rightGroups.map(renderGroup).join('')}</div>
+        </div>
+      </div>`;
+
+    const previewBox = $('#worksIndexPreview');
+    indexRoot.querySelectorAll('[data-open-work]').forEach((btn) => {
+      const pid = btn.getAttribute('data-open-work');
+      btn.addEventListener('click', () => openModal(pid));
+      btn.addEventListener('mouseenter', () => {
+        const proj = projectMap.get(pid);
+        if (previewBox && proj?.cover) {
+          previewBox.innerHTML = `<img src="${proj.cover}" alt="${loc(proj.title)}" />`;
+          previewBox.classList.add('is-visible');
+        } else if (previewBox) {
+          previewBox.classList.remove('is-visible');
+        }
+      });
+    });
+    indexRoot.addEventListener('mouseleave', () => {
+      previewBox?.classList.remove('is-visible');
+    });
+  }
+
+let activeWorkDomain = 'all';
+
+function renderWorksGrid() {
+  const grid = $('#worksGrid');
+  if (!grid) return;
+
+  const domainMap = {
+    '01': ['hongsong-ai-design-system', 'hongsong-xuetang'],
+    '02': ['hongsong-campaigns'],
+    '03': ['hongsong-campaigns', 'blade-of-blood'],
+    '04': ['ip-archive'],
+  };
+
+  const items =
+    activeWorkDomain === 'all'
+      ? PORTFOLIO_DATA.projects.filter((p) => !p.hiddenInGrid)
+      : PORTFOLIO_DATA.projects.filter((p) => (domainMap[activeWorkDomain] || []).includes(p.id));
+
+  grid.innerHTML = items
+    .map(
+      (p, idx) => `
+        <article
+          class="udl-card is-stagger"
+          data-id="${p.id}"
+          style="transition-delay:${(idx % 2) * 85}ms"
+          tabindex="0"
+          role="button"
+          aria-label="${loc(p.title)}"
+        >
+          <div class="udl-frame">
+            ${renderWorkPlate(p, false)}
+          </div>
+          <div class="udl-caption">
+            <span class="udl-title">${loc(p.title)}</span>
+            <span class="udl-sub">${loc(p.categoryLabel)} · ${p.year}</span>
+          </div>
+        </article>`
+    )
+    .join('');
+
+  const cards = $$('#worksGrid .udl-card');
+  const cardObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          cardObs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+
+  cards.forEach((card) => {
+    cardObs.observe(card);
+    const id = card.getAttribute('data-id');
+    card.addEventListener('click', () => openModal(id));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(id);
+      }
+    });
+  });
+}
+
+function renderWorksFilter() {
+  const bar = $('#worksFilter');
+  if (!bar) return;
+  const groups = PORTFOLIO_DATA.workIndexGroups || [];
+  const tabs = [
+    { key: 'all', num: '', label: lang === 'zh' ? '全部作品' : 'All Works' },
+    ...groups.map((g) => ({ key: g.index, num: g.index, label: loc(g.title) })),
+  ];
+
+  bar.innerHTML = tabs
+    .map(
+      (tab) => `
+      <button type="button" class="works-filter-btn ${activeWorkDomain === tab.key ? 'is-active' : ''}" data-filter-domain="${tab.key}" role="tab" aria-selected="${activeWorkDomain === tab.key}">
+        ${tab.num ? `<span class="works-filter-num mono">${tab.num}</span>` : ''}
+        <span>${tab.label}</span>
+      </button>`
+    )
+    .join('');
+
+  bar.querySelectorAll('[data-filter-domain]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeWorkDomain = btn.getAttribute('data-filter-domain') || 'all';
+      renderWorksFilter();
+      renderWorksGrid();
+    });
+  });
+}
+
+  renderWorksFilter();
+  renderWorksGrid();
+}
+
+let activeExpIndex = 0;
+
+function renderExperience() {
+  const list = PORTFOLIO_DATA.experience;
+  const total = list.length;
+
+  $('#experienceLedger').innerHTML = `
+    <div class="exp-deck-layout">
+      <div class="exp-deck-nav" role="tablist" aria-label="${lang === 'zh' ? '职业经历切换' : 'Career milestones'}">
+        ${list
+          .map(
+            (item, idx) => `
+          <button
+            type="button"
+            class="exp-nav-item ${idx === activeExpIndex ? 'is-active' : ''}"
+            data-exp-idx="${idx}"
+            role="tab"
+            aria-selected="${idx === activeExpIndex}"
+          >
+            <span class="exp-nav-left">
+              <span class="exp-nav-idx mono">0${idx + 1}</span>
+              <span class="exp-nav-role">${loc(item.role)}</span>
+            </span>
+            <span class="exp-nav-period mono">${lang === 'zh' ? item.period : item.periodEn}</span>
+          </button>`
+          )
+          .join('')}
+      </div>
+
+      <div class="exp-deck-stage" id="expDeckStage">
+        ${list
+          .map((item, idx) => {
+            const pos = (idx - activeExpIndex + total) % total;
+            return `
+            <article
+              class="dossier-card"
+              data-exp-card="${idx}"
+              data-pos="${pos}"
+              tabindex="${pos === 0 ? '0' : '-1'}"
+              role="button"
+              aria-label="${loc(item.role)} — ${loc(item.company)}"
+            >
+              <div>
+                <div class="dossier-top mono">
+                  <span>0${idx + 1} / 0${total}</span>
+                  <span>${lang === 'zh' ? item.period : item.periodEn} · ${loc(item.location)}</span>
+                </div>
+                <div class="dossier-head" style="margin-top:16px">
+                  <h3 class="dossier-role">${loc(item.role)}</h3>
+                  <p class="dossier-company">${loc(item.company)}</p>
+                </div>
+                <div class="dossier-body" style="margin-top:18px">
+                  <p class="dossier-summary">${loc(item.summary)}</p>
+                  <ul class="dossier-bullets">
+                    ${loc(item.highlights)
+                      .map((b) => `<li>${b}</li>`)
+                      .join('')}
+                  </ul>
+                </div>
+              </div>
+              <div class="dossier-foot mono">
+                <span>BON · ARCHIVE</span>
+                <span class="dossier-next">${lang === 'zh' ? '点击切换下一段 ↻' : 'Click for next ↻'}</span>
+              </div>
+            </article>`;
+          })
+          .join('')}
+      </div>
+    </div>
+  `;
+
+  const syncDeck = (nextIdx, animateOut = false) => {
+    const cards = $$('.dossier-card');
+    const navs = $$('.exp-nav-item');
+    const outgoing = cards.find((c) => Number(c.dataset.pos) === 0);
+
+    const applyPositions = () => {
+      activeExpIndex = ((nextIdx % total) + total) % total;
+      cards.forEach((c) => {
+        const idx = Number(c.dataset.expCard);
+        const pos = (idx - activeExpIndex + total) % total;
+        c.dataset.pos = String(pos);
+        c.setAttribute('tabindex', pos === 0 ? '0' : '-1');
+      });
+      navs.forEach((n) => {
+        const isAct = Number(n.dataset.expIdx) === activeExpIndex;
+        n.classList.toggle('is-active', isAct);
+        n.setAttribute('aria-selected', String(isAct));
+      });
+    };
+
+    if (animateOut && outgoing && nextIdx !== activeExpIndex) {
+      outgoing.classList.add('is-shuffling');
+      setTimeout(() => {
+        outgoing.classList.remove('is-shuffling');
+        applyPositions();
+      }, 170);
+    } else {
+      applyPositions();
+    }
+  };
+
+  $$('.exp-nav-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = Number(btn.dataset.expIdx);
+      if (target !== activeExpIndex) syncDeck(target, true);
+    });
+  });
+
+  $$('.dossier-card').forEach((card) => {
+    const activate = () => {
+      const idx = Number(card.dataset.expCard);
+      const next = idx === activeExpIndex ? (activeExpIndex + 1) % total : idx;
+      syncDeck(next, true);
+    };
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+
+  // Mobile touch swipe left/right to flick through dossier cards naturally
+  const deckStage = $('#expDeckStage');
+  if (deckStage) {
+    let startX = 0;
+    let startY = 0;
+    deckStage.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!e.touches[0]) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    deckStage.addEventListener(
+      'touchend',
+      (e) => {
+        if (!e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          const next = dx < 0 ? (activeExpIndex + 1) % total : (activeExpIndex - 1 + total) % total;
+          syncDeck(next, true);
+        }
+      },
+      { passive: true }
+    );
+  }
+}
+
+function renderAbout() {
+  const { about } = PORTFOLIO_DATA;
+  $('#philosophyQuote').textContent = loc(about.statement);
+
+  $('#capabilitiesGrid').innerHTML = about.capabilities
+    .map(
+      (cap) => `
+      <div class="discipline-item">
+        <span class="discipline-idx mono">${cap.index}</span>
+        <div>
+          <h3 class="discipline-title">${loc(cap.title)}</h3>
+          <p class="discipline-desc">${loc(cap.description)}</p>
+        </div>
+      </div>`
+    )
+    .join('');
+}
+
+function renderContact() {
+  const { contact } = PORTFOLIO_DATA.profile;
+  $('#emailDisplay').textContent = contact.email;
+  $('#emailLinkBtn').setAttribute('href', `mailto:${contact.email}`);
+
+  $('#socialLinks').innerHTML = contact.socials.length
+    ? contact.socials
+        .map(
+          (s) =>
+            `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="social-link">${s.label} ↗</a>`
+        )
+        .join('')
+    : `<span class="social-link">${lang === 'zh' ? '产品、品牌与 AI 设计体系' : 'Product, Brand & AI Design Systems'}</span>`;
+}
+
+function renderMotionStage(stageId) {
+  switch (stageId) {
+    case 'hs-kinetic-hero':
+      return `
+        <div class="udl-stage stage-kinetic-hero" data-parallax-stage>
+          <div class="aurora aurora-a"></div>
+          <div class="aurora aurora-b"></div>
+          <div class="hero-core">
+            <div class="hero-glass-pill"><i></i><span>红松学堂 · HONGSONG BRAND SYSTEM</span></div>
+            <div class="hero-title">银龄美好生活</div>
+            <div class="hero-sub">WARMTH · CRAFT · LIFELONG LEARNING</div>
+          </div>
+          <div class="udl-stage-grain"></div>
+        </div>`;
+
+    case 'hs-glass-dock':
+      return `
+        <div class="udl-stage stage-glass-dock theme-warm" data-parallax-stage>
+          <div class="light-stream"></div>
+          <div class="dock-bar">
+            <div class="dock-app" style="background:linear-gradient(145deg,#F06B58,#C9352B);" title="声乐课堂">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <div class="dock-app" style="background:linear-gradient(145deg,#F5B06B,#D97636);" title="书画艺术">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+            </div>
+            <div class="dock-app is-featured" style="background:linear-gradient(145deg,#FFFFFF,#F5EBE6);color:#C9352B;" title="红松学堂">
+              <span style="font-size:clamp(18px,2.2vw,28px);font-weight:700;font-family:'Songti SC',serif;">松</span>
+            </div>
+            <div class="dock-app" style="background:linear-gradient(145deg,#667085,#344054);" title="摄影游学">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+          </div>
+          <div class="udl-stage-grain"></div>
+        </div>`;
+
+    case 'hs-glow-metric':
+      return `
+        <div class="udl-stage stage-glow-metric theme-warm" data-parallax-stage>
+          <div class="glow-card">
+            <div class="glow-orb"></div>
+            <div>
+              <div class="glow-label">累计银龄用户</div>
+              <div class="glow-value">1,180W</div>
+            </div>
+            <div class="glow-foot">
+              <span>峰值日活 21.8W</span>
+              <span>16 MONTHS</span>
+            </div>
+          </div>
+          <div class="udl-stage-grain"></div>
+        </div>`;
+
+    case 'hs-volumetric-bars':
+      return `
+        <div class="udl-stage stage-volumetric-bars theme-warm">
+          <div class="bars-wrap">
+            <div class="v-bar v-bar-1" data-tag="M01"></div>
+            <div class="v-bar v-bar-2" data-tag="M08"></div>
+            <div class="v-bar v-bar-3" data-tag="M16"></div>
+          </div>
+          <div class="udl-stage-grain"></div>
+        </div>`;
+
+    case 'hs-dot-matrix':
+      return `
+        <div class="udl-stage stage-dot-matrix">
+          <div class="dot-grid">
+            ${[
+              ['#F3956E', '0s'], ['#C9352B', '0.3s'], ['#F6D4A0', '0.6s'], ['#E65C46', '0.9s'], ['#9E2A2B', '1.2s'],
+              ['#7A8B7B', '0.45s'], ['#E86A54', '0.75s'], ['#FFF2E2', '1.05s'], ['#D6453A', '1.35s'], ['#B5838D', '1.65s'],
+              ['#C9352B', '0.9s'], ['#F6D4A0', '1.2s'], ['#E65C46', '1.5s'], ['#8F2D24', '1.8s'], ['#F3956E', '2.1s'],
+            ]
+              .map(([c, d]) => `<span class="k-dot" style="--c:${c};--d:${d};"></span>`)
+              .join('')}
+          </div>
+          <div class="udl-stage-grain"></div>
+        </div>`;
+
+    case 'hs-street-totem':
+      return `
+        <div class="udl-stage stage-street-totem">
+          <div class="stone-wall"></div>
+          <div class="passing-bus"></div>
+          <div class="totem-box">
+            <div class="totem-glow"></div>
+            <div class="totem-brand">HONGSONG · 2026</div>
+            <div class="totem-headline">热爱，不设边界。<br/>银龄美好生活</div>
+            <div class="totem-orb-row">
+              <span style="background:#FF6B57;box-shadow:0 0 18px #FF6B57;"></span>
+              <span style="background:#F7C58B;box-shadow:0 0 18px #F7C58B;animation-delay:0.5s;"></span>
+              <span style="background:#8AD8B5;box-shadow:0 0 18px #8AD8B5;animation-delay:1s;"></span>
+            </div>
+          </div>
+          <div class="udl-stage-grain"></div>
+        </div>`;
+
+    case 'blade-coloring-process':
+      return `
+        <div class="blade-process-player" data-blade-process>
+          <div class="blade-process-head">
+            <span class="mono blade-process-badge">PROCESS TIMELAPSE · GIF</span>
+            <span class="blade-process-title">${lang === 'zh' ? '像素级对齐 · 逐层上色过程动画（线稿 → 黑白 → 固有色 → 材质光影）' : 'Pixel-Locked Step-by-Step Coloring Timelapse (Lineart → Value → Flat → Render)'}</span>
+          </div>
+          <div class="blade-process-stage">
+            <img src="assets/blade-character/coloring-process.gif" alt="Blade of Blood Coloring Timelapse" data-bp-img decoding="async" />
+          </div>
+          <div class="blade-process-controls" role="tablist" aria-label="上色步骤切换">
+            <button type="button" class="bp-tab is-active" data-bp-src="assets/blade-character/coloring-process.gif">▶ ${lang === 'zh' ? '自动播放 GIF' : 'Auto GIF'}</button>
+            <button type="button" class="bp-tab" data-bp-src="assets/blade-character/02-lineart-construction.jpg">02 · ${lang === 'zh' ? '线稿结构' : 'Lineart'}</button>
+            <button type="button" class="bp-tab" data-bp-src="assets/blade-character/03-value-blocking.jpg">03 · ${lang === 'zh' ? '黑白明暗' : 'Value'}</button>
+            <button type="button" class="bp-tab" data-bp-src="assets/blade-character/04-flat-color-blocks.jpg">04 · ${lang === 'zh' ? '固有色块' : 'Flat Color'}</button>
+            <button type="button" class="bp-tab" data-bp-src="assets/blade-character/05-lighting-rendering.jpg">05 · ${lang === 'zh' ? '最终光影' : 'Final Render'}</button>
+          </div>
+        </div>`;
+
+    case 'ai-dock-glass':
+      return `
+        <div class="udl-stage stage-glass-dock theme-violet" data-parallax-stage>
+          <div class="light-stream"></div>
+          <div class="dock-bar">
+            <div class="dock-app" style="background:linear-gradient(145deg,#38BDF8,#2563EB);" title="Design Tokens">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+            </div>
+            <div class="dock-app" style="background:linear-gradient(145deg,#A78BFA,#6D28D9);" title="Icon Library">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <div class="dock-app is-featured" style="background:linear-gradient(145deg,#FFFFFF,#EEF0FF);color:#5B3CF5;" title="AI Skill Engine">
+              <span class="mono" style="font-size:clamp(14px,1.5vw,20px);font-weight:700;">80%</span>
+            </div>
+            <div class="dock-app" style="background:linear-gradient(145deg,#34D399,#059669);" title="Code Handoff">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+          </div>
+          <div class="udl-stage-grain"></div>
+        </div>`;
+
+    case 'ai-token-glow':
+      return `
+        <div class="udl-stage stage-glow-metric" data-parallax-stage>
+          <div class="glow-card">
+            <div class="glow-orb"></div>
+            <div>
+              <div class="glow-label">组件 Skill 封装覆盖</div>
+              <div class="glow-value">80.0%</div>
+            </div>
+            <div class="glow-foot">
+              <span>TOKENS · ICONS · UI</span>
+              <span>SKILL ENGINE</span>
+            </div>
+          </div>
+          <div class="udl-stage-grain"></div>
+        </div>`;
+
+    case 'ai-volumetric-bars':
+      return `
+        <div class="udl-stage stage-volumetric-bars">
+          <div class="bars-wrap">
+            <div class="v-bar v-bar-1" data-tag="TOKEN"></div>
+            <div class="v-bar v-bar-2" data-tag="SKILL"></div>
+            <div class="v-bar v-bar-3" data-tag="CODE"></div>
+          </div>
+          <div class="udl-stage-grain"></div>
+        </div>`;
+
+    case 'ai-dot-matrix':
+      return `
+        <div class="udl-stage stage-dot-matrix">
+          <div class="dot-grid">
+            ${[
+              ['#4ADE80', '0s'], ['#818CF8', '0.3s'], ['#6366F1', '0.6s'], ['#64748B', '0.9s'], ['#C084FC', '1.2s'],
+              ['#34D399', '0.45s'], ['#60A5FA', '0.75s'], ['#A78BFA', '1.05s'], ['#94A3B8', '1.35s'], ['#E879F9', '1.65s'],
+              ['#818CF8', '0.9s'], ['#38BDF8', '1.2s'], ['#6366F1', '1.5s'], ['#A855F7', '1.8s'], ['#4ADE80', '2.1s'],
+            ]
+              .map(([c, d]) => `<span class="k-dot" style="--c:${c};--d:${d};"></span>`)
+              .join('')}
+          </div>
+          <div class="udl-stage-grain"></div>
+        </div>`;
+
+    case 'hs-ai-voice':
+      return `
+        <section class="soia-section" id="soiaSec2" data-soia-voice>
+          <div class="soia-chapter-bar">
+            <span class="soia-chapter-num mono">02</span>
+            <span class="soia-chapter-zh">红松适老 AI 交互细节</span>
+            <span class="soia-chapter-en mono">ELDER-FRIENDLY INTERACTION</span>
+          </div>
+
+          <div class="soia-split">
+            <div>
+              <h3 class="soia-rail-title">语音检索胶囊</h3>
+              <div class="soia-rail-sub mono">VOICE CAPSULE · LIVE DEMO</div>
+            </div>
+            <div>
+              <div class="soia-voice-states">
+                <div class="soia-vs-item">
+                  <div class="soia-pin"><span class="soia-pin-inner soia-wave"><i></i><i></i><i></i></span></div>
+                  <div class="soia-vs-zh">正在听写</div>
+                  <div class="soia-vs-en mono">Listening</div>
+                </div>
+                <div class="soia-vs-item">
+                  <div class="soia-pin"><span class="soia-pin-inner"><span style="width:11px;height:11px;border-radius:2px;background:currentColor;display:block"></span></span></div>
+                  <div class="soia-vs-zh">悬停停止</div>
+                  <div class="soia-vs-en mono">Stop</div>
+                </div>
+                <div class="soia-vs-item">
+                  <div class="soia-pin"><span class="soia-pin-inner"><span class="soia-spinner"></span></span></div>
+                  <div class="soia-vs-zh">识别匹配中</div>
+                  <div class="soia-vs-en mono">Matching</div>
+                </div>
+                <div class="soia-vs-item">
+                  <div class="soia-pin"><span class="soia-pin-inner" style="font-size:14px;font-weight:600;line-height:1;">×</span></div>
+                  <div class="soia-vs-zh">悬停取消</div>
+                  <div class="soia-vs-en mono">Cancel</div>
+                </div>
+              </div>
+
+              <p class="soia-prose">红松的长辈不习惯在手机上敲拼音。最初做了 2 秒无声自动停止，但实测发现长辈说话中间常停顿思考，容易被提前截断——最后改为按住说话、松手即识，悬停取消，把控制权完全还给用户。</p>
+
+              <div class="soia-composer-stage">
+                <div class="soia-composer-box">
+                  <div class="soia-dictation-line">
+                    <span data-dict-text>帮我找今晚七点半的声乐课</span>
+                    <span class="soia-caret-anchor">
+                      <span class="soia-float-pin" data-dict-pin>
+                        <span class="soia-pin-inner soia-wave"><i></i><i></i><i></i></span>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="soia-composer-foot">
+                    <span class="soia-match-pill is-shown" data-dict-match>✓ 已匹配：零基础声乐发声直播课 · 今晚 19:30</span>
+                    <span class="mono" data-dict-state>Listening</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>`;
+
+    case 'hs-ai-reflection':
+      return `
+        <section class="soia-section">
+          <div class="soia-split">
+            <div>
+              <h3 class="soia-rail-title">职责的重新思考</h3>
+            </div>
+            <div>
+              <p class="soia-prose" style="margin-bottom:14px;">以前设计规范写完就躺在文档里，业务一忙就会走样。把红松 80% 组件封装进 AI Skill 之后，规范第一次真正长在了团队每天的工具里。</p>
+              <p class="soia-prose" style="margin-bottom:0;">常规页面交给 Skill 快速拼装，设计师把精力收回到真正决定体验的地方：适老化信息层级、关键交互手感，以及品牌质感把控。</p>
+            </div>
+          </div>
+        </section>`;
+
+    case 'hs-ai-bento':
+      return `
+        <section class="soia-section" id="soiaSec1" data-soia-bento>
+          <div class="soia-chapter-bar">
+            <span class="soia-chapter-num mono">01</span>
+            <span class="soia-chapter-zh">面向 AI 的红松设计系统</span>
+            <span class="soia-chapter-en mono">AI-READY DESIGN SYSTEM</span>
+          </div>
+
+          <div class="soia-split">
+            <div>
+              <h3 class="soia-rail-title">名为“红松 Design Skill”的设计系统</h3>
+              <div class="soia-rail-sub mono">80% 核心组件封装 · 适老化规范</div>
+            </div>
+            <div>
+              <p class="soia-prose">这是我为红松学堂与多业务线搭建的 AI 友好型设计系统。将高频 UI 组件、适老化大字阶、全量官方 Icon 与语义化 Design Tokens 统一封装为标准化 Skill 模块，让产品、设计与研发在同一个源头协作。</p>
+            </div>
+          </div>
+
+          <div class="soia-bento-shell">
+            <!-- Card 1: Styles -->
+            <div class="soia-bento-card">
+              <h4 class="soia-bento-title">Styles · 红松视觉基座</h4>
+              <div class="soia-ramps">
+                <div class="soia-ramp-row">${['#f7f7f8','#e4e5e9','#c6c8d0','#9da1ad','#747885','#4d515c','#2c2f36','#161618'].map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+                <div class="soia-ramp-row">${['#eef6f1','#d2eadc','#a6d8bc','#73c196','#3ea770','#16794b','#105c38','#0a3d25'].map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+                <div class="soia-ramp-row">${['#fef2f0','#fcdad4','#f7b4a8','#ee8574','#e25544','#c9352b','#9c231b','#6b140f'].map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+                <div class="soia-ramp-row">${['#fef8ec','#fce8c3','#f8d38d','#f2b74c','#e4961a','#b8710b','#874f07','#573104'].map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+              </div>
+              <div class="soia-type-scale">
+                <div class="soia-type-row"><strong style="font-size:32px;letter-spacing:-0.03em;line-height:1;">红松大字阶</strong><span class="mono" style="font-size:11px;color:var(--ink-muted)">40px</span></div>
+                <div class="soia-type-row"><strong style="font-size:20px;font-weight:600;">课程主标题</strong><span class="mono" style="font-size:11px;color:var(--ink-muted)">24px</span></div>
+                <div class="soia-type-row"><span style="font-size:14px;">适老阅读正文</span><span class="mono" style="font-size:11px;color:var(--ink-muted)">16px</span></div>
+              </div>
+            </div>
+
+            <!-- Card 2: Interactive Components -->
+            <div class="soia-bento-card">
+              <h4 class="soia-bento-title">Components · 可交互原语</h4>
+              <div class="soia-comp-group">
+                <button type="button" class="soia-btn-pill is-primary" data-soia-ping>+ 新建直播课</button>
+                <button type="button" class="soia-btn-pill">取消</button>
+                <button type="button" class="soia-btn-pill is-soft">编辑</button>
+              </div>
+              <div class="soia-mini-search">
+                <span>⌕</span><span>检索红松组件 · HsVipCard</span>
+              </div>
+              <div class="soia-ctrl-row">
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <button type="button" class="soia-mini-switch is-on" data-soia-switch aria-label="适老字阶开关"><i></i></button>
+                  <button type="button" class="soia-mini-switch" data-soia-switch aria-label="暗黑模式开关"><i></i></button>
+                </div>
+                <span class="mono" style="font-size:11px;color:var(--accent-editorial);">80% SKILL</span>
+              </div>
+              <div class="mono" style="font-size:11.5px;color:var(--ink-muted);padding-top:8px;border-top:1px solid var(--line);">
+                红松学堂 &nbsp;&gt;&nbsp; 兴趣课堂 &nbsp;&gt;&nbsp; <strong style="color:var(--ink)">会员中心</strong>
+              </div>
+            </div>
+
+            <!-- Card 3: Patterns -->
+            <div class="soia-bento-card">
+              <h4 class="soia-bento-title">Patterns · 高频业务范式</h4>
+              <div class="soia-pattern-wire">
+                <div class="soia-wire-pane">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div class="soia-wire-bar" style="width:48%"></div>
+                    <div style="width:32px;height:14px;border-radius:99px;background:var(--accent-editorial-soft);"></div>
+                  </div>
+                  <div class="soia-wire-bar" style="width:74%"></div>
+                  <div class="soia-wire-bar" style="width:58%"></div>
+                  <div style="margin-top:auto;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg-alt);"></div>
+                </div>
+                <div class="soia-wire-pane">
+                  <div style="width:22px;height:22px;border-radius:50%;background:var(--line-strong);"></div>
+                  <div class="soia-wire-bar" style="width:86%"></div>
+                  <div class="soia-wire-bar" style="width:64%"></div>
+                  <div class="soia-wire-bar" style="width:76%"></div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--ink-muted);">直播教室 · 会员中心 · 课后打卡标准布局</div>
+            </div>
+          </div>
+        </section>`;
+
+    case 'hs-ai-strategy':
+      return `
+        <section class="soia-section" data-soia-strategy>
+          <div class="soia-split">
+            <div>
+              <h3 class="soia-rail-title">让 AI 按需读懂红松设计系统</h3>
+              <div class="soia-rail-sub mono">SKILL ON-DEMAND</div>
+            </div>
+            <div>
+              <div class="soia-mcp-box">
+                <div class="soia-mcp-head">
+                  <strong>Skill 按需加载</strong>
+                  <span>只读取与当前红松业务需求相关的组件与规范（点击下方胶囊查看加载内容）</span>
+                </div>
+                <div class="soia-mcp-dashed">
+                  <button type="button" class="soia-skill-pill is-active" data-skill-key="vip">HsVipCard</button>
+                  <button type="button" class="soia-skill-pill" data-skill-key="live">HsLiveRoom</button>
+                  <button type="button" class="soia-skill-pill" data-skill-key="icon">HsIconRegistry</button>
+                  <button type="button" class="soia-skill-pill" data-skill-key="elder">HsElderTypography</button>
+                  <button type="button" class="soia-skill-pill" data-skill-key="lint">HsDesignLint</button>
+                </div>
+                <div class="soia-mcp-detail mono" data-skill-detail>
+                  [HsVipCard] 加载会员等级卡结构、权益 4 宫格间距（8px 栅格）与续费主按钮对比度约束（≥ 7:1）。
+                </div>
+              </div>
+
+              <p class="soia-prose" style="margin-bottom:18px;">基于红松设计系统的实际构成，我对不同层级做了差异化的 AI 封装策略：</p>
+              <table class="soia-table">
+                <thead>
+                  <tr>
+                    <th>设计系统构成</th>
+                    <th>处理方式</th>
+                    <th>红松落地说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>视觉基础</td>
+                    <td><span class="soia-status-chip">🔒 交付 Token</span></td>
+                    <td>品牌色、适老字阶、8px 间距与圆角直接以标准化 Token 交付，禁止 AI 自由编造色值。</td>
+                  </tr>
+                  <tr>
+                    <td>组件与用法</td>
+                    <td><span class="soia-status-chip">📚 完整封装 80%</span></td>
+                    <td>完整记录高频组件的结构、属性、状态、适老点击热区（≥ 44px）与组合最佳实践。</td>
+                  </tr>
+                  <tr>
+                    <td>全量 Icon 库</td>
+                    <td><span class="soia-status-chip">🧩 索引直调</span></td>
+                    <td>建立语义名称索引表，支持自然语言直接调用公司官方矢量图标，杜绝 AI 重绘风格不一的图标。</td>
+                  </tr>
+                  <tr>
+                    <td>业务页面范式</td>
+                    <td><span class="soia-status-chip">📚 完整记录</span></td>
+                    <td>沉淀红松直播间、会员中心、课程表、订单记录等高频业务页面结构，并与底层组件建立映射。</td>
+                  </tr>
+                  <tr>
+                    <td>规范走查</td>
+                    <td><span class="soia-status-chip">🛠️ 独立 Skill</span></td>
+                    <td>将色彩合规、字号下限与自定义脏样式检查抽离为独立校验 Skill，生成后自动验收。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>`;
+
+    case 'hs-ai-pipeline':
+      return `
+        <section class="soia-section" data-soia-pipeline>
+          <div class="soia-chapter-bar">
+            <span class="soia-chapter-num mono">02</span>
+            <span class="soia-chapter-zh">产研协同与设计落地闭环</span>
+            <span class="soia-chapter-en mono">DESIGN-TO-CODE WORKFLOW</span>
+          </div>
+
+          <div class="soia-split">
+            <div>
+              <h3 class="soia-rail-title">从需求描述到组件级落地</h3>
+              <div class="soia-rail-sub mono">3-TRACK WORKFLOW</div>
+            </div>
+            <div>
+              <div class="soia-git-card">
+                <svg class="soia-git-svg" viewBox="0 0 680 180" fill="none">
+                  <!-- Track Labels -->
+                  <text x="8" y="34" font-size="12" font-weight="600" fill="var(--accent-editorial)">Design Skill</text>
+                  <text x="8" y="96" font-size="12" fill="var(--ink-secondary)">规范走查层</text>
+                  <text x="8" y="158" font-size="12" fill="var(--ink-secondary)">研发主线</text>
+
+                  <!-- Track 1: Design Skill -->
+                  <line x1="110" y1="30" x2="640" y2="30" stroke="var(--accent-editorial)" stroke-width="1.8" stroke-opacity="0.5"/>
+                  <!-- Track 3: Dev Main -->
+                  <line x1="110" y1="154" x2="640" y2="154" stroke="var(--ink)" stroke-width="1.8" stroke-opacity="0.45"/>
+                  <!-- Curved Migration Branch -->
+                  <path d="M 220 154 C 258 154, 260 92, 305 92 L 495 92 C 538 92, 542 154, 582 154" stroke="var(--ink)" stroke-width="1.8" stroke-opacity="0.72" fill="none"/>
+                  <line x1="305" y1="36" x2="305" y2="86" stroke="var(--accent-editorial)" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+                  <!-- Nodes -->
+                  <circle cx="150" cy="30" r="5" fill="var(--surface)" stroke="var(--accent-editorial)" stroke-width="2"/>
+                  <circle cx="305" cy="30" r="11" fill="var(--accent-editorial)" fill-opacity="0.18" data-git-halo="0"/>
+                  <circle cx="305" cy="30" r="5.5" fill="var(--accent-editorial)"/>
+                  <text x="318" y="54" font-size="11.5" fill="var(--accent-editorial)">01 Skill 组装</text>
+
+                  <circle cx="305" cy="92" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+                  <circle cx="468" cy="92" r="11" fill="var(--ink)" fill-opacity="0.14" data-git-halo="1" style="opacity:0"/>
+                  <circle cx="468" cy="92" r="5.5" fill="var(--ink)"/>
+                  <text x="442" y="76" font-size="11.5" fill="var(--ink)">02 人工 Review</text>
+
+                  <circle cx="582" cy="154" r="11" fill="var(--accent-editorial)" fill-opacity="0.18" data-git-halo="2" style="opacity:0"/>
+                  <circle cx="582" cy="154" r="5.5" fill="var(--ink)"/>
+                  <text x="572" y="136" font-size="11.5" fill="var(--ink)">03 交付上线</text>
+                </svg>
+
+                <div class="soia-git-tabs">
+                  <button type="button" class="soia-git-tab is-active" data-git-step="0">01 Skill 自动组装</button>
+                  <button type="button" class="soia-git-tab" data-git-step="1">02 设计总监 Review</button>
+                  <button type="button" class="soia-git-tab" data-git-step="2">03 组件级研发落地</button>
+                </div>
+                <div class="soia-mcp-detail" data-git-desc style="margin-top:14px;">
+                  产品或设计师用自然语言描述红松业务需求，AI 自动检索 80% 已封装组件与 Token，几秒内拼装出结构化可预览原型。
+                </div>
+              </div>
+
+              <div class="soia-diff-bar">
+                <div class="soia-diff-pane">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;">
+                    <strong>设计规范基准</strong>
+                    <span class="mono" style="color:var(--accent-editorial);">Token 100%</span>
+                  </div>
+                  <div class="soia-diff-track"><div class="soia-diff-pulse"></div></div>
+                  <div class="mono" style="font-size:11px;color:var(--ink-muted);">字阶 16/24/40px · 栅格 8px · 热区 ≥44px</div>
+                </div>
+                <div class="soia-diff-pane">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;">
+                    <strong>研发还原校验</strong>
+                    <span class="mono" style="color:var(--accent-editorial);">0 px 偏差</span>
+                  </div>
+                  <div class="soia-diff-track"><div class="soia-diff-pulse" style="animation-delay:0.4s"></div></div>
+                  <div class="mono" style="font-size:11px;color:var(--ink-muted);">组件直出代码结构 · 减少反复视觉走查</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>`;
+
+    case 'skill-workbench':
+      return `
+        <div class="udl-stage stage-workbench" data-skill-workbench>
+          <div class="wb-shell">
+            <div class="wb-topbar">
+              <div class="wb-top-left">
+                <div class="wb-dots"><i></i><i></i><i></i></div>
+                <span class="wb-title">AI Design Skill Workbench</span>
+                <span class="wb-demo-badge">交互原型演示 · Demo</span>
+              </div>
+              <div class="wb-view-switch">
+                <button type="button" class="wb-view-btn is-active" data-wb-view="preview">界面预览</button>
+                <button type="button" class="wb-view-btn" data-wb-view="code">代码结构</button>
+              </div>
+            </div>
+
+            <div class="wb-grid">
+              <!-- Left: Natural Language Prompt & Live Skill Execution Trace -->
+              <div class="wb-chat">
+                <div class="wb-messages">
+                  <div class="wb-user-msg" data-wb-user-msg>帮我生成一个会员中心页，调用公司现有组件库，包含等级卡、权益与续费入口。</div>
+                  <div class="wb-ai-trace">
+                    <div class="wb-trace-head">
+                      <span>SKILL ENGINE · TRACE</span>
+                      <span class="mono" data-wb-latency>184ms</span>
+                    </div>
+                    <div class="wb-trace-step is-shown" data-wb-step="0"><i>✓</i><span>语义识别：页面类型为「会员中心」</span></div>
+                    <div class="wb-trace-step is-shown" data-wb-step="1"><i>✓</i><span>组件检索：命中 5 个规范组件与 Design Tokens</span></div>
+                    <div class="wb-trace-step is-shown" data-wb-step="2"><i>✓</i><span>规范校验：色彩 / 字阶 / 8px 栅格全部 PASS</span></div>
+                  </div>
+                </div>
+
+                <div class="wb-presets">
+                  <div class="wb-preset-label">点击体验真实 Skill 触发指令：</div>
+                  <div class="wb-preset-row">
+                    <button type="button" class="wb-preset-btn is-active" data-wb-preset="vip">生成会员中心页</button>
+                    <button type="button" class="wb-preset-btn" data-wb-preset="icons">自然语言调用 Icon</button>
+                    <button type="button" class="wb-preset-btn" data-wb-preset="dark">切暗黑主题 + 强化续费按钮</button>
+                  </div>
+                  <form class="wb-input-bar" data-wb-form>
+                    <input type="text" placeholder="试试输入需求，如：调用设置图标 / 切换暗黑主题..." data-wb-input />
+                    <button type="submit" class="wb-send-btn" aria-label="发送">↑</button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Right: Live Assembled Preview / Real-Time Code -->
+              <div class="wb-preview" data-wb-preview>
+                <div class="wb-canvas-card" data-wb-canvas></div>
+                <div class="wb-code-panel" data-wb-code></div>
+                <div class="wb-audit-bar">
+                  <span data-wb-audit-left>组件复用率 100% · 0 自定义脏样式</span>
+                  <span class="mono" style="color:#16a34a;font-weight:600;">LINT PASS ✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wb-foot-hint">试试点击左侧指令胶囊、输入自定义描述，或点击右上角切换「界面预览 / 代码结构」</div>
+        </div>`;
+
+    case 'stageshow-canvas':
+      return `
+        <div class="udl-stage stage-ss-canvas" data-stageshow-canvas>
+          <div class="ss-row">
+            <div class="ss-pill-box ss-seg" data-ss-seg>
+              <div class="ss-seg-thumb" style="transform:translateX(0%)"></div>
+              <button type="button" class="ss-seg-btn is-active" data-seg-idx="0">基础组件</button>
+              <button type="button" class="ss-seg-btn" data-seg-idx="1">表单组件</button>
+              <button type="button" class="ss-seg-btn" data-seg-idx="2">业务组件</button>
+            </div>
+            <button type="button" class="ss-toggle is-on" data-ss-toggle aria-label="Skill 规范校验"><i></i></button>
+            <div class="ss-pill-box ss-stepper" data-ss-stepper>
+              <span class="ss-stepper-lbl">Gap</span>
+              <button type="button" data-step="-4">−</button>
+              <span class="ss-stepper-val" data-step-val>24</span>
+              <button type="button" data-step="4">+</button>
+            </div>
+          </div>
+
+          <div class="ss-row">
+            <div class="ss-pill-box ss-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <span data-ss-query>Skill · 会员权益卡片</span><span class="ss-caret"></span>
+            </div>
+            <div class="ss-frame-box" data-ss-frame>80% 覆盖</div>
+            <button type="button" class="ss-cta-btn" data-ss-cta>调用组件 Skill</button>
+          </div>
+
+          <div class="ss-row">
+            <div class="ss-pill-box ss-checklist">
+              <button type="button" class="ss-check-item is-done" data-ss-check><span class="ss-check-dot">✓</span><span>Design Tokens</span></button>
+              <button type="button" class="ss-check-item is-done" data-ss-check><span class="ss-check-dot">✓</span><span>全量 Icon 库</span></button>
+              <button type="button" class="ss-check-item" data-ss-check><span class="ss-check-dot">✓</span><span>组件代码输出</span></button>
+            </div>
+            <div class="ss-pill-box ss-slider-wrap">
+              <span class="ss-stepper-lbl">Radius</span>
+              <input type="range" min="4" max="24" value="14" data-ss-slider />
+              <span class="ss-stepper-val" data-ss-slider-val>14px</span>
+            </div>
+            <div class="ss-pill-box ss-ring-pill" title="Color Tokens"><span></span></div>
+            <div class="ss-pill-box ss-ring-pill" style="font-weight:700;font-size:15px;">Aa</div>
+          </div>
+        </div>`;
+
+    case 'stageshow-bento':
+      return `
+        <div class="udl-stage stage-ss-bento">
+          <div class="ss-tile ss-tile-glass">
+            <div class="ss-glass-browser">
+              <div class="ss-browser-bar">
+                <div class="ss-traffic"><i></i><i></i><i></i></div>
+                <div class="ss-url-pill">skill.hongsong.design/preview</div>
+                <div style="width:32px"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">
+                <div style="font-size:34px;font-weight:600;letter-spacing:-0.03em;">80.4% <span style="font-size:12px;font-weight:600;color:#16a34a;background:#dcfce7;padding:3px 8px;border-radius:99px;vertical-align:5px;">+组件复用</span></div>
+                <div class="mono" style="font-size:11px;color:#71717a;">LIVE TOKEN SYNC</div>
+              </div>
+              <div style="display:grid;gap:8px;margin-bottom:16px;">
+                <div class="ss-skeleton" style="width:72%"></div>
+                <div class="ss-skeleton" style="width:46%"></div>
+              </div>
+              <svg viewBox="0 0 360 66" style="width:100%;height:62px;display:block;">
+                <defs>
+                  <linearGradient id="ssCurveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 56 C48 48, 86 24, 134 32 C182 40, 226 14, 280 20 C316 24, 338 10, 360 12 L360 66 L0 66 Z" fill="url(#ssCurveFill)"/>
+                <path d="M0 56 C48 48, 86 24, 134 32 C182 40, 226 14, 280 20 C316 24, 338 10, 360 12" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="354" cy="12" r="4.5" fill="#3b82f6"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="ss-tile ss-tile-dark">
+            <div style="font-size:14px;color:rgba(255,255,255,0.62);letter-spacing:0.04em;">组件 Skill 封装落地</div>
+            <div class="ss-big-num">80%</div>
+            <div style="font-size:13px;line-height:1.6;color:rgba(255,255,255,0.56);">覆盖核心页面模式、间距字阶与高频业务组件，打通设计到代码闭环。</div>
+          </div>
+
+          <div class="ss-tile ss-tile-keys">
+            ${[
+              ['Btn', '按钮'], ['Input', '表单'], ['Card', '卡片'], ['Modal', '弹窗'],
+              ['Tab', '导航'], ['Icon', '图标'], ['Tag', '标签'], ['Token', '规范'],
+            ]
+              .map(([en, zh]) => `<div class="ss-keycap"><span class="mono" style="font-size:10px;color:#71717a;">${en}</span><span>${zh}</span></div>`)
+              .join('')}
+          </div>
+
+          <div class="ss-tile ss-tile-quiet">
+            <div>
+              <div style="font-size:16px;font-weight:600;margin-bottom:4px;">规范自动校验</div>
+              <div style="font-size:13px;color:#71717a;">生成即对齐 Token 与组件属性，杜绝脏样式。</div>
+            </div>
+            <div class="ss-quiet-card">
+              <div class="hui-token-row"><span><i class="hui-swatch" style="background:#3b82f6"></i>color.brand.primary</span><span style="color:#16a34a;font-weight:600;">PASS ✓</span></div>
+              <div class="hui-token-row"><span><i class="hui-swatch" style="background:#111113"></i>space.grid.8px</span><span style="color:#16a34a;font-weight:600;">PASS ✓</span></div>
+              <div class="hui-token-row"><span><i class="hui-swatch" style="background:#f59e0b"></i>radius.card.14</span><span style="color:#16a34a;font-weight:600;">PASS ✓</span></div>
+            </div>
+          </div>
+        </div>`;
+
+    case 'honk-app-showcase':
+      return `
+        <div class="udl-stage stage-honk theme-hongsong" data-honk-stage>
+          <span class="honk-dot" style="width:14px;height:14px;top:16%;left:52%;"></span>
+          <span class="honk-dot" style="width:10px;height:10px;bottom:14%;left:48%;animation-delay:1.2s;"></span>
+          <span class="honk-dot" style="width:12px;height:12px;top:52%;right:7%;animation-delay:0.6s;"></span>
+
+          <div class="honk-left">
+            <div class="honk-mark"><i></i><span>HONGSONG APP · 适老化 UX</span></div>
+            <div class="honk-heading">真正适合<br/><em>千万银龄</em>的<br/>兴趣直播体验。</div>
+            <div class="honk-desc">上线 16 个月累计 1,180 万用户，峰值日活 21.8 万。点击下方场景，直接预览核心交互细节。</div>
+            <div class="honk-tabs">
+              <button type="button" class="honk-tab is-active" data-honk-tab="0"><span>智能兴趣引导 · 首屏即选所爱</span><span class="honk-tab-idx">01</span></button>
+              <button type="button" class="honk-tab" data-honk-tab="1"><span>大字阶直播课堂 · 一键进教室</span><span class="honk-tab-idx">02</span></button>
+              <button type="button" class="honk-tab" data-honk-tab="2"><span>课后社群打卡 · 温暖同好陪伴</span><span class="honk-tab-idx">03</span></button>
+            </div>
+          </div>
+
+          <div class="honk-right">
+            <div class="honk-phone-wrap">
+              <div class="honk-bubble honk-bubble-tr">1,180W 用户</div>
+              <div class="honk-bubble honk-bubble-bl">21.8W DAU</div>
+              <div class="honk-phone-bezel">
+                <div class="honk-phone-notch"></div>
+                <div class="honk-phone-screen">
+                  <div class="honk-status-bar"><span>9:41</span><span>5G</span></div>
+                  <div class="honk-screen-body">
+                    <!-- Scene 0: Onboarding -->
+                    <div class="honk-scene is-active" data-honk-scene="0">
+                      <div style="font-size:18px;font-weight:700;line-height:1.3;margin-top:4px;">您平时喜欢<br/>哪些兴趣课程？</div>
+                      <div style="font-size:12px;color:#71717a;">选好后为您推荐专属免费直播课</div>
+                      <div class="hui-chip-row" style="margin-top:6px;">
+                        <span class="hui-chip is-on" data-toggle-chip>声乐合唱</span>
+                        <span class="hui-chip is-on" data-toggle-chip>电子琴 / 钢琴</span>
+                        <span class="hui-chip" data-toggle-chip>毛笔书法</span>
+                        <span class="hui-chip is-on" data-toggle-chip>形体舞蹈</span>
+                        <span class="hui-chip" data-toggle-chip>国画写意</span>
+                        <span class="hui-chip" data-toggle-chip>手机摄影</span>
+                      </div>
+                      <div class="hui-card" style="margin-top:auto;">
+                        <div style="font-size:12px;color:#71717a;margin-bottom:4px;">已为您匹配 3 门免费课</div>
+                        <div style="font-size:14px;font-weight:700;margin-bottom:10px;">零基础声乐发声 · 今晚 19:30</div>
+                        <button type="button" class="hui-btn-demo" style="background:#C63127;">一键进入课堂</button>
+                      </div>
+                    </div>
+
+                    <!-- Scene 1: Live Class -->
+                    <div class="honk-scene" data-honk-scene="1">
+                      <div style="border-radius:16px;overflow:hidden;position:relative;height:152px;">
+                        <img src="assets/hongsong-silver/06-master-teaching.jpg" alt="名师直播课堂" style="width:100%;height:100%;object-fit:cover;" />
+                        <span style="position:absolute;top:10px;left:10px;background:#C63127;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;">LIVE · 3,842人在学</span>
+                      </div>
+                      <div style="font-size:16px;font-weight:700;">名师钢琴指法精讲课</div>
+                      <div class="hui-card" style="display:flex;justify-content:space-between;align-items:center;">
+                        <div>
+                          <div style="font-size:13px;font-weight:600;">大字号字幕已开启</div>
+                          <div style="font-size:11px;color:#71717a;">清晰听讲 · 支持一键回放</div>
+                        </div>
+                        <span style="width:32px;height:32px;border-radius:50%;background:#fee2e2;color:#c63127;display:inline-flex;align-items:center;justify-content:center;font-weight:700;">Aa</span>
+                      </div>
+                      <button type="button" class="hui-btn-demo" style="background:#18181b;margin-top:auto;">举手连麦提问</button>
+                    </div>
+
+                    <!-- Scene 2: Community -->
+                    <div class="honk-scene" data-honk-scene="2">
+                      <div style="font-size:17px;font-weight:700;margin-top:4px;">今日学习打卡</div>
+                      <div class="hui-card">
+                        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;">
+                          <strong>张阿姨 · 书法班</strong><span style="color:#c63127;">刚刚打卡</span>
+                        </div>
+                        <div style="border-radius:10px;overflow:hidden;height:96px;margin-bottom:8px;">
+                          <img src="assets/hongsong-silver/03-calligraphy.jpg" alt="书法打卡" style="width:100%;height:100%;object-fit:cover;" />
+                        </div>
+                        <div style="font-size:12px;color:#52525b;">“今天跟着老师练了半小时竹叶，越写越静心！”</div>
+                      </div>
+                      <div class="hui-card" style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;">
+                        <span style="font-size:13px;font-weight:600;">已连续学习 28 天</span>
+                        <span style="font-size:12px;color:#c63127;font-weight:700;">送花鼓励 +1</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+    default:
+      return '';
+  }
+}
+
+function renderMediaItem(item, title) {
+  if (typeof item === 'string') {
+    return `<div class="udl-media-full"><img src="${item}" alt="${title}" loading="lazy" decoding="async" /></div>`;
+  }
+  if (item && item.stage) {
+    return `<div class="udl-media-full">${renderMotionStage(item.stage)}</div>`;
+  }
+  if (item && item.src) {
+    return `<div class="udl-media-full"><img src="${item.src}" alt="${title}" loading="lazy" decoding="async" /></div>`;
+  }
+  return '';
+}
+
+function openModal(id, pushHistory = true) {
+  const list = PORTFOLIO_DATA.projects;
+  const idx = list.findIndex((p) => p.id === id);
+  if (idx === -1) return;
+
+  activeProjectId = id;
+  if (pushHistory && window.location.hash !== `#work/${id}`) {
+    window.history.pushState({ workId: id }, '', `#work/${id}`);
+  }
+
+  const p = list[idx];
+  const related = list.filter((item) => item.id !== id).slice(0, 2);
+  const fullTitle = loc(p.title);
+  const titleParts = fullTitle.split(' · ');
+  const mainTitle = titleParts[0] || fullTitle;
+  const subTitle = titleParts[1] || `${loc(p.categoryLabel)} · ${p.year}`;
+
+  $('#modalMetaTop').textContent = `${loc(p.categoryLabel)} · ${p.year}`;
+  if (p.caseLayout === 'editorial-soia') {
+    const relatedHtml = related
+      .map(
+        (r) => `
+          <article class="udl-card" data-jump="${r.id}" tabindex="0" role="button">
+            <div class="udl-frame">
+              ${renderWorkPlate(r, false)}
+            </div>
+            <div class="udl-caption">
+              <span class="udl-title">${loc(r.title)}</span>
+              <span class="udl-sub">${loc(r.categoryLabel)} · ${r.year}</span>
+            </div>
+          </article>`
+      )
+      .join('');
+    $('#modalBody').innerHTML = renderHongsongSoiaCase(relatedHtml, t('modal.top'), t('modal.related'));
+    bindHongsongSoiaInteractions($('#modalBody'), $('#modalSheet'));
+  } else {
+    $('#modalBody').innerHTML = `
+    <div class="udl-case-banner">
+      ${renderWorkPlate(p, true)}
+    </div>
+
+    <div class="udl-case-header" id="udlCaseHeader">
+      <div class="udl-case-left">
+        <h2 class="udl-case-title" id="modalTitle">${mainTitle}</h2>
+        <p class="udl-case-subtitle">${subTitle}</p>
+
+        <div class="udl-collapse">
+          <div class="udl-meta-stack">
+            <div>
+              <span class="udl-meta-row-lbl">${t('modal.client')}</span>
+              <span class="udl-meta-row-val">${loc(p.client)}</span>
+            </div>
+            <div>
+              <span class="udl-meta-row-lbl">${t('modal.role')}</span>
+              <span class="udl-meta-row-val">${loc(p.role)}</span>
+            </div>
+            <div>
+              <span class="udl-meta-row-lbl">${t('modal.deliverables')}</span>
+              <span class="udl-meta-row-val">${loc(p.deliverables).join(' / ')}</span>
+            </div>
+            ${
+              p.metrics?.length
+                ? `<div>
+                    <span class="udl-meta-row-lbl">${lang === 'zh' ? '业务结果' : 'Impact'}</span>
+                    <span class="udl-meta-row-val udl-impact-val">${p.metrics.map((m) => `${m.value} ${loc(m.label)}`).join(' · ')}</span>
+                  </div>`
+                : ''
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="udl-case-right">
+        <div class="udl-editorial-body">
+          <p>${loc(p.narrative.overview)}</p>
+          <p>${loc(p.narrative.approach)}</p>
+        </div>
+
+        <div class="udl-collapse">
+          <div class="udl-editorial-body udl-editorial-more">
+            <p>${loc(p.narrative.challenge)}</p>
+            <p>${loc(p.narrative.outcome)}</p>
+          </div>
+        </div>
+
+        <button type="button" class="udl-more-btn" id="udlMoreBtn">${t('modal.more')}</button>
+      </div>
+    </div>
+
+    <div class="udl-case-media">
+      ${(p.media || [])
+        .map((block) => {
+          if (block.type === 'pair' && Array.isArray(block.items)) {
+            const ratioCls = block.ratio ? ` is-${block.ratio}` : '';
+            return `
+            <div class="udl-media-pair${ratioCls}">
+              ${block.items.map((item) => renderMediaItem(item, loc(p.title))).join('')}
+            </div>`;
+          }
+          if (block.type === 'editorial') {
+            const paras = loc(block.paragraphs) || [];
+            return `
+            <div class="udl-editorial-break">
+              ${block.title ? `<h3 class="udl-editorial-break-title">${loc(block.title)}</h3>` : ''}
+              <div class="udl-editorial-break-copy">
+                ${paras.map((line) => `<p>${line}</p>`).join('')}
+              </div>
+            </div>`;
+          }
+          if (block.type === 'offset-left' || block.type === 'offset-right') {
+            return `
+            <div class="udl-media-offset is-${block.type}">
+              <div class="udl-media-offset-frame">
+                <img src="${block.src}" alt="${loc(p.title)}" loading="lazy" decoding="async" />
+              </div>
+            </div>`;
+          }
+          if (block.type === 'stage' && block.stage) {
+            return `<div class="udl-media-full">${renderMotionStage(block.stage)}</div>`;
+          }
+          if (block.type === 'placeholder' || !block.src) {
+            const tone = block.tone || p.placeholderTone || '#EAE6DF';
+            const ink = block.ink || p.placeholderInk || '#1A1918';
+            return `
+            <div class="udl-media-full">
+              <div class="udl-plate udl-plate-media" style="--plate-bg:${tone};--plate-fg:${ink};">
+                <span class="udl-plate-caption mono">${loc(block.label || p.title)}</span>
+              </div>
+            </div>`;
+          }
+          return `
+          <div class="udl-media-full">
+            <img src="${block.src}" alt="${block.caption ? loc(block.caption) : loc(p.title)}" loading="lazy" decoding="async" />
+            ${block.caption ? `<div class="udl-media-caption mono">${loc(block.caption)}</div>` : ''}
+          </div>`;
+        })
+        .join('')}
+    </div>
+
+    <div class="udl-related">
+      <div class="udl-related-head">
+        <span>${t('modal.related')}</span>
+        <button type="button" class="udl-more-btn" id="udlScrollTopBtn" style="margin-top:0">${t('modal.top')}</button>
+      </div>
+      <div class="udl-related-grid">
+        ${related
+          .map(
+            (r) => `
+          <article class="udl-card" data-jump="${r.id}" tabindex="0" role="button">
+            <div class="udl-frame">
+              ${renderWorkPlate(r, false)}
+            </div>
+            <div class="udl-caption">
+              <span class="udl-title">${loc(r.title)}</span>
+              <span class="udl-sub">${loc(r.categoryLabel)} · ${r.year}</span>
+            </div>
+          </article>`
+          )
+          .join('')}
+      </div>
+    </div>
+  `;
+  }
+
+  const moreBtn = $('#udlMoreBtn');
+  const headerEl = $('#udlCaseHeader');
+  if (moreBtn && headerEl) {
+    moreBtn.addEventListener('click', () => {
+      const expanded = headerEl.classList.toggle('is-expanded');
+      moreBtn.textContent = expanded ? t('modal.less') : t('modal.more');
+    });
+  }
+
+  $$('[data-soia-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = $(btn.getAttribute('data-soia-jump'));
+      const sheetEl = $('#modalSheet');
+      if (target && sheetEl) {
+        sheetEl.scrollTo({ top: Math.max(0, target.offsetTop - 72), behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Looping live voice-dictation micro-demo (1:1 soia-work-case)
+  $$('[data-soia-voice]').forEach((el) => {
+    const textEl = el.querySelector('[data-dict-text]');
+    const matchEl = el.querySelector('[data-dict-match]');
+    const stateEl = el.querySelector('[data-dict-state]');
+    const pinEl = el.querySelector('[data-dict-pin]');
+    const phrases = [
+      { text: '帮我找今晚七点半的声乐免费直播课', match: '✓ 已匹配：零基础声乐发声直播课 · 今晚 19:30' },
+      { text: '我想看毛笔书法入门和课后打卡', match: '✓ 已匹配：红松书法零基础班 · 每日作业点评' },
+    ];
+    let pIdx = 0;
+    let cIdx = 0;
+
+    const stepLoop = () => {
+      if (!document.body.contains(el)) return;
+      const cur = phrases[pIdx];
+      if (cIdx <= cur.text.length) {
+        if (textEl) textEl.textContent = cur.text.slice(0, cIdx);
+        if (matchEl) matchEl.classList.remove('is-shown');
+        if (stateEl) stateEl.textContent = 'Listening';
+        if (pinEl) pinEl.innerHTML = '<span class="soia-pin-inner soia-wave"><i></i><i></i><i></i></span>';
+        cIdx += 1;
+        setTimeout(stepLoop, 125);
+      } else {
+        if (stateEl) stateEl.textContent = 'Matching';
+        if (pinEl) pinEl.innerHTML = '<span class="soia-pin-inner"><span class="soia-spinner"></span></span>';
+        setTimeout(() => {
+          if (!document.body.contains(el)) return;
+          if (matchEl) {
+            matchEl.textContent = cur.match;
+            matchEl.classList.add('is-shown');
+          }
+          if (stateEl) stateEl.textContent = 'Matched';
+          setTimeout(() => {
+            pIdx = (pIdx + 1) % phrases.length;
+            cIdx = 0;
+            stepLoop();
+          }, 2200);
+        }, 680);
+      }
+    };
+    stepLoop();
+  });
+
+  $('#udlScrollTopBtn').addEventListener('click', () => {
+    $('#modalSheet').scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  $$('[data-jump]').forEach((card) => {
+    const jump = () => {
+      openModal(card.getAttribute('data-jump'));
+      $('#modalSheet').scrollTop = 0;
+    };
+    card.addEventListener('click', jump);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        jump();
+      }
+    });
+  });
+
+  // Interactive wiring for Soiawork-style Hongsong AI Design System chapters
+  $$('[data-soia-bento]').forEach((el) => {
+    el.querySelectorAll('[data-soia-switch]').forEach((sw) => {
+      sw.addEventListener('click', () => sw.classList.toggle('is-on'));
+    });
+    el.querySelectorAll('[data-soia-ping]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ 已调用组件';
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      });
+    });
+  });
+
+  $$('[data-soia-strategy]').forEach((el) => {
+    const detail = el.querySelector('[data-skill-detail]');
+    const pills = Array.from(el.querySelectorAll('[data-skill-key]'));
+    const info = {
+      vip: '[HsVipCard] 加载会员等级卡结构、权益 4 宫格间距（8px 栅格）与续费主按钮对比度约束（≥ 7:1）。',
+      live: '[HsLiveRoom] 加载红松直播教室布局规范：16:9 讲师视窗、大字号实时字幕区与底部一键连麦操作栏。',
+      icon: '[HsIconRegistry] 索引红松全量官方矢量图标库（24px / 1.5px 描边），按语义直接返回组件名。',
+      elder: '[HsElderTypography] 强制适老化最小正文字号 ≥ 16px、行高 1.6、高对比度文字色阶。',
+      lint: '[HsDesignLint] 自动扫描生成页面中的硬编码色值、非规范间距与未封装组件并给出修复建议。',
+    };
+    pills.forEach((p) => {
+      p.addEventListener('click', () => {
+        pills.forEach((x) => x.classList.remove('is-active'));
+        p.classList.add('is-active');
+        if (detail) detail.textContent = info[p.getAttribute('data-skill-key')] || '';
+      });
+    });
+  });
+
+  $$('[data-soia-pipeline]').forEach((el) => {
+    const tabs = Array.from(el.querySelectorAll('[data-git-step]'));
+    const halos = Array.from(el.querySelectorAll('[data-git-halo]'));
+    const desc = el.querySelector('[data-git-desc]');
+    const copy = [
+      '产品或设计师用自然语言描述红松业务需求，AI 自动检索 80% 已封装组件与 Token，几秒内拼装出结构化可预览原型。',
+      '在独立走查分支内直接对照原型完成 1–2 轮人工设计 Review，重点把控适老化层级、视觉呼吸感与边缘状态。',
+      '通过规范校验后输出清晰组件结构与属性映射给研发主线，大幅压缩传统“切图 → 还原 → 返工走查”沟通损耗。',
+    ];
+    tabs.forEach((t, idx) => {
+      t.addEventListener('click', () => {
+        tabs.forEach((x, i) => x.classList.toggle('is-active', i === idx));
+        halos.forEach((h, i) => { h.style.opacity = i === idx ? '1' : '0'; });
+        if (desc) desc.textContent = copy[idx];
+      });
+    });
+  });
+
+  // Interactive wiring for AI Component Skill Workbench (Case 02 Flagship)
+  $$('[data-skill-workbench]').forEach((wb) => {
+    const userMsgEl = wb.querySelector('[data-wb-user-msg]');
+    const stepEls = Array.from(wb.querySelectorAll('[data-wb-step]'));
+    const latencyEl = wb.querySelector('[data-wb-latency]');
+    const previewPane = wb.querySelector('[data-wb-preview]');
+    const canvasEl = wb.querySelector('[data-wb-canvas]');
+    const codeEl = wb.querySelector('[data-wb-code]');
+    const auditLeft = wb.querySelector('[data-wb-audit-left]');
+    const presetBtns = Array.from(wb.querySelectorAll('[data-wb-preset]'));
+    const viewBtns = Array.from(wb.querySelectorAll('[data-wb-view]'));
+    const form = wb.querySelector('[data-wb-form]');
+    const input = wb.querySelector('[data-wb-input]');
+
+    const PRESETS = {
+      vip: {
+        prompt: '帮我生成一个会员中心页，调用公司现有组件库，包含等级卡、权益与续费入口。',
+        latency: '184ms',
+        dark: false,
+        steps: [
+          '语义识别：页面类型为「会员中心」',
+          '组件检索：命中 HsVipCard / HsPerkGrid / HsButton 等 5 个组件',
+          '规范校验：色彩 Token / 字阶 / 8px 栅格全部 PASS',
+        ],
+        audit: '调用 5 个企业组件 · 0 自定义脏样式（演示示例）',
+        render: () => `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:16px;">会员中心</strong>
+            <span class="mono" style="font-size:11px;opacity:0.55;">HsPageHeader</span>
+          </div>
+          <div class="wb-vip-banner">
+            <div>
+              <div style="font-size:11px;opacity:0.72;letter-spacing:0.12em;">HONGSONG VIP</div>
+              <div style="font-size:18px;font-weight:700;margin-top:3px;">金卡会员 · 有效期至 2027.06</div>
+            </div>
+            <span style="padding:5px 11px;border-radius:99px;background:rgba(247,230,196,0.16);font-size:11px;font-weight:600;">已享 4 项权益</span>
+          </div>
+          <div class="wb-perk-grid">
+            <div class="wb-perk">名师精讲</div>
+            <div class="wb-perk">无限回放</div>
+            <div class="wb-perk">专属助教</div>
+            <div class="wb-perk">线下雅集</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(17,17,19,0.03);font-size:12px;">
+            <span>最近订单 · 年度兴趣会员续费</span>
+            <span class="mono" style="opacity:0.65;">已完成</span>
+          </div>
+          <button type="button" class="hui-btn-demo" style="margin-top:auto;background:#18181b;">立即续费 · 享老学员立减</button>`,
+        code: `// 示例结构（基于企业组件 Skill 生成）
+import { HsPage, HsVipCard, HsPerkGrid, HsOrderRow, HsButton } from '@design/components';
+
+export function MemberCenter() {
+  return (
+    <HsPage token="surface.default" padding="space.16">
+      <HsVipCard tier="gold" expire="2027-06" />
+      <HsPerkGrid columns={4} items={['名师精讲', '无限回放', '专属助教', '线下雅集']} />
+      <HsOrderRow title="年度兴趣会员续费" status="done" />
+      <HsButton variant="primary" size="lg" block>立即续费 · 享老学员立减</HsButton>
+    </HsPage>
+  );
+}`,
+      },
+      icons: {
+        prompt: '帮我调用搜索、消息、个人中心、设置、收藏、日历、通知、返回等官方 Icon。',
+        latency: '112ms',
+        dark: false,
+        steps: [
+          '语义识别：Icon 资产检索（8 个高频业务图标）',
+          '资产匹配：直接返回企业矢量图标库 Token（不重绘图标）',
+          '尺寸校验：统一 24×24px / 1.5px 描边规范 PASS',
+        ],
+        audit: '命中 8/8 官方矢量 Icon · 点击图标查看调用名（演示示例）',
+        render: () => {
+          const icons = [
+            ['hs-search', '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'],
+            ['hs-message', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
+            ['hs-user', '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-4 14.4-4 16 0"/>'],
+            ['hs-settings', '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1"/>'],
+            ['hs-star', '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'],
+            ['hs-calendar', '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'],
+            ['hs-bell', '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'],
+            ['hs-back', '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'],
+          ];
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:15px;">企业全量 Icon 库匹配结果</strong>
+              <span class="mono" style="font-size:11px;color:#3b82f6;" data-wb-picked-icon>hs-search · 24px</span>
+            </div>
+            <div class="wb-icon-showcase">
+              ${icons
+                .map(
+                  ([name, path], idx) => `
+                <button type="button" class="wb-icon-tile ${idx === 0 ? 'is-picked' : ''}" data-icon-name="${name}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${path}</svg>
+                  <span>${name}</span>
+                </button>`
+                )
+                .join('')}
+            </div>
+            <div class="mono" style="margin-top:auto;padding:10px 12px;border-radius:10px;background:#141418;color:#a5b4fc;font-size:11.5px;" data-wb-icon-snippet>
+              &lt;HsIcon name="hs-search" size={24} stroke={1.5} /&gt;
+            </div>`;
+        },
+        code: `// 示例结构（直接索引企业 Icon 库，禁止重新生成图标）
+import { HsIcon } from '@design/icons';
+
+export const NavIcons = [
+  <HsIcon name="hs-search" size={24} />,
+  <HsIcon name="hs-message" size={24} />,
+  <HsIcon name="hs-user" size={24} />,
+  <HsIcon name="hs-settings" size={24} />,
+];`,
+      },
+      dark: {
+        prompt: '切换为深色主题 Token，并强化主续费按钮的品牌对比度，保持原有组件规范。',
+        latency: '146ms',
+        dark: true,
+        steps: [
+          '主题切换：surface.default → surface.dark（全局 Token 映射）',
+          '主按钮强化：CTA 切换为 brand.vermilion，对比度 ≥ 7.2:1',
+          '回归校验：保留全部原有组件结构，无硬编码色值',
+        ],
+        audit: '暗黑主题 Token 100% 映射 · WCAG AA/AAA 对比度通过',
+        render: () => `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:16px;color:#fff;">会员中心 · Dark Mode</strong>
+            <span class="mono" style="font-size:11px;color:#a1a1aa;">theme="dark"</span>
+          </div>
+          <div class="wb-vip-banner">
+            <div>
+              <div style="font-size:11px;opacity:0.78;letter-spacing:0.12em;">HONGSONG VIP · DARK TOKEN</div>
+              <div style="font-size:18px;font-weight:700;margin-top:3px;">金卡会员 · 有效期至 2027.06</div>
+            </div>
+            <span style="padding:5px 11px;border-radius:99px;background:rgba(247,230,196,0.22);font-size:11px;font-weight:600;">已享 4 项权益</span>
+          </div>
+          <div class="wb-perk-grid">
+            <div class="wb-perk">名师精讲</div>
+            <div class="wb-perk">无限回放</div>
+            <div class="wb-perk">专属助教</div>
+            <div class="wb-perk">线下雅集</div>
+          </div>
+          <button type="button" class="hui-btn-demo" style="margin-top:auto;background:linear-gradient(135deg,#E24B3B,#C63127);box-shadow:0 10px 26px rgba(226,75,59,0.38);">立即续费 · 尊享年度权益</button>`,
+        code: `// 示例结构（通过语义化 Token 一键切换深色模式）
+<HsThemeProvider theme="dark">
+  <HsPage token="surface.dark" padding="space.16">
+    <HsVipCard tier="gold" />
+    <HsButton variant="brand-emphasis" contrast="AAA" block>
+      立即续费 · 尊享年度权益
+    </HsButton>
+  </HsPage>
+</HsThemeProvider>`,
+      },
+    };
+
+    const runPreset = (key, customPrompt = '') => {
+      const cfg = PRESETS[key] || PRESETS.vip;
+      presetBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-wb-preset') === key));
+      if (userMsgEl) userMsgEl.textContent = customPrompt || cfg.prompt;
+      if (latencyEl) latencyEl.textContent = cfg.latency;
+      previewPane?.classList.toggle('is-dark', !!cfg.dark);
+
+      stepEls.forEach((el, idx) => {
+        el.classList.remove('is-shown');
+        const span = el.querySelector('span');
+        if (span && cfg.steps[idx]) span.textContent = cfg.steps[idx];
+        setTimeout(() => el.classList.add('is-shown'), 90 + idx * 140);
+      });
+
+      if (canvasEl) {
+        canvasEl.innerHTML = cfg.render();
+        canvasEl.querySelectorAll('[data-icon-name]').forEach((tile) => {
+          tile.addEventListener('click', () => {
+            canvasEl.querySelectorAll('[data-icon-name]').forEach((t) => t.classList.remove('is-picked'));
+            tile.classList.add('is-picked');
+            const name = tile.getAttribute('data-icon-name');
+            const picked = canvasEl.querySelector('[data-wb-picked-icon]');
+            const snip = canvasEl.querySelector('[data-wb-icon-snippet]');
+            if (picked) picked.textContent = `${name} · 24px`;
+            if (snip) snip.textContent = `<HsIcon name="${name}" size={24} stroke={1.5} />`;
+          });
+        });
+      }
+      if (codeEl) codeEl.textContent = cfg.code;
+      if (auditLeft) auditLeft.textContent = cfg.audit;
+    };
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => runPreset(btn.getAttribute('data-wb-preset')));
+    });
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-wb-view');
+        viewBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        previewPane?.classList.toggle('show-code', mode === 'code');
+      });
+    });
+
+    if (form && input) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+        const lower = val.toLowerCase();
+        const key = lower.includes('图标') || lower.includes('icon')
+          ? 'icons'
+          : lower.includes('暗') || lower.includes('黑') || lower.includes('dark')
+            ? 'dark'
+            : 'vip';
+        runPreset(key, val);
+        input.value = '';
+      });
+    }
+
+    runPreset('vip');
+  });
+
+  // Interactive wiring for Benji Stageshow Component Canvas
+  $$('[data-stageshow-canvas]').forEach((canvas) => {
+    const seg = canvas.querySelector('[data-ss-seg]');
+    const thumb = seg?.querySelector('.ss-seg-thumb');
+    const segBtns = seg ? Array.from(seg.querySelectorAll('.ss-seg-btn')) : [];
+    const queryEl = canvas.querySelector('[data-ss-query]');
+    const frameEl = canvas.querySelector('[data-ss-frame]');
+    const queries = ['Skill · 会员权益卡片', 'Skill · 表单与校验流', 'Skill · 订单列表页'];
+    const frames = ['80% 覆盖', 'Token 同步', '代码直出'];
+    let segIdx = 0;
+
+    const setSeg = (i) => {
+      segIdx = i;
+      segBtns.forEach((b, bi) => b.classList.toggle('is-active', bi === i));
+      if (thumb) thumb.style.transform = `translateX(${i * 100}%)`;
+      if (queryEl) queryEl.textContent = queries[i];
+      if (frameEl) frameEl.textContent = frames[i];
+    };
+
+    let autoSeg = setInterval(() => setSeg((segIdx + 1) % 3), 3400);
+    segBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        clearInterval(autoSeg);
+        setSeg(i);
+      });
+    });
+
+    canvas.querySelectorAll('[data-ss-toggle]').forEach((tBtn) => {
+      tBtn.addEventListener('click', () => tBtn.classList.toggle('is-on'));
+    });
+
+    const stepValEl = canvas.querySelector('[data-step-val]');
+    let gapVal = 24;
+    canvas.querySelectorAll('[data-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gapVal = Math.max(8, Math.min(48, gapVal + Number(btn.getAttribute('data-step'))));
+        if (stepValEl) stepValEl.textContent = String(gapVal);
+      });
+    });
+
+    canvas.querySelectorAll('[data-ss-check]').forEach((chk) => {
+      chk.addEventListener('click', () => chk.classList.toggle('is-done'));
+    });
+
+    const slider = canvas.querySelector('[data-ss-slider]');
+    const sliderVal = canvas.querySelector('[data-ss-slider-val]');
+    if (slider && sliderVal) {
+      slider.addEventListener('input', () => {
+        sliderVal.textContent = `${slider.value}px`;
+      });
+    }
+
+    const cta = canvas.querySelector('[data-ss-cta]');
+    if (cta) {
+      cta.addEventListener('click', () => {
+        cta.textContent = '✓ 已生成组件代码';
+        setTimeout(() => {
+          cta.textContent = '调用组件 Skill';
+        }, 1600);
+      });
+    }
+  });
+
+  // Interactive wiring for Honk.me-style Mobile App Showcase
+  $$('[data-honk-stage]').forEach((stage) => {
+    const tabs = Array.from(stage.querySelectorAll('[data-honk-tab]'));
+    const scenes = Array.from(stage.querySelectorAll('[data-honk-scene]'));
+    let cur = 0;
+
+    const activate = (idx) => {
+      cur = idx;
+      tabs.forEach((tBtn, i) => tBtn.classList.toggle('is-active', i === idx));
+      scenes.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    };
+
+    let timer = setInterval(() => activate((cur + 1) % scenes.length), 4200);
+    tabs.forEach((tBtn, i) => {
+      tBtn.addEventListener('click', () => {
+        clearInterval(timer);
+        activate(i);
+      });
+    });
+
+    stage.querySelectorAll('[data-toggle-chip]').forEach((chip) => {
+      chip.addEventListener('click', () => chip.classList.toggle('is-on'));
+    });
+  });
+
+  // Interactive wiring for Blade of Blood Step-by-Step Coloring Player
+  $$('[data-blade-process]').forEach((player) => {
+    const img = player.querySelector('[data-bp-img]');
+    const tabs = Array.from(player.querySelectorAll('[data-bp-src]'));
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach((tBtn) => tBtn.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        if (img) img.src = btn.getAttribute('data-bp-src');
+      });
+    });
+  });
+
+  // Pointer parallax for live U-D-L motion stages
+  $$('[data-parallax-stage]').forEach((stage) => {
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      stage.style.setProperty('--mx', nx.toFixed(3));
+      stage.style.setProperty('--my', ny.toFixed(3));
+    });
+    stage.addEventListener('pointerleave', () => {
+      stage.style.setProperty('--mx', '0');
+      stage.style.setProperty('--my', '0');
+    });
+  });
+
+  // U-D-L auto-hiding floating modal topbar on scroll down / reveal on scroll up
+  const sheet = $('#modalSheet');
+  const modalNav = $('.udl-modal-nav');
+  if (sheet && modalNav) {
+    modalNav.classList.remove('is-hidden');
+    let lastScrollTop = 0;
+    sheet.onscroll = () => {
+      const st = sheet.scrollTop;
+      if (st > 140 && st > lastScrollTop + 8) {
+        modalNav.classList.add('is-hidden');
+      } else if (st < lastScrollTop - 6 || st <= 60) {
+        modalNav.classList.remove('is-hidden');
+      }
+      lastScrollTop = st;
+    };
+  }
+
+  const modal = $('#projectModal');
+  window.__bonLastModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  modal.inert = false;
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('is-locked');
+  $('#modalSheet').scrollTop = 0;
+  $('#modalSheet').focus();
+}
+
+function closeModal(fromPopState = false) {
+  if (!activeProjectId) return;
+  activeProjectId = null;
+  // Interactive wiring for Soiawork-style Hongsong AI Design System chapters
+  $$('[data-soia-bento]').forEach((el) => {
+    el.querySelectorAll('[data-soia-switch]').forEach((sw) => {
+      sw.addEventListener('click', () => sw.classList.toggle('is-on'));
+    });
+    el.querySelectorAll('[data-soia-ping]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ 已调用组件';
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      });
+    });
+  });
+
+  $$('[data-soia-strategy]').forEach((el) => {
+    const detail = el.querySelector('[data-skill-detail]');
+    const pills = Array.from(el.querySelectorAll('[data-skill-key]'));
+    const info = {
+      vip: '[HsVipCard] 加载会员等级卡结构、权益 4 宫格间距（8px 栅格）与续费主按钮对比度约束（≥ 7:1）。',
+      live: '[HsLiveRoom] 加载红松直播教室布局规范：16:9 讲师视窗、大字号实时字幕区与底部一键连麦操作栏。',
+      icon: '[HsIconRegistry] 索引红松全量官方矢量图标库（24px / 1.5px 描边），按语义直接返回组件名。',
+      elder: '[HsElderTypography] 强制适老化最小正文字号 ≥ 16px、行高 1.6、高对比度文字色阶。',
+      lint: '[HsDesignLint] 自动扫描生成页面中的硬编码色值、非规范间距与未封装组件并给出修复建议。',
+    };
+    pills.forEach((p) => {
+      p.addEventListener('click', () => {
+        pills.forEach((x) => x.classList.remove('is-active'));
+        p.classList.add('is-active');
+        if (detail) detail.textContent = info[p.getAttribute('data-skill-key')] || '';
+      });
+    });
+  });
+
+  $$('[data-soia-pipeline]').forEach((el) => {
+    const tabs = Array.from(el.querySelectorAll('[data-git-step]'));
+    const halos = Array.from(el.querySelectorAll('[data-git-halo]'));
+    const desc = el.querySelector('[data-git-desc]');
+    const copy = [
+      '产品或设计师用自然语言描述红松业务需求，AI 自动检索 80% 已封装组件与 Token，几秒内拼装出结构化可预览原型。',
+      '在独立走查分支内直接对照原型完成 1–2 轮人工设计 Review，重点把控适老化层级、视觉呼吸感与边缘状态。',
+      '通过规范校验后输出清晰组件结构与属性映射给研发主线，大幅压缩传统“切图 → 还原 → 返工走查”沟通损耗。',
+    ];
+    tabs.forEach((t, idx) => {
+      t.addEventListener('click', () => {
+        tabs.forEach((x, i) => x.classList.toggle('is-active', i === idx));
+        halos.forEach((h, i) => { h.style.opacity = i === idx ? '1' : '0'; });
+        if (desc) desc.textContent = copy[idx];
+      });
+    });
+  });
+
+  // Interactive wiring for AI Component Skill Workbench (Case 02 Flagship)
+  $$('[data-skill-workbench]').forEach((wb) => {
+    const userMsgEl = wb.querySelector('[data-wb-user-msg]');
+    const stepEls = Array.from(wb.querySelectorAll('[data-wb-step]'));
+    const latencyEl = wb.querySelector('[data-wb-latency]');
+    const previewPane = wb.querySelector('[data-wb-preview]');
+    const canvasEl = wb.querySelector('[data-wb-canvas]');
+    const codeEl = wb.querySelector('[data-wb-code]');
+    const auditLeft = wb.querySelector('[data-wb-audit-left]');
+    const presetBtns = Array.from(wb.querySelectorAll('[data-wb-preset]'));
+    const viewBtns = Array.from(wb.querySelectorAll('[data-wb-view]'));
+    const form = wb.querySelector('[data-wb-form]');
+    const input = wb.querySelector('[data-wb-input]');
+
+    const PRESETS = {
+      vip: {
+        prompt: '帮我生成一个会员中心页，调用公司现有组件库，包含等级卡、权益与续费入口。',
+        latency: '184ms',
+        dark: false,
+        steps: [
+          '语义识别：页面类型为「会员中心」',
+          '组件检索：命中 HsVipCard / HsPerkGrid / HsButton 等 5 个组件',
+          '规范校验：色彩 Token / 字阶 / 8px 栅格全部 PASS',
+        ],
+        audit: '调用 5 个企业组件 · 0 自定义脏样式（演示示例）',
+        render: () => `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:16px;">会员中心</strong>
+            <span class="mono" style="font-size:11px;opacity:0.55;">HsPageHeader</span>
+          </div>
+          <div class="wb-vip-banner">
+            <div>
+              <div style="font-size:11px;opacity:0.72;letter-spacing:0.12em;">HONGSONG VIP</div>
+              <div style="font-size:18px;font-weight:700;margin-top:3px;">金卡会员 · 有效期至 2027.06</div>
+            </div>
+            <span style="padding:5px 11px;border-radius:99px;background:rgba(247,230,196,0.16);font-size:11px;font-weight:600;">已享 4 项权益</span>
+          </div>
+          <div class="wb-perk-grid">
+            <div class="wb-perk">名师精讲</div>
+            <div class="wb-perk">无限回放</div>
+            <div class="wb-perk">专属助教</div>
+            <div class="wb-perk">线下雅集</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(17,17,19,0.03);font-size:12px;">
+            <span>最近订单 · 年度兴趣会员续费</span>
+            <span class="mono" style="opacity:0.65;">已完成</span>
+          </div>
+          <button type="button" class="hui-btn-demo" style="margin-top:auto;background:#18181b;">立即续费 · 享老学员立减</button>`,
+        code: `// 示例结构（基于企业组件 Skill 生成）
+import { HsPage, HsVipCard, HsPerkGrid, HsOrderRow, HsButton } from '@design/components';
+
+export function MemberCenter() {
+  return (
+    <HsPage token="surface.default" padding="space.16">
+      <HsVipCard tier="gold" expire="2027-06" />
+      <HsPerkGrid columns={4} items={['名师精讲', '无限回放', '专属助教', '线下雅集']} />
+      <HsOrderRow title="年度兴趣会员续费" status="done" />
+      <HsButton variant="primary" size="lg" block>立即续费 · 享老学员立减</HsButton>
+    </HsPage>
+  );
+}`,
+      },
+      icons: {
+        prompt: '帮我调用搜索、消息、个人中心、设置、收藏、日历、通知、返回等官方 Icon。',
+        latency: '112ms',
+        dark: false,
+        steps: [
+          '语义识别：Icon 资产检索（8 个高频业务图标）',
+          '资产匹配：直接返回企业矢量图标库 Token（不重绘图标）',
+          '尺寸校验：统一 24×24px / 1.5px 描边规范 PASS',
+        ],
+        audit: '命中 8/8 官方矢量 Icon · 点击图标查看调用名（演示示例）',
+        render: () => {
+          const icons = [
+            ['hs-search', '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'],
+            ['hs-message', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
+            ['hs-user', '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-4 14.4-4 16 0"/>'],
+            ['hs-settings', '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1"/>'],
+            ['hs-star', '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'],
+            ['hs-calendar', '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'],
+            ['hs-bell', '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'],
+            ['hs-back', '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'],
+          ];
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:15px;">企业全量 Icon 库匹配结果</strong>
+              <span class="mono" style="font-size:11px;color:#3b82f6;" data-wb-picked-icon>hs-search · 24px</span>
+            </div>
+            <div class="wb-icon-showcase">
+              ${icons
+                .map(
+                  ([name, path], idx) => `
+                <button type="button" class="wb-icon-tile ${idx === 0 ? 'is-picked' : ''}" data-icon-name="${name}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${path}</svg>
+                  <span>${name}</span>
+                </button>`
+                )
+                .join('')}
+            </div>
+            <div class="mono" style="margin-top:auto;padding:10px 12px;border-radius:10px;background:#141418;color:#a5b4fc;font-size:11.5px;" data-wb-icon-snippet>
+              &lt;HsIcon name="hs-search" size={24} stroke={1.5} /&gt;
+            </div>`;
+        },
+        code: `// 示例结构（直接索引企业 Icon 库，禁止重新生成图标）
+import { HsIcon } from '@design/icons';
+
+export const NavIcons = [
+  <HsIcon name="hs-search" size={24} />,
+  <HsIcon name="hs-message" size={24} />,
+  <HsIcon name="hs-user" size={24} />,
+  <HsIcon name="hs-settings" size={24} />,
+];`,
+      },
+      dark: {
+        prompt: '切换为深色主题 Token，并强化主续费按钮的品牌对比度，保持原有组件规范。',
+        latency: '146ms',
+        dark: true,
+        steps: [
+          '主题切换：surface.default → surface.dark（全局 Token 映射）',
+          '主按钮强化：CTA 切换为 brand.vermilion，对比度 ≥ 7.2:1',
+          '回归校验：保留全部原有组件结构，无硬编码色值',
+        ],
+        audit: '暗黑主题 Token 100% 映射 · WCAG AA/AAA 对比度通过',
+        render: () => `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:16px;color:#fff;">会员中心 · Dark Mode</strong>
+            <span class="mono" style="font-size:11px;color:#a1a1aa;">theme="dark"</span>
+          </div>
+          <div class="wb-vip-banner">
+            <div>
+              <div style="font-size:11px;opacity:0.78;letter-spacing:0.12em;">HONGSONG VIP · DARK TOKEN</div>
+              <div style="font-size:18px;font-weight:700;margin-top:3px;">金卡会员 · 有效期至 2027.06</div>
+            </div>
+            <span style="padding:5px 11px;border-radius:99px;background:rgba(247,230,196,0.22);font-size:11px;font-weight:600;">已享 4 项权益</span>
+          </div>
+          <div class="wb-perk-grid">
+            <div class="wb-perk">名师精讲</div>
+            <div class="wb-perk">无限回放</div>
+            <div class="wb-perk">专属助教</div>
+            <div class="wb-perk">线下雅集</div>
+          </div>
+          <button type="button" class="hui-btn-demo" style="margin-top:auto;background:linear-gradient(135deg,#E24B3B,#C63127);box-shadow:0 10px 26px rgba(226,75,59,0.38);">立即续费 · 尊享年度权益</button>`,
+        code: `// 示例结构（通过语义化 Token 一键切换深色模式）
+<HsThemeProvider theme="dark">
+  <HsPage token="surface.dark" padding="space.16">
+    <HsVipCard tier="gold" />
+    <HsButton variant="brand-emphasis" contrast="AAA" block>
+      立即续费 · 尊享年度权益
+    </HsButton>
+  </HsPage>
+</HsThemeProvider>`,
+      },
+    };
+
+    const runPreset = (key, customPrompt = '') => {
+      const cfg = PRESETS[key] || PRESETS.vip;
+      presetBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-wb-preset') === key));
+      if (userMsgEl) userMsgEl.textContent = customPrompt || cfg.prompt;
+      if (latencyEl) latencyEl.textContent = cfg.latency;
+      previewPane?.classList.toggle('is-dark', !!cfg.dark);
+
+      stepEls.forEach((el, idx) => {
+        el.classList.remove('is-shown');
+        const span = el.querySelector('span');
+        if (span && cfg.steps[idx]) span.textContent = cfg.steps[idx];
+        setTimeout(() => el.classList.add('is-shown'), 90 + idx * 140);
+      });
+
+      if (canvasEl) {
+        canvasEl.innerHTML = cfg.render();
+        canvasEl.querySelectorAll('[data-icon-name]').forEach((tile) => {
+          tile.addEventListener('click', () => {
+            canvasEl.querySelectorAll('[data-icon-name]').forEach((t) => t.classList.remove('is-picked'));
+            tile.classList.add('is-picked');
+            const name = tile.getAttribute('data-icon-name');
+            const picked = canvasEl.querySelector('[data-wb-picked-icon]');
+            const snip = canvasEl.querySelector('[data-wb-icon-snippet]');
+            if (picked) picked.textContent = `${name} · 24px`;
+            if (snip) snip.textContent = `<HsIcon name="${name}" size={24} stroke={1.5} />`;
+          });
+        });
+      }
+      if (codeEl) codeEl.textContent = cfg.code;
+      if (auditLeft) auditLeft.textContent = cfg.audit;
+    };
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => runPreset(btn.getAttribute('data-wb-preset')));
+    });
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-wb-view');
+        viewBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        previewPane?.classList.toggle('show-code', mode === 'code');
+      });
+    });
+
+    if (form && input) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+        const lower = val.toLowerCase();
+        const key = lower.includes('图标') || lower.includes('icon')
+          ? 'icons'
+          : lower.includes('暗') || lower.includes('黑') || lower.includes('dark')
+            ? 'dark'
+            : 'vip';
+        runPreset(key, val);
+        input.value = '';
+      });
+    }
+
+    runPreset('vip');
+  });
+
+  // Interactive wiring for Benji Stageshow Component Canvas
+  $$('[data-stageshow-canvas]').forEach((canvas) => {
+    const seg = canvas.querySelector('[data-ss-seg]');
+    const thumb = seg?.querySelector('.ss-seg-thumb');
+    const segBtns = seg ? Array.from(seg.querySelectorAll('.ss-seg-btn')) : [];
+    const queryEl = canvas.querySelector('[data-ss-query]');
+    const frameEl = canvas.querySelector('[data-ss-frame]');
+    const queries = ['Skill · 会员权益卡片', 'Skill · 表单与校验流', 'Skill · 订单列表页'];
+    const frames = ['80% 覆盖', 'Token 同步', '代码直出'];
+    let segIdx = 0;
+
+    const setSeg = (i) => {
+      segIdx = i;
+      segBtns.forEach((b, bi) => b.classList.toggle('is-active', bi === i));
+      if (thumb) thumb.style.transform = `translateX(${i * 100}%)`;
+      if (queryEl) queryEl.textContent = queries[i];
+      if (frameEl) frameEl.textContent = frames[i];
+    };
+
+    let autoSeg = setInterval(() => setSeg((segIdx + 1) % 3), 3400);
+    segBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        clearInterval(autoSeg);
+        setSeg(i);
+      });
+    });
+
+    canvas.querySelectorAll('[data-ss-toggle]').forEach((tBtn) => {
+      tBtn.addEventListener('click', () => tBtn.classList.toggle('is-on'));
+    });
+
+    const stepValEl = canvas.querySelector('[data-step-val]');
+    let gapVal = 24;
+    canvas.querySelectorAll('[data-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gapVal = Math.max(8, Math.min(48, gapVal + Number(btn.getAttribute('data-step'))));
+        if (stepValEl) stepValEl.textContent = String(gapVal);
+      });
+    });
+
+    canvas.querySelectorAll('[data-ss-check]').forEach((chk) => {
+      chk.addEventListener('click', () => chk.classList.toggle('is-done'));
+    });
+
+    const slider = canvas.querySelector('[data-ss-slider]');
+    const sliderVal = canvas.querySelector('[data-ss-slider-val]');
+    if (slider && sliderVal) {
+      slider.addEventListener('input', () => {
+        sliderVal.textContent = `${slider.value}px`;
+      });
+    }
+
+    const cta = canvas.querySelector('[data-ss-cta]');
+    if (cta) {
+      cta.addEventListener('click', () => {
+        cta.textContent = '✓ 已生成组件代码';
+        setTimeout(() => {
+          cta.textContent = '调用组件 Skill';
+        }, 1600);
+      });
+    }
+  });
+
+  // Interactive wiring for Honk.me-style Mobile App Showcase
+  $$('[data-honk-stage]').forEach((stage) => {
+    const tabs = Array.from(stage.querySelectorAll('[data-honk-tab]'));
+    const scenes = Array.from(stage.querySelectorAll('[data-honk-scene]'));
+    let cur = 0;
+
+    const activate = (idx) => {
+      cur = idx;
+      tabs.forEach((tBtn, i) => tBtn.classList.toggle('is-active', i === idx));
+      scenes.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    };
+
+    let timer = setInterval(() => activate((cur + 1) % scenes.length), 4200);
+    tabs.forEach((tBtn, i) => {
+      tBtn.addEventListener('click', () => {
+        clearInterval(timer);
+        activate(i);
+      });
+    });
+
+    stage.querySelectorAll('[data-toggle-chip]').forEach((chip) => {
+      chip.addEventListener('click', () => chip.classList.toggle('is-on'));
+    });
+  });
+
+  // Interactive wiring for Blade of Blood Step-by-Step Coloring Player
+  $$('[data-blade-process]').forEach((player) => {
+    const img = player.querySelector('[data-bp-img]');
+    const tabs = Array.from(player.querySelectorAll('[data-bp-src]'));
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach((tBtn) => tBtn.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        if (img) img.src = btn.getAttribute('data-bp-src');
+      });
+    });
+  });
+
+  // Pointer parallax for live U-D-L motion stages
+  $$('[data-parallax-stage]').forEach((stage) => {
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      stage.style.setProperty('--mx', nx.toFixed(3));
+      stage.style.setProperty('--my', ny.toFixed(3));
+    });
+    stage.addEventListener('pointerleave', () => {
+      stage.style.setProperty('--mx', '0');
+      stage.style.setProperty('--my', '0');
+    });
+  });
+
+  // U-D-L auto-hiding floating modal topbar on scroll down / reveal on scroll up
+  const sheet = $('#modalSheet');
+  const modalNav = $('.udl-modal-nav');
+  if (sheet && modalNav) {
+    modalNav.classList.remove('is-hidden');
+    let lastScrollTop = 0;
+    sheet.onscroll = () => {
+      const st = sheet.scrollTop;
+      if (st > 140 && st > lastScrollTop + 8) {
+        modalNav.classList.add('is-hidden');
+      } else if (st < lastScrollTop - 6 || st <= 60) {
+        modalNav.classList.remove('is-hidden');
+      }
+      lastScrollTop = st;
+    };
+  }
+
+  const modal = $('#projectModal');
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden', 'true');
+  modal.inert = true;
+  document.body.classList.remove('is-locked');
+  if (window.__bonLastModalTrigger && typeof window.__bonLastModalTrigger.focus === 'function') {
+    window.__bonLastModalTrigger.focus({ preventScroll: true });
+    window.__bonLastModalTrigger = null;
+  }
+  if (!fromPopState && window.location.hash.startsWith('#work/')) {
+    window.history.replaceState(null, '', '#works');
+  }
+}
+
+async function copyWithInlineFeedback(btn, text, restoreFn) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // fallback silently
+  }
+  const original = btn.innerHTML;
+  btn.textContent = t('contact.copied');
+  clearTimeout(btn._timer);
+  btn._timer = setTimeout(() => {
+    btn.innerHTML = original;
+    if (restoreFn) restoreFn();
+  }, 1600);
+}
+
+function updateClock() {
+  const el = $('#liveClock');
+  if (!el) return;
+  try {
+    el.textContent = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Shanghai',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date());
+  } catch {
+    el.textContent = '--:--';
+  }
+}
+
+function observeReveals() {
+  if (revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
+  );
+  $$('.reveal:not(.is-visible)').forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 80) {
+      el.classList.add('is-visible');
+    } else {
+      revealObserver.observe(el);
+    }
+  });
+}
+
+function setupScrollSpy() {
+  const sections = ['works', 'experience', 'about', 'contact']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  const progressEl = $('#scrollProgress');
+  const navSectionEl = $('#navSectionLabel');
+  const heroGridEl = $('.hero-grid');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sectionLabels = {
+    works: '01 / WORKS',
+    experience: '02 / EXPERIENCE',
+    about: '03 / ABOUT',
+    contact: '04 / CONTACT',
+  };
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    $('#siteNav').classList.toggle('is-scrolled', y > 10);
+
+    if (progressEl) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progressEl.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxScroll)).toFixed(4)})`;
+    }
+
+    // Gentle Hero scroll parallax & soft fade as user enters Works
+    if (heroGridEl && !reducedMotion && !document.body.classList.contains('is-intro-active')) {
+      const vh = window.innerHeight || 800;
+      const ratio = Math.min(1, Math.max(0, y / (vh * 0.85)));
+      heroGridEl.style.transform = ratio > 0.005 ? `translate3d(0, ${(-ratio * 42).toFixed(1)}px, 0)` : '';
+      heroGridEl.style.opacity = ratio > 0.005 ? String((1 - ratio * 0.68).toFixed(3)) : '';
+    }
+
+    let active = '';
+    const offset = window.innerHeight * 0.32;
+    sections.forEach((s) => {
+      if (y + offset >= s.offsetTop) active = s.id;
+    });
+    if (window.innerHeight + y >= document.documentElement.scrollHeight - 40) {
+      active = 'contact';
+    }
+    $$('.dock-tile').forEach((tile) => {
+      tile.classList.toggle('is-active', tile.getAttribute('data-section') === active);
+    });
+    if (navSectionEl) {
+      if (active && y > window.innerHeight * 0.45) {
+        navSectionEl.textContent = sectionLabels[active] || '';
+        navSectionEl.classList.add('is-visible');
+      } else {
+        navSectionEl.classList.remove('is-visible');
+      }
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+function renderAll() {
+  renderI18n();
+  renderHero();
+  renderWorks();
+  renderExperience();
+  renderAbout();
+  renderContact();
+  if (activeProjectId) openModal(activeProjectId);
+  observeReveals();
+}
+
+function bindEvents() {
+  $('#langToggle').addEventListener('click', () => {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    localStorage.setItem('bon-lang', lang);
+    renderAll();
+  });
+
+  $('#themeToggle').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  $$('.dock-tile').forEach((tile) => {
+    tile.addEventListener('click', () => tile.blur());
+  });
+
+  $('#modalCloseBtn').addEventListener('click', () => closeModal(false));
+  $('#modalBackBtn').addEventListener('click', () => closeModal(false));
+
+  window.addEventListener('popstate', () => {
+    const match = window.location.hash.match(/^#work\/(.+)$/);
+    if (match) {
+      openModal(match[1], false);
+    } else if (activeProjectId) {
+      closeModal(true);
+    }
+  });
+
+  const showToast = (msg) => {
+    const toast = $('#siteToast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-shown');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('is-shown'), 1800);
+  };
+
+  const copyBtn = $('#copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = PORTFOLIO_DATA.profile.contact.email;
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        // Fallback if clipboard API restricted
+      }
+      copyBtn.classList.add('is-copied');
+      showToast(lang === 'zh' ? `已复制 ${email}` : `Copied ${email}`);
+      clearTimeout(copyBtn._timer);
+      copyBtn._timer = setTimeout(() => copyBtn.classList.remove('is-copied'), 1800);
+    });
+  }
+
+  const wechatBtn = $('#wechatBtn');
+  const wechatPopover = $('#wechatPopover');
+  const wechatWrap = $('#wechatWrap');
+  const setWechatOpen = (open) => {
+    wechatPopover.inert = !open;
+    wechatPopover.classList.toggle('is-open', open);
+    wechatPopover.setAttribute('aria-hidden', String(!open));
+    wechatBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  wechatBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setWechatOpen(!wechatPopover.classList.contains('is-open'));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wechatWrap.contains(e.target)) setWechatOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (activeProjectId) closeModal();
+      setWechatOpen(false);
+    }
+  });
+}
+
+function initDeepLink() {
+  const match = window.location.hash.match(/^#work\/(.+)$/);
+  if (match) openModal(match[1], false);
+}
+
+function initSketchbookTilt() {
+  const stage = $('#bookStage');
+  const book = $('#sketchbookCard');
+  const trigger = $('#polaroidTrigger');
+  const polaroid = $('#polaroidLift');
+  if (!book) return;
+
+  let hideTimer = null;
+
+  const openPolaroid = () => {
+    clearTimeout(hideTimer);
+    if (!polaroid) return;
+    polaroid.inert = false;
+    book.classList.add('is-open');
+    polaroid.classList.add('is-lifted');
+    polaroid.setAttribute('aria-hidden', 'false');
+  };
+
+  const closePolaroid = () => {
+    clearTimeout(hideTimer);
+    if (!polaroid) return;
+    polaroid.classList.remove('is-lifted');
+    polaroid.setAttribute('aria-hidden', 'true');
+    polaroid.inert = true;
+  };
+
+  const scheduleClosePolaroid = () => {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      closePolaroid();
+    }, 90);
+  };
+
+  if (trigger && polaroid) {
+    // Desktop: hover over the Polaroid lifts, enlarges & micro-rotates seamlessly
+    trigger.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') openPolaroid();
+    });
+    trigger.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') scheduleClosePolaroid();
+    });
+
+    polaroid.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') clearTimeout(hideTimer);
+    });
+    polaroid.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') {
+        closePolaroid();
+        book.classList.remove('is-open');
+      }
+    });
+
+    // Touch / mobile fallback: tap toggles the lifted Polaroid cleanly
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (polaroid.classList.contains('is-lifted')) {
+        closePolaroid();
+      } else {
+        openPolaroid();
+      }
+    });
+    polaroid.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closePolaroid();
+    });
+  }
+
+  // Keep book closing cleanly when pointer leaves the entire stage on desktop
+  if (stage) {
+    stage.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') {
+        closePolaroid();
+        book.classList.remove('is-open');
+      }
+    });
+  }
+
+  book.addEventListener('click', () => {
+    const opening = !book.classList.contains('is-open');
+    book.classList.toggle('is-open', opening);
+    if (!opening) closePolaroid();
+  });
+
+  book.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const opening = !book.classList.contains('is-open');
+      book.classList.toggle('is-open', opening);
+      if (!opening) closePolaroid();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (stage && !stage.contains(e.target)) {
+      closePolaroid();
+      book.classList.remove('is-open');
+    }
+  });
+}
+
+function runIntroCurtain() {
+  const curtain = $('#introCurtain');
+  if (!curtain) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const forceIntro = params.get('intro') === '1';
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isWorkDeepLink = window.location.hash.startsWith('#work/');
+  let alreadySeen = false;
+  try {
+    alreadySeen = sessionStorage.getItem('bon_intro_seen') === '1';
+  } catch {
+    alreadySeen = false;
+  }
+
+  if (reduced || isWorkDeepLink || (alreadySeen && !forceIntro)) {
+    curtain.remove();
+    return;
+  }
+
+  document.body.classList.add('is-intro-active');
+  const fillEl = $('#introFill');
+  const statusEl = $('#introStatus');
+  const wordEl = $('#introWord');
+  requestAnimationFrame(() => wordEl?.classList.add('is-in'));
+
+  // Track REAL asset readiness: document.fonts + homepage project cover images
+  const coverUrls = PORTFOLIO_DATA.projects.map((p) => p.cover).filter(Boolean);
+  const totalTasks = coverUrls.length + 1;
+  let completedTasks = 0;
+
+  const markDone = () => {
+    completedTasks = Math.min(totalTasks, completedTasks + 1);
+  };
+
+  if (document.fonts && document.fonts.ready) {
+    Promise.race([
+      document.fonts.ready,
+      new Promise((r) => setTimeout(r, 320)),
+    ]).then(markDone).catch(markDone);
+  } else {
+    markDone();
+  }
+
+  coverUrls.forEach((src) => {
+    const img = new Image();
+    img.src = src;
+    if (img.decode) {
+      img.decode().then(markDone).catch(markDone);
+    } else {
+      img.onload = markDone;
+      img.onerror = markDone;
+    }
+  });
+
+  // Safety cap so slow network never stalls the intro past 0.85s
+  const start = performance.now();
+  const minDuration = 340;
+  let displayProgress = 0;
+  let finished = false;
+
+  const performMorph = () => {
+    if (finished) return;
+    finished = true;
+    try {
+      sessionStorage.setItem('bon_intro_seen', '1');
+    } catch {
+      // ignore storage errors
+    }
+
+    const targetEl = $('.hero-en');
+    curtain.classList.add('is-morphing');
+
+    if (wordEl && targetEl) {
+      const from = wordEl.getBoundingClientRect();
+      const to = targetEl.getBoundingClientRect();
+      const dx = to.left - from.left;
+      const dy = to.top - from.top;
+      const sx = from.width > 0 ? to.width / from.width : 1;
+      const sy = from.height > 0 ? to.height / from.height : 1;
+      const s = (sx + sy) / 2;
+
+      wordEl.classList.add('is-flying');
+      wordEl.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+    }
+
+    // Stagger surrounding Hero copy & dock in as Bon glides home
+    setTimeout(() => {
+      document.body.classList.add('is-intro-landing');
+    }, 120);
+
+    setTimeout(() => {
+      document.body.classList.remove('is-intro-active', 'is-intro-landing');
+      curtain.remove();
+    }, 620);
+  };
+
+  const tick = (now) => {
+    const elapsed = now - start;
+    const realRatio = completedTasks / totalTasks;
+    const timeRatio = Math.min(1, elapsed / minDuration);
+    const target = elapsed > 850 ? 1 : Math.min(realRatio, timeRatio);
+    displayProgress += (target - displayProgress) * 0.24;
+    if (target >= 1 && displayProgress > 0.97) displayProgress = 1;
+
+    const pct = Math.round(displayProgress * 100);
+    if (fillEl) fillEl.style.transform = `scaleX(${displayProgress.toFixed(4)})`;
+    if (statusEl) statusEl.textContent = `${String(pct).padStart(3, '0')}%`;
+
+    if (displayProgress < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      if (fillEl) fillEl.style.transform = 'scaleX(1)';
+      if (statusEl) statusEl.textContent = '100%';
+      setTimeout(performMorph, 60);
+    }
+  };
+
+  requestAnimationFrame(tick);
+}
+
+initTheme();
+renderAll();
+runIntroCurtain();
+bindEvents();
+function initMosaicCursor() {
+  const canvas = $('#mosaicCursor');
+  if (!canvas) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (reduced || !finePointer) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const CELL = 8; // 8px crisp mosaic pixel grid
+  const cells = new Map(); // key "gx,gy" -> { gx, gy, life, maxLife, alpha }
+  let rafId = null;
+  let lastGx = null;
+  let lastGy = null;
+
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const spawn = (gx, gy, alpha = 0.24, maxLife = 340) => {
+    const key = `${gx},${gy}`;
+    cells.set(key, { gx, gy, born: performance.now(), maxLife, alpha });
+  };
+
+  const render = (now) => {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const baseRgb = isDark ? '236, 236, 240' : '24, 24, 28';
+
+    for (const [key, c] of cells.entries()) {
+      const age = now - c.born;
+      if (age >= c.maxLife) {
+        cells.delete(key);
+        continue;
+      }
+      const p = 1 - age / c.maxLife;
+      // Stepped pixel fade for crisp mosaic feel
+      const stepped = Math.ceil(p * 4) / 4;
+      ctx.fillStyle = `rgba(${baseRgb}, ${(c.alpha * stepped).toFixed(3)})`;
+      ctx.fillRect(c.gx * CELL, c.gy * CELL, CELL - 1, CELL - 1);
+    }
+
+    if (cells.size > 0) {
+      rafId = requestAnimationFrame(render);
+    } else {
+      rafId = null;
+    }
+  };
+
+  const kick = () => {
+    if (!rafId) rafId = requestAnimationFrame(render);
+  };
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const gx = Math.floor(e.clientX / CELL);
+      const gy = Math.floor(e.clientY / CELL);
+
+      if (gx === lastGx && gy === lastGy) return;
+
+      // Interpolate cells between previous and current grid pos for silky trail
+      if (lastGx !== null && lastGy !== null) {
+        const dx = gx - lastGx;
+        const dy = gy - lastGy;
+        const steps = Math.min(8, Math.max(Math.abs(dx), Math.abs(dy)));
+        for (let i = 1; i <= steps; i++) {
+          const ix = Math.round(lastGx + (dx * i) / steps);
+          const iy = Math.round(lastGy + (dy * i) / steps);
+          spawn(ix, iy, 0.22, 320);
+          // Subtle 1-bit dither neighbor on fast moves
+          if (steps >= 3 && Math.random() < 0.42) {
+            const ox = Math.random() < 0.5 ? -1 : 1;
+            const oy = Math.random() < 0.5 ? -1 : 1;
+            spawn(ix + ox, iy + oy, 0.12, 220);
+          }
+        }
+      } else {
+        spawn(gx, gy, 0.24, 340);
+      }
+
+      lastGx = gx;
+      lastGy = gy;
+      kick();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener('pointerleave', () => {
+    lastGx = null;
+    lastGy = null;
+  });
+}
+
+const heroBon = $('#heroBon');
+if (heroBon) {
+  heroBon.addEventListener('click', () => {
+    heroBon.classList.remove('is-wave');
+    void heroBon.offsetWidth;
+    heroBon.classList.add('is-wave');
+    clearTimeout(heroBon._waveTimer);
+    heroBon._waveTimer = setTimeout(() => heroBon.classList.remove('is-wave'), 780);
+  });
+}
+
+initHeroCanvas();
+initMosaicCursor();
+initMagnetics();
+initSketchbookTilt();
+initDeepLink();
+setupScrollSpy();
+updateClock();
+setInterval(updateClock, 30000);
