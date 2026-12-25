@@ -707,13 +707,13 @@
       // --- Scene 1: Prompt ---
       const op1In = t < 0.25 ? clamp01(t / 0.22) : 1;
       const op1Out = 1 - clamp01((t - 2.02) / 0.22);
-      const op1LoopIn = clamp01((t - 11.65) / 0.28);
+      const op1LoopIn = clamp01((t - 11.42) / 0.28);
       const op1 = Math.max(op1In * op1Out, op1LoopIn);
-      setLayer($('scene1'), op1, (1 - op1) * 8);
+      setLayer($('scene1'), op1, (1 - op1) * 7);
 
       const typeP = clamp01((t - 0.35) / 1.15);
       const chars = Math.floor(typeP * PROMPT_STR.length);
-      typedText.textContent = t < 11.4 ? PROMPT_STR.slice(0, chars) : '';
+      typedText.textContent = t < 11.35 ? PROMPT_STR.slice(0, chars) : '准备生成下一个组件…';
       caret.style.opacity = (t < 1.9 && Math.floor(t * 6) % 2 === 0) ? '1' : '0';
 
       // Send button micro-press at t=1.90
@@ -785,9 +785,9 @@
 
       // --- Scene 5: Brand Lockup ---
       const op5In = clamp01((t - 9.98) / 0.24);
-      const op5Out = 1 - clamp01((t - 11.30) / 0.22);
+      const op5Out = 1 - clamp01((t - 11.38) / 0.24);
       const op5 = op5In * op5Out;
-      setLayer($('scene5'), op5, (1 - op5) * 8, lerp(0.95, 1, op5In));
+      setLayer($('scene5'), op5, (1 - op5) * 7, lerp(0.95, 1, op5In));
 
       // --- Cursor Choreography (Drives Every Change) ---
       // Waypoints: start(620,340) -> sendBtn(638,260) -> applyBtn(675,375) -> themeSwitch(728,118) -> rest(620,340)
