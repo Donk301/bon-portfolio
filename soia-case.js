@@ -49,6 +49,18 @@ export function renderHongsongSoiaCase(relatedHtml, topLabel, relatedLabel) {
 
     <div class="soia-case-body">
       <!-- ====================================================================
+           00 · 60fps 产品动效演示短片（纯 seek(t) 弹簧变形 × 光标驱动）
+           ==================================================================== -->
+      <div style="margin-bottom: 36px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #f5f5f7; box-shadow: 0 20px 50px -24px rgba(22,22,24,0.14);">
+        <iframe
+          src="./motion-reel.html"
+          title="红松 AI Design Skill 60fps 交互动效演示"
+          style="display: block; width: 100%; height: clamp(320px, 44vw, 520px); border: 0;"
+          loading="eager"
+        ></iframe>
+      </div>
+
+      <!-- ====================================================================
            00 · 嵌入式多会话红松 AI 工作台（先看最终跑起来的样子）
            ==================================================================== -->
       <div class="soia-wb-wrap" data-hs-workbench>
