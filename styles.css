@@ -803,7 +803,7 @@ button {
   background: transparent;
   text-align: left;
   cursor: pointer;
-  opacity: 0.72;
+  opacity: 0.88;
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
 }
 
@@ -831,7 +831,7 @@ button {
 
 .exp-nav-idx {
   font-size: 11px;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   letter-spacing: 0.08em;
 }
 
@@ -844,7 +844,7 @@ button {
 
 .exp-nav-period {
   font-size: 11.5px;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   white-space: nowrap;
 }
 
@@ -1235,9 +1235,9 @@ button {
 }
 
 .book-cover-sub {
-  font-size: 8.5px;
-  letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.36);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .book-hint {
@@ -2348,7 +2348,7 @@ button {
   }
 
   .book-cover-sub {
-    font-size: 7px;
+    font-size: 11px;
   }
 
   .polaroid-lift {
@@ -7053,4 +7053,98 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
     box-shadow: none !important;
     pointer-events: auto !important;
   }
+}
+
+
+/* ==========================================================================
+   V117 · Full-Walkthrough 5-Point Precision Polish (Hero 4B + Layering + Dock)
+   ========================================================================== */
+
+/* 1. Strict stacking context: Hero never intercepts clicks on Works */
+.hero {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+.works-index-band,
+.section {
+  position: relative;
+  z-index: 3;
+  background: var(--bg);
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+#works,
+#experience,
+#about,
+#contact {
+  scroll-margin-top: var(--nav-h);
+}
+
+/* 2. Active Dock tile matches the exact dawood.works hover morph (dead-center) */
+@media (min-width: 901px) {
+  .dock-tile.is-active {
+    width: 78px;
+  }
+
+  .dock-tile.is-active .dock-icon {
+    opacity: 0;
+    transform: translate(-50%, -44px);
+  }
+
+  .dock-tile.is-active .dock-label {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* 3. Dark mode white-cover visual integration (Apple DESIGN.md surface harmony) */
+[data-theme='dark'] .works-preview-frame {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #141417;
+}
+
+[data-theme='dark'] .works-preview-frame img {
+  filter: brightness(0.86) contrast(1.04);
+}
+
+/* 4B. Full-screen 100svh Swiss poster typographic dominance */
+@media (min-width: 901px) {
+  .hero,
+  .hero-inner {
+    min-height: 100svh;
+  }
+
+  .hero-en {
+    font-size: clamp(96px, 15vw, 216px);
+    letter-spacing: -0.06em;
+    line-height: 0.88;
+  }
+
+  .hero-zh {
+    font-size: clamp(28px, 3.4vw, 46px);
+  }
+
+  .hero-statement {
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.62;
+  }
+}
+
+/* 5. Self-contained monumental 04 / CONTACT closing stage */
+.section-contact {
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+}
+
+.section-contact > .container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
