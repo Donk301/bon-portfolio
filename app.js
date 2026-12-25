@@ -291,6 +291,7 @@ function renderWorks() {
     const firstProjId = visibleGroups[0]?.items[0]?.projectId || 'hongsong-ai-design-system';
     const firstProj = projectMap.get(firstProjId) || PORTFOLIO_DATA.projects[0];
 
+    let itemIdx = 0;
     const renderGroup = (g) => `
       <div class="works-group">
         <header class="works-group-head">
@@ -300,14 +301,14 @@ function renderWorks() {
           ${g.items
             .map((item) => {
               const proj = projectMap.get(item.projectId);
-              const isFirst = item.projectId === firstProjId;
+              const isFirst = itemIdx === 0;
+              itemIdx += 1;
               return `
             <li class="works-group-item">
               <button type="button" class="works-group-btn ${isFirst ? 'is-active' : ''}" data-open-work="${item.projectId}">
                 ${proj?.cover ? `<img class="works-mobile-thumb" src="${proj.cover}" alt="${loc(item.title)}" loading="lazy" decoding="async" />` : ''}
                 <span class="works-item-copy">
                   <span class="works-item-title">${loc(item.title)}</span>
-                  ${proj?.year ? `<span class="works-item-year mono">${proj.year}</span>` : ''}
                 </span>
               </button>
             </li>`;
@@ -328,7 +329,7 @@ function renderWorks() {
           </div>
           <div class="works-preview-caption">
             <span class="works-preview-title" id="worksPreviewTitle">${loc(firstProj.title)}</span>
-            <span class="works-preview-cta mono" id="worksPreviewYear">${firstProj.year || ''} · ${lang === 'zh' ? '查看案例' : 'View Case'}</span>
+            <span class="works-preview-cta mono" id="worksPreviewYear">${lang === 'zh' ? '查看案例' : 'View Case'}</span>
           </div>
         </button>
       </div>
@@ -343,19 +344,20 @@ function renderWorks() {
     const previewYear = $('#worksPreviewYear');
     const allBtns = Array.from(indexRoot.querySelectorAll('[data-open-work]'));
 
-    const activatePreview = (pid) => {
+    const activatePreview = (pid, activeBtn) => {
       const proj = projectMap.get(pid);
       if (!proj || !previewBox) return;
-      allBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-open-work') === pid));
+      allBtns.forEach((b) => b.classList.toggle('is-active', b === activeBtn));
+      const itemTitle = activeBtn?.querySelector('.works-item-title')?.textContent || loc(proj.title);
+      if (previewTitle) previewTitle.textContent = itemTitle;
+      if (previewYear) previewYear.textContent = lang === 'zh' ? '查看案例' : 'View Case';
       if (previewBox.getAttribute('data-active-work') === pid) return;
       previewBox.setAttribute('data-active-work', pid);
       if (proj.cover && previewImg) {
         previewImg.classList.add('is-swapping');
         setTimeout(() => {
           previewImg.src = proj.cover;
-          previewImg.alt = loc(proj.title);
-          if (previewTitle) previewTitle.textContent = loc(proj.title);
-          if (previewYear) previewYear.textContent = `${proj.year || ''} · ${lang === 'zh' ? '查看案例' : 'View Case'}`;
+          previewImg.alt = itemTitle;
           previewImg.classList.remove('is-swapping');
         }, 120);
       }
@@ -369,8 +371,8 @@ function renderWorks() {
     allBtns.forEach((btn) => {
       const pid = btn.getAttribute('data-open-work');
       btn.addEventListener('click', () => openModal(pid));
-      btn.addEventListener('mouseenter', () => activatePreview(pid));
-      btn.addEventListener('focus', () => activatePreview(pid));
+      btn.addEventListener('mouseenter', () => activatePreview(pid, btn));
+      btn.addEventListener('focus', () => activatePreview(pid, btn));
     });
   }
 
