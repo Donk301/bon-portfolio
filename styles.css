@@ -7112,29 +7112,6 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   filter: brightness(0.86) contrast(1.04);
 }
 
-/* 4B. Full-screen 100svh Swiss poster typographic dominance */
-@media (min-width: 901px) {
-  .hero,
-  .hero-inner {
-    min-height: 100svh;
-  }
-
-  .hero-en {
-    font-size: clamp(96px, 15vw, 216px);
-    letter-spacing: -0.06em;
-    line-height: 0.88;
-  }
-
-  .hero-zh {
-    font-size: clamp(28px, 3.4vw, 46px);
-  }
-
-  .hero-statement {
-    font-size: clamp(17px, 1.4vw, 21px);
-    line-height: 1.62;
-  }
-}
-
 /* 5. Self-contained monumental 04 / CONTACT closing stage */
 .section-contact {
   min-height: calc(100svh - var(--nav-h));
