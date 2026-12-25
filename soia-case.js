@@ -13,7 +13,7 @@ export function renderHongsongSoiaCase(relatedHtml, topLabel, relatedLabel) {
     <div class="soia-hero">
       <div class="soia-hero-kicker">
         <span class="soia-hero-case mono">CASE 01</span>
-        <span class="soia-hero-tag">AI 设计赋能体系 · 北京红松在线科技有限公司</span>
+        <span class="soia-hero-tag">设计系统工程 · 北京红松在线科技有限公司</span>
         <span class="soia-hero-tag mono">2024 — 2026</span>
       </div>
 
@@ -167,86 +167,57 @@ export function renderHongsongSoiaCase(relatedHtml, topLabel, relatedLabel) {
           <span class="soia-chapter-en mono">AI-READY DESIGN SYSTEM</span>
         </div>
 
-        <!-- 02-1 · 实时参数联动 Bento -->
+        <!-- 02-1 · 上下文注意力衰减 × 按需 Skill 路由动态演练台 -->
         <div class="soia-split">
           <div>
-            <h3 class="soia-rail-title">第一步：把审美翻译成<br/>硬约束与语义 Token</h3>
-            <div class="soia-rail-sub mono">LIVE TOKEN PLAYGROUND</div>
+            <h3 class="soia-rail-title">第一步：把审美翻译成<br/>可路由的硬约束</h3>
+            <div class="soia-rail-sub mono">CONTEXT DECAY VS SKILL ROUTING</div>
           </div>
           <div>
             <p class="soia-prose">
-              我停掉了“继续写更长文档”的做法，把红松整个视觉体系拆解成 AI 无法产生歧义的最小单元：<strong>语义色阶、适老字阶、8px 空间栅格与组件状态表</strong>。下面这套实时参数板展示了红松 Token 的真实约束关系——点击色块可直接复制对应 Token，拨动中间的适老开关或圆角滑块，右侧红松直播课卡会立刻按同一套规则同步形变。
+              我停掉了“继续写更长文档”的做法，把红松视觉体系拆解成按需加载的最小约束单元。下面这个实时对比舞台直接演示了<strong>「全量塞 48K 文档」</strong>与<strong>「按需 Skill 路由（仅占 14% 上下文）」</strong>在生成同一张红松直播课卡时的真实差异——点击切换，观察注意力热力、Token 命中与界面还原度的动态变化：
             </p>
           </div>
         </div>
 
-        <div class="soia-bento-shell" data-hs-bento>
-          <!-- Card 1: Styles -->
-          <div class="soia-bento-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <h4 class="soia-bento-title">Styles · 语义色阶</h4>
-              <span class="mono" style="font-size:11px;color:var(--accent-editorial);" data-swatch-hint>点击复制 Token</span>
+        <div class="ctx-sim-shell" data-hs-ctx-sim>
+          <div class="ctx-sim-bar">
+            <div class="ctx-sim-modes" role="tablist" aria-label="切换上下文注入模式">
+              <button type="button" class="ctx-mode-btn is-active" data-ctx-mode="skill">✓ 按需 Skill 路由 · 3.2K Tokens</button>
+              <button type="button" class="ctx-mode-btn" data-ctx-mode="dump">✕ 全量文档硬塞 · 48K Tokens</button>
             </div>
-            <div class="soia-ramps">
-              <div class="soia-ramp-row">
-                ${[
-                  ['#f7f7f8','--hs-gray-50'],['#e4e5e9','--hs-gray-200'],['#c6c8d0','--hs-gray-300'],['#9da1ad','--hs-gray-400'],
-                  ['#747885','--hs-gray-500'],['#4d515c','--hs-gray-600'],['#2c2f36','--hs-gray-800'],['#161618','--hs-gray-900']
-                ].map(([hex, tok]) => `<i style="background:${hex};cursor:pointer" title="${tok}: ${hex}" data-copy-tok="${tok}"></i>`).join('')}
-              </div>
-              <div class="soia-ramp-row">
-                ${[
-                  ['#eef6f1','--hs-pine-50'],['#d2eadc','--hs-pine-100'],['#a6d8bc','--hs-pine-200'],['#73c196','--hs-pine-300'],
-                  ['#3ea770','--hs-pine-400'],['#16794b','--hs-pine-500'],['#105c38','--hs-pine-700'],['#0a3d25','--hs-pine-900']
-                ].map(([hex, tok]) => `<i style="background:${hex};cursor:pointer" title="${tok}: ${hex}" data-copy-tok="${tok}"></i>`).join('')}
-              </div>
-              <div class="soia-ramp-row">
-                ${[
-                  ['#fef2f0','--hs-red-50'],['#fcdad4','--hs-red-100'],['#f7b4a8','--hs-red-200'],['#ee8574','--hs-red-300'],
-                  ['#e25544','--hs-red-400'],['#c9352b','--hs-red-500'],['#9c231b','--hs-red-700'],['#6b140f','--hs-red-900']
-                ].map(([hex, tok]) => `<i style="background:${hex};cursor:pointer" title="${tok}: ${hex}" data-copy-tok="${tok}"></i>`).join('')}
-              </div>
-            </div>
-            <div class="soia-type-scale">
-              <div class="soia-type-row"><strong data-bento-h1 style="font-size:28px;letter-spacing:-0.02em;transition:font-size .25s">红松大字阶</strong><span class="mono" style="font-size:11px;color:var(--ink-muted)" data-bento-h1-px>28px</span></div>
-              <div class="soia-type-row"><span data-bento-body style="font-size:15px;transition:font-size .25s">银龄课程阅读正文</span><span class="mono" style="font-size:11px;color:var(--ink-muted)" data-bento-body-px>15px</span></div>
-            </div>
+            <span class="ctx-sim-status mono" data-ctx-status>AUTO DEMO · 点击可手动切换</span>
           </div>
 
-          <!-- Card 2: Real Controls -->
-          <div class="soia-bento-card">
-            <h4 class="soia-bento-title">Controls · 实时参数联动</h4>
-            <div class="soia-ctrl-row">
-              <span style="font-size:13px;">适老大字模式（+4px / 热区 52px）</span>
-              <button type="button" class="soia-mini-switch" data-bento-elder aria-label="适老模式"><i></i></button>
-            </div>
-            <div class="soia-ctrl-row">
-              <span style="font-size:13px;">高对比度主按钮</span>
-              <button type="button" class="soia-mini-switch is-on" data-bento-contrast aria-label="高对比度"><i></i></button>
-            </div>
-            <div class="soia-ctrl-row" style="flex-direction:column;align-items:stretch;gap:6px;">
-              <div style="display:flex;justify-content:space-between;font-size:12.5px;">
-                <span>全局圆角 Token</span>
-                <span class="mono" data-bento-radius-val>14px</span>
+          <div class="ctx-sim-grid">
+            <!-- Left: Context Window & Routing Signal -->
+            <div class="ctx-sim-pane">
+              <div class="ctx-meter-head">
+                <span class="ctx-pane-label">模型上下文占用与注意力留存</span>
+                <span class="mono ctx-meter-val" data-ctx-pct>14% 占用 · 高聚焦</span>
               </div>
-              <input type="range" min="4" max="24" value="14" data-bento-radius style="width:100%;accent-color:var(--accent-editorial);cursor:pointer;" />
+              <div class="ctx-meter-track">
+                <div class="ctx-meter-fill" data-ctx-fill style="width:14%"></div>
+              </div>
+              <div class="ctx-route-list" data-ctx-routes>
+                <div class="ctx-route-item is-hit"><span class="ctx-dot"></span><span>--hs-pine-500 (#16794b)</span><span class="mono">LOCKED</span></div>
+                <div class="ctx-route-item is-hit"><span class="ctx-dot"></span><span>ElderType · 正文 ≥16px</span><span class="mono">LOCKED</span></div>
+                <div class="ctx-route-item is-hit"><span class="ctx-dot"></span><span>TouchTarget · 按钮 52px</span><span class="mono">LOCKED</span></div>
+                <div class="ctx-route-item is-hit"><span class="ctx-dot"></span><span>HsIconRegistry · 官方矢量</span><span class="mono">LOCKED</span></div>
+              </div>
             </div>
-            <div class="mono" style="font-size:11px;color:var(--ink-muted);padding-top:8px;border-top:1px solid var(--line);">
-              拨动控件，观察右侧红松课程卡的真实联动 →
-            </div>
-          </div>
 
-          <!-- Card 3: Live Reactive Pattern -->
-          <div class="soia-bento-card" style="justify-content:center;">
-            <h4 class="soia-bento-title">Pattern · 红松直播课卡</h4>
-            <div class="soia-live-card" data-bento-card style="border-radius:14px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="mono" style="font-size:11px;color:var(--accent-editorial);font-weight:600;">LIVE · 今晚 19:30</span>
-                <span class="mono" style="font-size:11px;color:var(--ink-muted);">免费课</span>
+            <!-- Right: Live Morphing Output Card -->
+            <div class="ctx-sim-pane ctx-preview-stage">
+              <div class="ctx-out-card" data-ctx-card>
+                <div class="ctx-out-top">
+                  <span class="mono ctx-out-badge" data-ctx-badge>今晚 19:30 · 免费直播</span>
+                  <span class="mono ctx-out-audit" data-ctx-audit>✓ 对比度 6.4:1</span>
+                </div>
+                <div class="ctx-out-title" data-ctx-title>零基础声乐发声精讲</div>
+                <div class="ctx-out-desc" data-ctx-desc>名师一对一拆解气息与共鸣，大字阶高对比阅读，支持课后无限回放。</div>
+                <div class="ctx-out-cta" data-ctx-cta>一键进入教室（52px 热区）</div>
               </div>
-              <div data-card-title style="font-size:17px;font-weight:600;margin-bottom:6px;transition:font-size .25s">零基础声乐发声精讲</div>
-              <div data-card-desc style="font-size:13px;color:var(--ink-secondary);line-height:1.55;margin-bottom:14px;transition:font-size .25s">名师一对一拆解气息与共鸣，支持课后无限回放。</div>
-              <button type="button" data-card-btn class="soia-live-cta" style="border-radius:10px;height:42px;">一键进入教室</button>
             </div>
           </div>
         </div>
@@ -469,6 +440,10 @@ export function renderHongsongSoiaCase(relatedHtml, topLabel, relatedLabel) {
                 <line x1="108" y1="146" x2="646" y2="146" stroke="var(--ink)" stroke-width="1.8" stroke-opacity="0.38"/>
                 <path d="M 210 146 C 252 146, 256 88, 302 88 L 494 88 C 538 88, 542 146, 584 146" stroke="var(--ink)" stroke-width="1.8" stroke-opacity="0.72" fill="none"/>
                 <line x1="302" y1="36" x2="302" y2="82" stroke="var(--accent-editorial)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path id="gitFlowPath" d="M 108 30 L 302 30 L 302 88 L 494 88 C 538 88, 542 146, 584 146 L 646 146" stroke="var(--accent-editorial)" stroke-width="2" stroke-opacity="0.28" fill="none"/>
+                <circle r="4.5" fill="var(--accent-editorial)">
+                  <animateMotion dur="3.6s" repeatCount="indefinite" path="M 108 30 L 302 30 L 302 88 L 494 88 C 538 88, 542 146, 584 146 L 646 146" />
+                </circle>
                 <circle cx="302" cy="30" r="11" fill="var(--accent-editorial)" fill-opacity="0.18" data-git-halo="0"/>
                 <circle cx="302" cy="30" r="5.5" fill="var(--accent-editorial)"/>
                 <text x="316" y="54" font-size="11.5" fill="var(--accent-editorial)">01 Skill 组装</text>
@@ -745,58 +720,67 @@ export const ToolbarIcons = ['hs-search','hs-msg','hs-user','hs-gear','hs-star',
     renderWb();
   }
 
-  // 3. Real Reactive Hongsong UI 3-Card Bento
-  const bento = root.querySelector('[data-hs-bento]');
-  if (bento) {
-    const hint = bento.querySelector('[data-swatch-hint]');
-    bento.querySelectorAll('[data-copy-tok]').forEach((sw) => {
-      sw.addEventListener('click', async () => {
-        const tok = sw.getAttribute('data-copy-tok');
-        try { await navigator.clipboard.writeText(`var(${tok})`); } catch {}
-        if (hint) {
-          hint.textContent = `已复制 ${tok}`;
-          setTimeout(() => { hint.textContent = '点击复制 Token'; }, 1400);
-        }
+  // 3. Context Decay vs On-Demand Skill Routing Simulator
+  const ctxSim = root.querySelector('[data-hs-ctx-sim]');
+  if (ctxSim) {
+    const btns = Array.from(ctxSim.querySelectorAll('[data-ctx-mode]'));
+    const fill = ctxSim.querySelector('[data-ctx-fill]');
+    const pct = ctxSim.querySelector('[data-ctx-pct]');
+    const routes = ctxSim.querySelector('[data-ctx-routes]');
+    const card = ctxSim.querySelector('[data-ctx-card]');
+    const badge = ctxSim.querySelector('[data-ctx-badge]');
+    const audit = ctxSim.querySelector('[data-ctx-audit]');
+    const title = ctxSim.querySelector('[data-ctx-title]');
+    const desc = ctxSim.querySelector('[data-ctx-desc]');
+    const cta = ctxSim.querySelector('[data-ctx-cta]');
+    const status = ctxSim.querySelector('[data-ctx-status]');
+
+    let mode = 'skill';
+    let manual = false;
+
+    const applyMode = (next) => {
+      mode = next;
+      const isDump = mode === 'dump';
+      btns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-ctx-mode') === mode));
+      ctxSim.classList.toggle('is-dump', isDump);
+      if (fill) fill.style.width = isDump ? '92%' : '14%';
+      if (pct) pct.textContent = isDump ? '92% 拥堵 · 注意力严重稀释' : '14% 占用 · 精准聚焦';
+      if (routes) {
+        routes.innerHTML = isDump
+          ? `
+            <div class="ctx-route-item is-miss"><span class="ctx-dot"></span><span>色值幻觉 (#4A90E2)</span><span class="mono">DRIFT</span></div>
+            <div class="ctx-route-item is-miss"><span class="ctx-dot"></span><span>正文被压缩至 11px</span><span class="mono">FAIL</span></div>
+            <div class="ctx-route-item is-miss"><span class="ctx-dot"></span><span>按钮热区仅 34px</span><span class="mono">FAIL</span></div>
+            <div class="ctx-route-item is-miss"><span class="ctx-dot"></span><span>模型现场手画粗劣 SVG</span><span class="mono">DRIFT</span></div>`
+          : `
+            <div class="ctx-route-item is-hit"><span class="ctx-dot"></span><span>--hs-pine-500 (#16794b)</span><span class="mono">LOCKED</span></div>
+            <div class="ctx-route-item is-hit"><span class="ctx-dot"></span><span>ElderType · 正文 ≥16px</span><span class="mono">LOCKED</span></div>
+            <div class="ctx-route-item is-hit"><span class="ctx-dot"></span><span>TouchTarget · 按钮 52px</span><span class="mono">LOCKED</span></div>
+            <div class="ctx-route-item is-hit"><span class="ctx-dot"></span><span>HsIconRegistry · 官方矢量</span><span class="mono">LOCKED</span></div>`;
+      }
+      if (card) card.classList.toggle('is-broken', isDump);
+      if (badge) badge.textContent = isDump ? '限时特惠 · 立即抢购' : '今晚 19:30 · 免费直播';
+      if (audit) audit.textContent = isDump ? '✕ 对比度 2.4:1 · 违规' : '✓ 对比度 6.4:1';
+      if (title) title.textContent = isDump ? '【大师班】零基础声乐气息训练营第18期' : '零基础声乐发声精讲';
+      if (desc) desc.textContent = isDump ? '原价¥299限时免费领课含录播与社群答疑点击下方马上报名…' : '名师一对一拆解气息与共鸣，大字阶高对比阅读，支持课后无限回放。';
+      if (cta) cta.textContent = isDump ? '立即抢购 (34px)' : '一键进入教室（52px 热区）';
+    };
+
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        manual = true;
+        if (status) status.textContent = 'MANUAL · 已锁定当前模式';
+        applyMode(b.getAttribute('data-ctx-mode'));
       });
     });
 
-    const elderSw = bento.querySelector('[data-bento-elder]');
-    const contrastSw = bento.querySelector('[data-bento-contrast]');
-    const radiusSlider = bento.querySelector('[data-bento-radius]');
-    const radiusVal = bento.querySelector('[data-bento-radius-val]');
-    const card = bento.querySelector('[data-bento-card]');
-    const cTitle = bento.querySelector('[data-card-title]');
-    const cDesc = bento.querySelector('[data-card-desc]');
-    const cBtn = bento.querySelector('[data-card-btn]');
-    const h1El = bento.querySelector('[data-bento-h1]');
-    const h1Px = bento.querySelector('[data-bento-h1-px]');
-    const bodyEl = bento.querySelector('[data-bento-body]');
-    const bodyPx = bento.querySelector('[data-bento-body-px]');
-
-    const syncBento = () => {
-      const isElder = elderSw?.classList.contains('is-on');
-      const isHigh = contrastSw?.classList.contains('is-on');
-      const r = Number(radiusSlider?.value || 14);
-      if (radiusVal) radiusVal.textContent = `${r}px`;
-      if (card) card.style.borderRadius = `${r}px`;
-      if (cBtn) {
-        cBtn.style.borderRadius = `${Math.max(6, r - 4)}px`;
-        cBtn.style.height = isElder ? '52px' : '42px';
-        cBtn.style.fontSize = isElder ? '16px' : '13.5px';
-        cBtn.style.background = isHigh ? 'var(--accent-editorial)' : 'var(--ink)';
+    applyMode('skill');
+    const timer = setInterval(() => {
+      if (!document.body.contains(ctxSim)) { clearInterval(timer); return; }
+      if (!manual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        applyMode(mode === 'skill' ? 'dump' : 'skill');
       }
-      if (cTitle) cTitle.style.fontSize = isElder ? '21px' : '17px';
-      if (cDesc) cDesc.style.fontSize = isElder ? '15.5px' : '13px';
-      if (h1El) h1El.style.fontSize = isElder ? '34px' : '28px';
-      if (h1Px) h1Px.textContent = isElder ? '34px' : '28px';
-      if (bodyEl) bodyEl.style.fontSize = isElder ? '18px' : '15px';
-      if (bodyPx) bodyPx.textContent = isElder ? '18px' : '15px';
-    };
-
-    elderSw?.addEventListener('click', () => { elderSw.classList.toggle('is-on'); syncBento(); });
-    contrastSw?.addEventListener('click', () => { contrastSw.classList.toggle('is-on'); syncBento(); });
-    radiusSlider?.addEventListener('input', syncBento);
-    syncBento();
+    }, 4800);
   }
 
   // 4. On-Demand Skill Strategy Pills

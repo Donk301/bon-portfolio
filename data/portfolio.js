@@ -92,8 +92,8 @@ export const PORTFOLIO_DATA = {
       palette: { bg: '#161618', ink: '#E8E6E1', muted: '#85827D', accent: '#6B8CAE' },
       displayLines: { zh: ['AI', 'DESIGN SYSTEM'], en: ['AI', 'DESIGN SYSTEM'] },
       title: {
-        zh: 'AI 设计赋能体系 · 80% 组件 Skill 落地',
-        en: 'AI Design System · 80% Component Skills',
+        zh: '红松 Design Skill · 80% 核心组件代码化',
+        en: 'Hongsong Design Skill · 80% Executable Components',
       },
       subtitle: {
         zh: '主导搭建 AI 驱动的设计与组件封装体系，完成 80% 核心组件 Skill 化落地，打通产品、设计与研发协同提效闭环。',
@@ -394,7 +394,7 @@ export const PORTFOLIO_DATA = {
       title: { zh: 'AI 工作流与设计', en: 'AI Workflow & Design' },
       subtitle: 'AI Workflow & Design System',
       items: [
-        { title: { zh: 'AI 设计赋能体系 · 80% 组件 Skill 落地', en: 'AI Design System · 80% Component Skills' }, projectId: 'hongsong-ai-design-system' },
+        { title: { zh: '红松 Design Skill · 80% 核心组件代码化', en: 'Hongsong Design Skill · 80% Executable Components' }, projectId: 'hongsong-ai-design-system' },
         { title: { zh: '红松学堂 · 兴趣直播 APP 体验设计', en: 'Hongsong Academy · Live Learning App UX' }, projectId: 'hongsong-xuetang' },
       ],
     },
@@ -448,7 +448,7 @@ export const PORTFOLIO_DATA = {
         zh: [
           '统筹公司 App 整体视觉规范与日常宣传物料管控，保障品牌与产品体验高度一致。',
           '主导设计团队搭建与资源分配，建立高效评审与交付机制，保障团队高质量运转。',
-          '搭建 AI 设计赋能体系，设计组件封装 Skill 覆盖 80%，显著提升产品、设计与研发团队的协作效率与准确性。',
+          '主导红松 Design Skill 组件系统建设，完成 80% 核心组件可执行封装，显著提升产研协作效率与还原精度。',
         ],
         en: [
           'Directed overall App visual systems and marketing collateral quality governance.',
@@ -532,7 +532,7 @@ export const PORTFOLIO_DATA = {
       },
       {
         index: '03',
-        title: { zh: 'AI 设计赋能与系统化', en: 'AI & Design Systems' },
+        title: { zh: '设计系统与 AI 工程化', en: 'Design Systems & AI Engineering' },
         description: {
           zh: '主导搭建 AI 设计体系，80% 组件 Skill 封装落地，打通产研协同提效闭环。',
           en: 'AI design workflows with 80% component skill coverage accelerating product and engineering.',
