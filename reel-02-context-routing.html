@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bon — 02 Skill Routing vs Context Decay · 60fps Director Cut (5 Beats)</title>
+  <style>
+    :root {
+      --canvas: #f5f5f7;
+      --surface: #ffffff;
+      --ink: #161618;
+      --ink-muted: #626268;
+      --accent: #dd1615;
+      --accent-soft: rgba(221, 22, 21, 0.1);
+      --danger: #8a5a10;
+      --danger-soft: rgba(138, 90, 16, 0.11);
+      --line: rgba(22, 22, 24, 0.08);
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--canvas); color: var(--ink);
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased; user-select: none;
+    }
+    .stage {
+      position: relative; width: 100%; height: 100%; overflow: hidden;
+      background:
+        radial-gradient(660px 380px at 50% 44%, rgba(221, 22, 21, 0.06), transparent 72%),
+        var(--canvas);
+    }
+    .stage::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(22, 22, 24, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 22, 24, 0.032) 1px, transparent 1px);
+      background-size: 48px 48px; pointer-events: none;
+    }
+    .chrome-corner { display: none !important; }
+    .chrome-tl { top: 18px; left: 22px; }
+    .chrome-tr { top: 18px; right: 22px; }
+    .chrome-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    .camera {
+      position: absolute; top: 50%; left: 50%;
+      width: 900px; height: 520px;
+      display: flex; align-items: center; justify-content: center;
+      transform-origin: center center; perspective: 1100px;
+    }
+    .morph-shape {
+      position: relative; background: var(--surface);
+      border: 1px solid rgba(22, 22, 24, 0.09);
+      box-shadow: 0 28px 66px -22px rgba(22, 22, 24, 0.16), 0 2px 6px rgba(22, 22, 24, 0.04);
+      overflow: hidden; transform-origin: center center;
+    }
+    .scene-layer {
+      position: absolute; inset: 0; padding: 20px 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+
+    .mode-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    }
+    .mode-switch {
+      position: relative; display: inline-flex; padding: 4px; border-radius: 99px;
+      background: #f0f0f3; border: 1px solid var(--line);
+    }
+    .mode-bg { position: absolute; top: 4px; height: 30px; border-radius: 99px; background: var(--ink); }
+    .mode-opt { position: relative; z-index: 1; width: 204px; height: 30px; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+    .token-badge { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 99px; }
+
+    .sim-grid { flex: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 18px; padding-top: 14px; }
+    .sim-pane {
+      padding: 14px 16px; border-radius: 16px; background: #f8f8fa; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
+    }
+    .meter-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 12px; font-weight: 600; }
+
+    /* 24-cell live Attention Heatmap Matrix */
+    .heat-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-bottom: 12px;
+    }
+    .heat-cell {
+      height: 11px; border-radius: 3px; background: rgba(22, 22, 24, 0.08);
+    }
+
+    .route-list { display: flex; flex-direction: column; gap: 7px; }
+    .route-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line);
+      font-size: 11.5px; font-weight: 500;
+    }
+    .route-left { display: flex; align-items: center; gap: 8px; }
+    .r-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .r-tag { font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
+
+    .out-card {
+      flex: 1; padding: 16px; border-radius: 14px; background: #fff;
+      border: 1.5px solid var(--line); display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .lesion-laser {
+      position: absolute; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--danger), transparent);
+      box-shadow: 0 0 12px rgba(148, 96, 20, 0.65); pointer-events: none; z-index: 6;
+    }
+    .out-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; }
+    .out-title { font-weight: 700; line-height: 1.3; margin: 10px 0 6px; }
+    .out-desc { color: var(--ink-muted); line-height: 1.45; }
+    .out-cta { margin-top: 12px; border-radius: 11px; color: #fff; font-weight: 600; display: grid; place-items: center; }
+
+    /* Beat 5 Summary */
+    .summary-grid {
+      width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: center;
+    }
+    .sum-col { text-align: center; }
+    .sum-val { font-size: 46px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+    .sum-acc { color: var(--accent); }
+    .sum-lbl { margin-top: 8px; font-size: 12px; color: var(--ink-muted); }
+
+    .cursor-wrap { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 20; transform-origin: 4px 4px; }
+    .cursor-svg { width: 22px; height: 22px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22)); }
+    .cursor-pill {
+      position: absolute; top: 18px; left: 14px; padding: 3px 8px; border-radius: 99px;
+      background: #16794b; color: #fff; font-size: 10px; font-weight: 600; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(22, 121, 75, 0.3);
+    }
+    .click-ripple { position: absolute; top: -10px; left: -10px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #16794b; opacity: 0; }
+
+    .hud { display: none !important; }
+    .hud-btn { width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--ink); color: #fff; font-size: 11px; cursor: pointer; display: grid; place-items: center; }
+    .hud-track { width: 160px; height: 4px; border-radius: 99px; background: rgba(22, 22, 24, 0.12); overflow: hidden; cursor: pointer; }
+    .hud-fill { height: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(0); }
+    .hud-time { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); min-width: 68px; text-align: right; white-space: nowrap; }
+
+    @media (max-width: 560px) {
+      .chrome-corner { font-size: 9px; letter-spacing: 0.04em; }
+      .chrome-tl { top: 10px; left: 12px; }
+      .chrome-tr { display: none; }
+      .hud { bottom: 10px; padding: 4px 10px; gap: 8px; }
+      .hud-btn { width: 22px; height: 22px; font-size: 9.5px; }
+      .hud-track { width: 96px; }
+      .hud-time { font-size: 9.5px; min-width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="chrome-corner chrome-tl"><span class="chrome-dot"></span>02 · CONTEXT DECAY · DIRECTOR CUT</div>
+    <div class="chrome-corner chrome-tr" id="beatLabel">01 / ATTENTION HEATMAP DECAY</div>
+
+    <div class="camera" id="camera">
+      <div class="morph-shape" id="morphShape">
+        <div class="scene-layer" id="sceneMain">
+          <div class="mode-bar">
+            <div class="mode-switch">
+              <div class="mode-bg" id="modeBg"></div>
+              <div class="mode-opt" id="optDump">✕ 全量文档硬塞 · 48K Tokens</div>
+              <div class="mode-opt" id="optSkill">✓ 按需 Skill 路由 · 3.2K Tokens</div>
+            </div>
+            <div class="token-badge" id="tokenBadge">48K Tokens · OVERLOAD</div>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-pane">
+              <div>
+                <div class="meter-head">
+                  <span>24-Slot 注意力热力矩阵</span>
+                  <span class="mono" id="meterPct" style="font-size:11px;">92% 拥堵 · 中段衰减</span>
+                </div>
+                <div class="heat-grid" id="heatGrid"></div>
+              </div>
+              <div class="route-list">
+                <div class="route-item" id="r0"><span class="route-left"><span class="r-dot" id="rd0"></span><span id="rt0">色值幻觉 (#4A90E2)</span></span><span class="r-tag" id="rs0">DRIFT</span></div>
+                <div class="route-item" id="r1"><span class="route-left"><span class="r-dot" id="rd1"></span><span id="rt1">正文被压缩至 11px</span></span><span class="r-tag" id="rs1">FAIL</span></div>
+                <div class="route-item" id="r2"><span class="route-left"><span class="r-dot" id="rd2"></span><span id="rt2">按钮热区仅 34px</span></span><span class="r-tag" id="rs2">FAIL</span></div>
+                <div class="route-item" id="r3"><span class="route-left"><span class="r-dot" id="rd3"></span><span id="rt3">模型现场手画粗劣 SVG</span></span><span class="r-tag" id="rs3">DRIFT</span></div>
+              </div>
+            </div>
+
+            <div class="sim-pane">
+              <div class="out-card" id="outCard">
+                <div class="lesion-laser" id="lesionLaser"></div>
+                <div class="out-top">
+                  <span id="outBadge">限时特惠 · 立即抢购</span>
+                  <span id="outAudit">✕ 对比度 2.4:1</span>
+                </div>
+                <div>
+                  <div class="out-title" id="outTitle">【大师班】零基础声乐气息训练营第18期</div>
+                  <div class="out-desc" id="outDesc">原价¥299限时免费领课含录播与社群答疑点击下方马上报名…</div>
+                </div>
+                <div class="out-cta" id="outCta">立即抢购 (34px)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Beat 5: Real Engineering Specs Summary -->
+        <div class="scene-layer" id="sceneSum">
+          <div class="summary-grid">
+            <div class="sum-col"><div class="sum-val"><span id="sum1">42</span></div><div class="sum-lbl">锁定语义 Design Tokens</div></div>
+            <div class="sum-col"><div class="sum-val"><span id="sum2">6.4</span><span class="sum-acc">:1</span></div><div class="sum-lbl">WCAG AA+ 实测对比度</div></div>
+            <div class="sum-col"><div class="sum-val"><span id="sum3">0</span><span class="sum-acc">px</span></div><div class="sum-lbl">组件落地样式漂移误差</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cursor-wrap" id="cursor">
+        <div class="click-ripple" id="ripple"></div>
+        <svg class="cursor-svg" viewBox="0 0 24 24" fill="none">
+          <path d="M4.5 3.5L19.5 11.2L12.6 13.2L10.2 20L4.5 3.5Z" fill="#161618" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <div class="cursor-pill">Bon</div>
+      </div>
+    </div>
+
+    <div class="hud">
+      <button class="hud-btn" id="playBtn" aria-label="播放或暂停">❚❚</button>
+      <div class="hud-track" id="hudTrack"><div class="hud-fill" id="hudFill"></div></div>
+      <span class="hud-time" id="hudTime">00.0 / 18.0s</span>
+    </div>
+  </div>
+
+  <script>
+    const DURATION = 18.0;
+    const $ = (id) => document.getElementById(id);
+
+    // Build 24 attention heatmap cells
+    const heatCells = [];
+    const hg = $('heatGrid');
+    for (let i = 0; i < 24; i++) {
+      const c = document.createElement('div');
+      c.className = 'heat-cell';
+      hg.appendChild(c);
+      heatCells.push(c);
+    }
+
+    function springStep(t, t0, omega = 15, zeta = 0.86) {
+      if (t <= t0) return 0;
+      const dt = t - t0;
+      if (zeta < 1) {
+        const wd = omega * Math.sqrt(1 - zeta * zeta);
+        const env = Math.exp(-zeta * omega * dt);
+        return 1 - env * (Math.cos(wd * dt) + (zeta * omega / wd) * Math.sin(wd * dt));
+      }
+      const env = Math.exp(-omega * dt);
+      return 1 - env * (1 + omega * dt);
+    }
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function lerp(a, b, p) { return a + (b - a) * p; }
+    function mixColor(c1, c2, p) {
+      const k = clamp01(p);
+      return `rgb(${Math.round(lerp(c1[0], c2[0], k))},${Math.round(lerp(c1[1], c2[1], k))},${Math.round(lerp(c1[2], c2[2], k))})`;
+    }
+
+    const DUMP_ROWS = [
+      ['色值幻觉 (#4A90E2)', 'DRIFT'],
+      ['正文被压缩至 11px', 'FAIL'],
+      ['按钮热区仅 34px', 'FAIL'],
+      ['模型现场手画粗劣 SVG', 'DRIFT']
+    ];
+    const SKILL_ROWS = [
+      ['--hs-red-500 (#dd1615)', 'LOCKED'],
+      ['ElderType · 正文 ≥16px', 'LOCKED'],
+      ['TouchTarget · 按钮 52px', 'LOCKED'],
+      ['HsIconRegistry · 官方矢量', 'LOCKED']
+    ];
+
+    window.seek = function seek(rawT) {
+      const t = ((rawT % DURATION) + DURATION) % DURATION;
+      const fit = Math.min(window.innerWidth / 770, window.innerHeight / 435);
+
+      const sSum = springStep(t, 13.40, 14, 0.88);
+      const sLoop = springStep(t, 17.20, 15, 0.90);
+      let w = 736, h = 406, r = 24;
+      w = lerp(w, 640, sSum); h = lerp(h, 184, sSum); r = lerp(r, 22, sSum);
+      w = lerp(w, 736, sLoop); h = lerp(h, 406, sLoop); r = lerp(r, 24, sLoop);
+
+      const shape = $('morphShape');
+      shape.style.width = `${w.toFixed(2)}px`;
+      shape.style.height = `${h.toFixed(2)}px`;
+      shape.style.borderRadius = `${r.toFixed(2)}px`;
+      shape.style.transform = `rotateX(${(Math.sin(t * 0.7) * 2.2).toFixed(2)}deg)`;
+
+      let camScale = lerp(1.0, 1.05, sSum);
+      camScale = lerp(camScale, 1.0, sLoop);
+      $('camera').style.transform = `translate(-50%, -50%) scale(${(fit * camScale).toFixed(4)})`;
+
+      // Mode switch at t=6.80 (Dump -> Skill)
+      const lead = springStep(t, 6.80, 20, 0.82);
+      const trail = springStep(t, 6.87, 14, 0.88);
+      const resetL = springStep(t, 17.20, 18, 0.90);
+      const skillMix = clamp01(springStep(t, 6.82, 13, 0.88) - resetL);
+
+      const bgL = lerp(4, 208, trail) * (1 - resetL) + 4 * resetL;
+      const bgR = lerp(208, 412, lead) * (1 - resetL) + 208 * resetL;
+      $('modeBg').style.left = `${bgL.toFixed(2)}px`;
+      $('modeBg').style.width = `${Math.max(204, bgR - bgL).toFixed(2)}px`;
+
+      const isSkill = skillMix > 0.5;
+      $('optDump').style.color = isSkill ? '#626268' : '#ffffff';
+      $('optSkill').style.color = isSkill ? '#ffffff' : '#626268';
+
+      if (t < 3.4) $('beatLabel').textContent = '01 / 48K ATTENTION HEATMAP';
+      else if (t < 6.8) $('beatLabel').textContent = '02 / LESION DRIFT SCAN';
+      else if (t < 9.6) $('beatLabel').textContent = '03 / ON-DEMAND SKILL ROUTING';
+      else if (t < 13.4) $('beatLabel').textContent = '04 / TOKEN LOCKED · 6.4:1 PASS';
+      else $('beatLabel').textContent = '05 / MEASURED EFFICIENCY';
+
+      const opMain = Math.max(1 - clamp01((t - 13.22) / 0.22), clamp01((t - 17.28) / 0.26));
+      const opSum = clamp01((t - 13.55) / 0.24) * (1 - clamp01((t - 17.08) / 0.22));
+      $('sceneMain').style.opacity = opMain.toFixed(3);
+      $('sceneMain').style.filter = opMain < 0.99 ? `blur(${((1 - opMain) * 7).toFixed(2)}px)` : 'none';
+      $('sceneSum').style.opacity = opSum.toFixed(3);
+      $('sceneSum').style.filter = opSum < 0.99 ? `blur(${((1 - opSum) * 7).toFixed(2)}px)` : 'none';
+
+      // 24-cell live Attention Heatmap (middle cells decay red in Dump; crisp green in Skill)
+      const meterColor = mixColor([148, 96, 20], [221, 22, 21], skillMix);
+      for (let i = 0; i < 24; i++) {
+        const distMid = Math.abs(i - 11.5) / 11.5; // U-shaped Lost-in-the-Middle curve
+        const dumpAlpha = 0.28 + (1 - distMid) * 0.65;
+        const skillActive = i < 4; // Only 4 slots needed!
+        if (!isSkill) {
+          heatCells[i].style.background = `rgba(148, 96, 20, ${dumpAlpha.toFixed(2)})`;
+        } else {
+          heatCells[i].style.background = skillActive ? '#dd1615' : 'rgba(221, 22, 21, 0.14)';
+        }
+      }
+
+      const pctNum = Math.round(lerp(92, 14, skillMix));
+      $('meterPct').style.color = meterColor;
+      $('meterPct').textContent = isSkill ? `${pctNum}% 占用 · 98% 留存` : `${pctNum}% 拥堵 · 中段衰减`;
+      $('tokenBadge').style.background = isSkill ? 'rgba(221,22,21,0.1)' : 'rgba(148,96,20,0.1)';
+      $('tokenBadge').style.color = meterColor;
+      $('tokenBadge').textContent = isSkill ? '3.2K Tokens · PASS' : '48K Tokens · OVERLOAD';
+
+      // Lesion laser scan during Beat 2 (t=3.3..6.5)
+      const scanP = clamp01((t - 3.3) / 2.8);
+      $('lesionLaser').style.top = `${lerp(10, 236, scanP).toFixed(1)}px`;
+      $('lesionLaser').style.opacity = t >= 3.2 && t <= 6.4 ? '0.95' : '0';
+
+      const swapBlur = clamp01(1 - Math.abs(t - 6.92) / 0.18) * 3.5;
+      for (let i = 0; i < 4; i++) {
+        const row = isSkill ? SKILL_ROWS[i] : DUMP_ROWS[i];
+        $('rt' + i).textContent = row[0];
+        $('rs' + i).textContent = row[1];
+        $('rs' + i).style.color = meterColor;
+        $('rd' + i).style.background = meterColor;
+        const lockWave = isSkill ? springStep(t, 7.10 + i * 0.14, 16, 0.85) : 1;
+        $('r' + i).style.transform = `translateX(${((1 - lockWave) * 10).toFixed(2)}px)`;
+        $('r' + i).style.filter = swapBlur > 0.1 ? `blur(${swapBlur.toFixed(2)}px)` : 'none';
+      }
+
+      const outCard = $('outCard');
+      outCard.style.filter = swapBlur > 0.1 ? `blur(${swapBlur.toFixed(2)}px)` : 'none';
+      outCard.style.borderColor = isSkill ? 'rgba(221,22,21,0.32)' : 'rgba(148,96,20,0.38)';
+      $('outBadge').textContent = isSkill ? '今晚 19:30 · 免费直播' : '限时特惠 · 立即抢购';
+      $('outBadge').style.color = isSkill ? '#dd1615' : '#8a5a10';
+      $('outAudit').textContent = isSkill ? '✓ 对比度 6.4:1' : '✕ 对比度 2.4:1';
+      $('outAudit').style.color = meterColor;
+      $('outTitle').textContent = isSkill ? '零基础声乐发声精讲' : '【大师班】零基础声乐气息训练营第18期';
+      $('outTitle').style.fontSize = `${lerp(13, 18, skillMix).toFixed(1)}px`;
+      $('outDesc').textContent = isSkill
+        ? '名师一对一拆解气息与共鸣，大字阶高对比阅读，支持课后无限回放。'
+        : '原价¥299限时免费领课含录播与社群答疑点击下方马上报名…';
+      $('outDesc').style.fontSize = `${lerp(10.5, 13, skillMix).toFixed(1)}px`;
+      $('outCta').textContent = isSkill ? '一键进入教室（52px 热区）' : '立即抢购 (34px)';
+      $('outCta').style.height = `${lerp(34, 48, skillMix).toFixed(1)}px`;
+      $('outCta').style.fontSize = `${lerp(11, 14, skillMix).toFixed(1)}px`;
+      $('outCta').style.background = mixColor([74, 144, 226], [221, 22, 21], skillMix);
+
+      const odoP = springStep(t, 13.60, 10, 0.94);
+      $('sum1').textContent = String(Math.round(42 * clamp01(odoP)));
+      $('sum2').textContent = (6.4 * clamp01(odoP)).toFixed(1);
+      $('sum3').textContent = '0';
+
+      let cx = 640, cy = 360;
+      const cm1 = springStep(t, 6.05, 12, 0.90);
+      const cm2 = springStep(t, 8.60, 10, 0.92);
+      cx = lerp(640, 420, cm1); cy = lerp(360, 102, cm1);
+      cx = lerp(cx, 660, cm2);  cy = lerp(cy, 330, cm2);
+      const clickScale = 1 - 0.16 * clamp01(1 - Math.abs(t - 6.80) / 0.10);
+      $('cursor').style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) scale(${clickScale.toFixed(3)})`;
+      $('cursor').style.opacity = t > 13.2 && t < 17.2 ? (1 - clamp01((t - 13.2) / 0.25)).toFixed(2) : '1';
+
+      if (t >= 6.78 && t <= 7.20) {
+        const ripP = (t - 6.78) / 0.42;
+        $('ripple').style.opacity = (1 - ripP).toFixed(3);
+        $('ripple').style.transform = `scale(${(0.5 + ripP * 1.4).toFixed(3)})`;
+      } else $('ripple').style.opacity = '0';
+
+      $('hudFill').style.transform = `scaleX(${(t / DURATION).toFixed(4)})`;
+      $('hudTime').textContent = `${t.toFixed(1).padStart(4, '0')} / ${DURATION.toFixed(1)}s`;
+    };
+
+    let playing = true, visible = true, currentT = 0, lastTs = performance.now();
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'visibility') {
+        visible = !!e.data.visible;
+        if (visible) lastTs = performance.now();
+      }
+    });
+    function frame(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      if (playing && visible) {
+        currentT = (currentT + dt) % DURATION;
+        window.seek(currentT);
+      }
+      requestAnimationFrame(frame);
+    }
+    $('playBtn').addEventListener('click', () => {
+      playing = !playing;
+      $('playBtn').textContent = playing ? '❚❚' : '▶';
+    });
+    $('hudTrack').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      currentT = clamp01((e.clientX - rect.left) / rect.width) * DURATION;
+      window.seek(currentT);
+    });
+    window.seek(0);
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
-import { PORTFOLIO_DATA } from './data/portfolio.js?v=112';
-import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=100';
+import { PORTFOLIO_DATA } from './data/portfolio.js?v=118';
+import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=119';
 
 const UI = {
   zh: {
@@ -100,7 +100,10 @@ function applyTheme(theme) {
 }
 
 /* ==========================================================================
-   Organic Random Floating Grey Micro-Particles (Non-Uniform, Airy Drift)
+   Subtle Architectural 3D Bayer-Dithered Design & AI Tool Cluster (Hero)
+   Inspired by wansu.design — low-opacity ceramic-white blueprint aesthetic
+   with 4x4 ordered dithering, 3D depth extrusion, spring cursor dispersion,
+   ambient stipple field, and delicate notched-bracket elbow callouts.
    ========================================================================== */
 function initHeroCanvas() {
   const canvas = $('#heroCanvas');
@@ -108,49 +111,87 @@ function initHeroCanvas() {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
+  const off = document.createElement('canvas');
+  const octx = off.getContext('2d', { willReadFrequently: true });
+  if (!octx) return;
+
+  const BAYER4 = [
+    0.5 / 16, 8.5 / 16, 2.5 / 16, 10.5 / 16,
+    12.5 / 16, 4.5 / 16, 14.5 / 16, 6.5 / 16,
+    3.5 / 16, 11.5 / 16, 1.5 / 16, 9.5 / 16,
+    15.5 / 16, 7.5 / 16, 13.5 / 16, 5.5 / 16,
+  ];
+
+  // 6 signature tools spanning across the Hero in a grand, balanced panoramic arc
+  const TOOLS = [
+    { id: 'ps', label: 'Photoshop', x: -2.45, y: 0.14, z: 0.15, size: 1.08, tilt: -0.1, labelPos: 'top', accent: false },
+    { id: 'blender', label: 'Blender', x: -1.45, y: -0.42, z: -0.05, size: 1.02, tilt: 0.08, labelPos: 'top', accent: false },
+    { id: 'ai', label: 'Illustrator', x: -0.42, y: -0.52, z: 0.22, size: 1.04, tilt: -0.05, labelPos: 'top', accent: false },
+    { id: 'skill', label: 'AI Skill', x: 0.08, y: 0.42, z: 0.42, size: 1.14, tilt: 0.06, labelPos: 'bottom', accent: true },
+    { id: 'ae', label: 'After Effects', x: 1.08, y: -0.36, z: 0.12, size: 1.04, tilt: 0.1, labelPos: 'top', accent: false },
+    { id: 'figma', label: 'Figma', x: 2.15, y: 0.16, z: 0.2, size: 1.08, tilt: -0.08, labelPos: 'bottom', accent: false },
+  ];
+
   let w = 0;
   let h = 0;
+  let dpr = 1;
+  let cell = 5;
+  let cols = 0;
+  let rows = 0;
+
+  // Typed spring-damper buffers per grid cell (zero GC per frame)
+  let ox = new Float32Array(0);
+  let oy = new Float32Array(0);
+  let vx = new Float32Array(0);
+  let vy = new Float32Array(0);
+  let seeds = new Float32Array(0);
+  let activeFlags = new Uint8Array(0);
+
   let mouseX = -9999;
   let mouseY = -9999;
   let pointerIn = false;
-  let particles = [];
+  let smoothRx = 0;
+  let smoothRy = 0;
+  let targetRx = 0;
+  let targetRy = 0;
+  let pointerStrength = 0;
 
-  const createParticles = () => {
-    const count = w < 768 ? 56 : 115;
-    particles = Array.from({ length: count }, () => {
-      const depth = 0.35 + Math.random() * 0.65; // varied depth for organic parallax
-      const angle = Math.random() * Math.PI * 2;
-      const speed = (0.06 + Math.random() * 0.16) * depth;
-      return {
-        x: Math.random() * w,
-        // Bias gently toward upper 78% breathing space while staying completely random
-        y: Math.pow(Math.random(), 0.85) * h * 0.84,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        ox: 0,
-        oy: 0,
-        r: (0.75 + Math.random() * 1.65) * (0.7 + depth * 0.45),
-        baseAlpha: (0.07 + Math.random() * 0.2) * depth,
-        twinkleSpeed: 0.4 + Math.random() * 1.1,
-        twinklePhase: Math.random() * Math.PI * 2,
-        wanderSpeed: 0.18 + Math.random() * 0.45,
-        wanderPhase: Math.random() * Math.PI * 2,
-        depth,
-      };
-    });
+  const hash2 = (x, y) => {
+    const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+    return n - Math.floor(n);
   };
 
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = canvas.clientWidth;
-    h = canvas.clientHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    w = Math.max(1, Math.round(rect.width));
+    h = Math.max(1, Math.round(rect.height));
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    createParticles();
+
+    cell = w < 768 ? 3.5 : 4;
+    cols = Math.ceil(w / cell);
+    rows = Math.ceil(h / cell);
+    off.width = cols;
+    off.height = rows;
+
+    const total = cols * rows;
+    ox = new Float32Array(total);
+    oy = new Float32Array(total);
+    vx = new Float32Array(total);
+    vy = new Float32Array(total);
+    seeds = new Float32Array(total);
+    activeFlags = new Uint8Array(total);
+    for (let i = 0; i < total; i++) {
+      seeds[i] = hash2(i % cols, (i / cols) | 0);
+    }
   };
 
   window.addEventListener('resize', resize, { passive: true });
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(resize).observe(canvas);
+  }
   window.addEventListener(
     'pointermove',
     (e) => {
@@ -159,54 +200,473 @@ function initHeroCanvas() {
       mouseX = e.clientX - rect.left;
       mouseY = e.clientY - rect.top;
       pointerIn = e.clientY >= rect.top && e.clientY <= rect.bottom;
+      if (pointerIn && w > 0 && h > 0) {
+        targetRx = (mouseX / w - 0.5) * 2;
+        targetRy = (mouseY / h - 0.5) * 2;
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    'pointerleave',
+    () => {
+      pointerIn = false;
+      targetRx = 0;
+      targetRy = 0;
     },
     { passive: true }
   );
 
+  // Draw rounded rect helper for offscreen low-res 3D extrusion buffer
+  const roundRectPath = (c, x, y, rw, rh, r) => {
+    const rr = Math.min(r, rw * 0.5, rh * 0.5);
+    c.beginPath();
+    c.moveTo(x + rr, y);
+    c.arcTo(x + rw, y, x + rw, y + rh, rr);
+    c.arcTo(x + rw, y + rh, x, y + rh, rr);
+    c.arcTo(x, y + rh, x, y, rr);
+    c.arcTo(x, y, x + rw, y, rr);
+    c.closePath();
+  };
+
+  // Render a single tool face at (0,0) in local coords (unit radius ~ r)
+  // Color channel: R = luminance (darker = denser Bayer dots), G = 255 if accent tool
+  const drawToolShape = (c, id, r, shade, isFront, isAccent) => {
+    const lum = Math.max(12, Math.min(242, Math.round(shade * 255)));
+    const accentCh = isAccent ? 220 : 0;
+    c.fillStyle = `rgb(${lum},${accentCh},0)`;
+    c.strokeStyle = `rgb(${lum},${accentCh},0)`;
+
+    if (id === 'ps' || id === 'ai' || id === 'ae') {
+      roundRectPath(c, -r, -r, r * 2, r * 2, r * 0.34);
+      c.fill();
+      if (isFront) {
+        // Knock-out pure white glyph inside dark solid front face so letters read unmistakably
+        const glyph = id === 'ps' ? 'Ps' : id === 'ai' ? 'Ai' : 'Ae';
+        c.fillStyle = `rgb(255,${accentCh},0)`;
+        c.font = `800 ${Math.round(r * 1.18)}px Inter, -apple-system, sans-serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(glyph, 0, r * 0.05);
+      }
+      return;
+    }
+
+    if (id === 'figma') {
+      const s = r * 0.62;
+      const gap = s * 0.08;
+      // 5 crisp separated Figma capsules/circle for unmistakable silhouette
+      const shapes = [
+        [-s - gap * 0.5, -s * 1.5 - gap, s, s],
+        [gap * 0.5, -s * 1.5 - gap, s, s],
+        [-s - gap * 0.5, -s * 0.5, s, s],
+        [-s - gap * 0.5, s * 0.5 + gap, s, s],
+      ];
+      shapes.forEach(([sx, sy, sw, sh], idx) => {
+        const pieceLum = isFront ? Math.min(130, lum + idx * 14) : lum;
+        c.fillStyle = `rgb(${pieceLum},${accentCh},0)`;
+        roundRectPath(c, sx, sy, sw, sh, s * 0.48);
+        c.fill();
+      });
+      c.fillStyle = `rgb(${isFront ? Math.min(120, lum + 22) : lum},${accentCh},0)`;
+      c.beginPath();
+      c.arc(s * 0.5 + gap * 0.5, 0, s * 0.48, 0, Math.PI * 2);
+      c.fill();
+      return;
+    }
+
+    if (id === 'blender') {
+      // Bold, unmistakable 3-prong ring emblem
+      c.lineWidth = r * 0.3;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.arc(r * 0.16, r * 0.08, r * 0.64, 0, Math.PI * 2);
+      c.stroke();
+      const arms = [
+        [-r * 0.92, -r * 0.46, -r * 0.14, -r * 0.44],
+        [-r * 1.0, 0.02 * r, -r * 0.24, -r * 0.12],
+        [-r * 0.66, r * 0.62, -r * 0.2, r * 0.24],
+      ];
+      arms.forEach(([x1, y1, x2, y2]) => {
+        c.beginPath();
+        c.moveTo(x1, y1);
+        c.lineTo(x2, y2);
+        c.stroke();
+      });
+      if (isFront) {
+        c.fillStyle = `rgb(255,${accentCh},0)`;
+        c.beginPath();
+        c.arc(r * 0.16, r * 0.08, r * 0.34, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = `rgb(${Math.max(8, lum - 20)},${accentCh},0)`;
+        c.beginPath();
+        c.arc(r * 0.16, r * 0.08, r * 0.18, 0, Math.PI * 2);
+        c.fill();
+      }
+      return;
+    }
+
+    // 'skill' — Bon's architectural AI Skill octagonal spark emblem
+    c.beginPath();
+    for (let k = 0; k < 8; k++) {
+      const ang = (k * Math.PI) / 4 + Math.PI / 8;
+      const rad = r * 1.04;
+      const px = Math.cos(ang) * rad;
+      const py = Math.sin(ang) * rad;
+      if (k === 0) c.moveTo(px, py);
+      else c.lineTo(px, py);
+    }
+    c.closePath();
+    c.fill();
+    if (isFront) {
+      c.fillStyle = `rgb(255,${accentCh},0)`;
+      c.beginPath();
+      c.moveTo(0, -r * 0.68);
+      c.quadraticCurveTo(r * 0.12, -r * 0.12, r * 0.68, 0);
+      c.quadraticCurveTo(r * 0.12, r * 0.12, 0, r * 0.68);
+      c.quadraticCurveTo(-r * 0.12, r * 0.12, -r * 0.68, 0);
+      c.quadraticCurveTo(-r * 0.12, -r * 0.12, 0, -r * 0.68);
+      c.closePath();
+      c.fill();
+    }
+  };
+
+  // Draw notched corner-bracket technical tag (matching wansu.design callouts)
+  const drawCallout = (x, y, anchorX, anchorY, text, alpha, isDark, isAccent) => {
+    ctx.save();
+    ctx.font = '500 11px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace';
+    const tw = ctx.measureText(text).width;
+    const padX = 9;
+    const bh = 22;
+    const bw = tw + padX * 2;
+    const bx = Math.round(x - bw * 0.5) + 0.5;
+    const by = Math.round(y - bh * 0.5) + 0.5;
+
+    const strokeRgb = isAccent
+      ? isDark ? '52, 211, 153' : '22, 121, 75'
+      : isDark ? '228, 232, 240' : '24, 26, 30';
+
+    // 3-point elbow leader line
+    const midY = Math.round((anchorY + y) * 0.5) + 0.5;
+    const startX = Math.round(anchorX) + 0.5;
+    const startY = Math.round(anchorY) + 0.5;
+    const endX = Math.round(x) + 0.5;
+    const endY = y < anchorY ? by + bh + 2 : by - 2;
+
+    if (Math.hypot(endX - startX, endY - startY) > 6) {
+      ctx.strokeStyle = `rgba(${strokeRgb}, ${(alpha * 0.65).toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(startX, midY);
+      ctx.lineTo(endX, endY);
+      ctx.stroke();
+
+      // Tiny anchor dot
+      ctx.fillStyle = `rgba(${strokeRgb}, ${(alpha * 0.9).toFixed(3)})`;
+      ctx.fillRect(startX - 1.5, startY - 1.5, 3, 3);
+    }
+
+    // Notched corner brackets [  label  ]
+    const notch = 4.5;
+    ctx.strokeStyle = `rgba(${strokeRgb}, ${(alpha * 0.85).toFixed(3)})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    // Top-left bracket
+    ctx.moveTo(bx, by + notch);
+    ctx.lineTo(bx, by);
+    ctx.lineTo(bx + notch, by);
+    // Top-right bracket
+    ctx.moveTo(bx + bw - notch, by);
+    ctx.lineTo(bx + bw, by);
+    ctx.lineTo(bx + bw, by + notch);
+    // Bottom-right bracket
+    ctx.moveTo(bx + bw, by + bh - notch);
+    ctx.lineTo(bx + bw, by + bh);
+    ctx.lineTo(bx + bw - notch, by + bh);
+    // Bottom-left bracket
+    ctx.moveTo(bx + notch, by + bh);
+    ctx.lineTo(bx, by + bh);
+    ctx.lineTo(bx, by + bh - notch);
+    ctx.stroke();
+
+    // Label text
+    ctx.fillStyle = `rgba(${strokeRgb}, ${alpha.toFixed(3)})`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, bx + bw * 0.5, by + bh * 0.5 + 0.5);
+    ctx.restore();
+  };
+
   resize();
 
   const startTime = performance.now();
+  let lastNow = startTime;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const render = (now) => {
-    const t = (now - startTime) * 0.001;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
+    lastNow = now;
+
+    // Pause heavy work when scrolled completely past hero or tab hidden
+    if (document.hidden || window.scrollY > h * 1.15) {
+      if (!reducedMotion) requestAnimationFrame(render);
+      return;
+    }
+
+    const rect = canvas.getBoundingClientRect();
+    if (Math.abs(rect.width - w) > 1 || Math.abs(rect.height - h) > 1) {
+      resize();
+    }
+
+    const t = reducedMotion ? 0 : (now - startTime) * 0.001;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    // Smooth pointer parallax (matching wansu.design 0.045 exponential smoothing)
+    smoothRx += (targetRx - smoothRx) * 0.055;
+    smoothRy += (targetRy - smoothRy) * 0.055;
+    pointerStrength += ((pointerIn ? 1 : 0) - pointerStrength) * (1 - Math.exp(-5 * dt));
+
+    // Cluster placement: grand panoramic span across the Hero breathing space
+    const isCompact = w < 860;
+    const centerX = isCompact ? w * 0.5 : w * 0.54;
+    const centerY = isCompact ? h * 0.32 : h * 0.39;
+    const unit = isCompact ? Math.min(w * 0.175, 92) : Math.min(w * 0.142, h * 0.235, 198);
+
+    // 1. Render offscreen 3D-extruded icons into low-res buffer
+    octx.clearRect(0, 0, cols, rows);
+
+    const groupRotX = 0.05 + Math.sin(t * 0.24) * 0.03 + smoothRy * 0.045;
+    const groupRotY = -0.06 + Math.sin(t * 0.18) * 0.06 + smoothRx * 0.12;
+    const groupBobY = Math.sin(t * 0.3) * 0.04;
+
+    const screenAnchors = [];
+
+    // Sort back-to-front by Z so overlapping 3D layers composite authentically
+    const ordered = TOOLS.map((tool, idx) => {
+      const p = idx * 1.43;
+      const fx = Math.sin(0.44 * t + p) * 0.055;
+      const fy = Math.sin(0.76 * t + p) * 0.085 + groupBobY;
+      const fz = Math.sin(0.57 * t + p) * 0.08;
+      const sx = centerX + (tool.x + fx + groupRotY * (0.45 + tool.z)) * unit;
+      const sy = centerY + (tool.y + fy + groupRotX * (0.45 + tool.z)) * unit;
+      const rad = tool.size * unit * 0.44;
+      const rot = tool.tilt + Math.sin(0.44 * t + p) * 0.055 + smoothRx * 0.06;
+      return { tool, idx, sx, sy, rad, rot, z: tool.z + fz };
+    }).sort((a, b) => a.z - b.z);
+
+    ordered.forEach((item) => {
+      const { tool, sx, sy, rad, rot } = item;
+      const oxC = sx / cell;
+      const oyC = sy / cell;
+      const rC = rad / cell;
+
+      // 3D stepped extrusion vector (shifts subtly with mouse parallax)
+      const extrudeX = (-0.28 + smoothRx * 0.24) * rC;
+      const extrudeY = (-0.24 + smoothRy * 0.22) * rC;
+      const layers = 6;
+
+      for (let l = layers; l >= 0; l--) {
+        const frac = l / layers; // 1 = deepest backplate, 0 = front bevel face
+        octx.save();
+        octx.translate(oxC + extrudeX * frac, oyC + extrudeY * frac);
+        octx.rotate(rot);
+        // Subtle 3D foreshortening
+        octx.scale(1 - Math.abs(smoothRx) * 0.05, 1 - Math.abs(smoothRy) * 0.04);
+        // Front face crisp & readable (dense Bayer pattern), backplates lighter stepped 3D shadow
+        const shade = l === 0 ? 0.08 : 0.38 + frac * 0.36;
+        drawToolShape(octx, tool.id, rC, shade, l === 0, tool.accent);
+        octx.restore();
+      }
+
+      screenAnchors.push({
+        tool,
+        sx,
+        sy,
+        rad,
+      });
+    });
+
+    const imgData = octx.getImageData(0, 0, cols, rows).data;
+
+    // 2. Composite to main transparent canvas with 4x4 Bayer dithering + spring dispersion
     ctx.clearRect(0, 0, w, h);
 
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const rgb = isDark ? '230, 234, 242' : '28, 28, 32';
+    const dispRadius = Math.max(88, Math.min(148, h * 0.22));
+    const dispRadiusSq = dispRadius * dispRadius;
+    const ambRadius = Math.max(108, Math.min(176, h * 0.28));
 
-    // Architectural hairline crosshair coordinate field (replaces generic particle snow)
-    ctx.lineWidth = 1;
-    const step = 96;
-    for (let gx = step; gx < w; gx += step) {
-      for (let gy = step; gy < h * 0.86; gy += step) {
-        let distBoost = 0;
-        if (pointerIn) {
-          const d = Math.hypot(gx - mouseX, gy - mouseY);
-          if (d < 220) distBoost = (1 - d / 220) ** 2;
+    const inkMain = isDark ? 'rgba(232, 236, 244, 0.082)' : 'rgba(24, 26, 31, 0.068)';
+    const inkAccent = isDark ? 'rgba(52, 211, 153, 0.115)' : 'rgba(22, 121, 75, 0.098)';
+    const inkAmbient = isDark ? 'rgba(228, 234, 242, 0.032)' : 'rgba(24, 26, 31, 0.026)';
+
+    // 2a. Subtle ambient background stipple field (skips icon silhouettes)
+    const ambStep = 3; // every 3rd cell (~15px)
+    ctx.fillStyle = inkAmbient;
+    for (let gy = 1; gy < rows; gy += ambStep) {
+      const yNorm = gy / rows;
+      for (let gx = 1; gx < cols; gx += ambStep) {
+        const idx = gy * cols + gx;
+        const p4 = idx * 4;
+        if (imgData[p4 + 3] > 60) continue; // skip inside icon silhouettes
+        const sd = seeds[idx];
+        const xNorm = gx / cols;
+        // Travelling soft wave modulation
+        const wave = 0.5 + 0.5 * Math.sin(xNorm * 6.5 - t * 0.38 + yNorm * 2.4);
+        if (sd > 0.34 + wave * 0.16) continue;
+
+        let px = gx * cell + cell * 0.5 + Math.sin(t * 0.5 + sd * 20) * 2.2;
+        let py = gy * cell + cell * 0.5 + Math.cos(t * 0.4 + sd * 17) * 2.2;
+
+        if (pointerStrength > 0.01) {
+          const dx = px - mouseX;
+          const dy = py - mouseY;
+          const d = Math.hypot(dx, dy);
+          if (d < ambRadius && d > 0.5) {
+            const f = (1 - d / ambRadius) ** 2 * pointerStrength;
+            px += (dx / d) * f * 22;
+            py += (dy / d) * f * 22;
+          }
         }
-        const arm = 3.5 + distBoost * 5.5;
-        if (distBoost > 0.05) {
-          ctx.strokeStyle = isDark
-            ? `rgba(52, 211, 153, ${(0.08 + distBoost * 0.34).toFixed(3)})`
-            : `rgba(22, 121, 75, ${(0.08 + distBoost * 0.32).toFixed(3)})`;
-        } else {
-          ctx.strokeStyle = `rgba(${rgb}, 0.055)`;
-        }
-        ctx.beginPath();
-        ctx.moveTo(gx - arm, gy);
-        ctx.lineTo(gx + arm, gy);
-        ctx.moveTo(gx, gy - arm);
-        ctx.lineTo(gx, gy + arm);
-        ctx.stroke();
+        const dotS = 1.3 + sd * 1.1;
+        ctx.fillRect(px, py, dotS, dotS);
       }
     }
 
-    requestAnimationFrame(render);
+    // 2b. Dithered 3D icons with spring-damper cursor scatter
+    const dotBase = cell * 0.78;
+    const subSteps = 2;
+    const subDt = dt / subSteps;
+
+    // Batch standard vs accent dots for clean fast fills
+    const mainRects = [];
+    const accentRects = [];
+
+    for (let gy = 0; gy < rows; gy++) {
+      const bRow = (gy & 3) * 4;
+      const homeY = gy * cell + cell * 0.5;
+      for (let gx = 0; gx < cols; gx++) {
+        const idx = gy * cols + gx;
+        const p4 = idx * 4;
+        const alpha = imgData[p4 + 3];
+        const isActive = activeFlags[idx] === 1;
+
+        if (alpha < 110 && !isActive) continue;
+
+        const lum = imgData[p4] / 255;
+        const threshold = BAYER4[bRow + (gx & 3)];
+        const inked = alpha >= 110 && lum < threshold;
+
+        if (!inked && !isActive) continue;
+
+        const homeX = gx * cell + cell * 0.5;
+        let tx = 0;
+        let ty = 0;
+        let falloff = 0;
+
+        if (pointerIn && inked) {
+          const dx = homeX - mouseX;
+          const dy = homeY - mouseY;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < dispRadiusSq) {
+            const d = Math.sqrt(dSq) || 0.001;
+            falloff = 1 - d / dispRadius;
+            const sd = seeds[idx];
+            const baseAng = Math.atan2(dy, dx) + (sd - 0.5) * 1.35;
+            const scatterDist = falloff * dispRadius * (0.36 + 0.36 * sd);
+            const flutter = Math.sin(t * 2.7 + sd * 41) * falloff * 5.5;
+            tx = Math.cos(baseAng) * scatterDist + flutter;
+            ty = Math.sin(baseAng) * scatterDist + Math.cos(t * 2.3 + sd * 31) * falloff * 5.5;
+            activeFlags[idx] = 1;
+          }
+        }
+
+        if (activeFlags[idx] === 1) {
+          let curOx = ox[idx];
+          let curOy = oy[idx];
+          let curVx = vx[idx];
+          let curVy = vy[idx];
+          for (let s = 0; s < subSteps; s++) {
+            const ax = (tx - curOx) * 64 - curVx * 12;
+            const ay = (ty - curOy) * 64 - curVy * 12;
+            curVx += ax * subDt;
+            curVy += ay * subDt;
+            curOx += curVx * subDt;
+            curOy += curVy * subDt;
+          }
+          if (tx === 0 && ty === 0 && Math.abs(curOx) < 0.05 && Math.abs(curOy) < 0.05 && Math.abs(curVx) < 0.15 && Math.abs(curVy) < 0.15) {
+            curOx = 0;
+            curOy = 0;
+            curVx = 0;
+            curVy = 0;
+            activeFlags[idx] = 0;
+          }
+          ox[idx] = curOx;
+          oy[idx] = curOy;
+          vx[idx] = curVx;
+          vy[idx] = curVy;
+        }
+
+        if (!inked) continue;
+
+        const drawX = homeX + ox[idx];
+        const drawY = homeY + oy[idx];
+        const dispMag = Math.hypot(ox[idx], oy[idx]);
+        const sd = seeds[idx];
+
+        // Displaced dots morph into tiny floating flecks / architectural dashes
+        let rw = dotBase;
+        let rh = dotBase;
+        if (dispMag > 4) {
+          const blend = Math.min(1, (dispMag - 4) / 28);
+          if (sd >= 0.84) {
+            rw = dotBase + (4.6 - dotBase) * blend;
+            rh = dotBase + (1.5 - dotBase) * blend;
+          } else {
+            const fleck = 1.6 + sd * 1.1;
+            rw = dotBase + (fleck - dotBase) * blend;
+            rh = rw;
+          }
+        }
+
+        const bucket = imgData[p4 + 1] > 120 ? accentRects : mainRects;
+        bucket.push(drawX - rw * 0.5, drawY - rh * 0.5, rw, rh);
+      }
+    }
+
+    ctx.fillStyle = inkMain;
+    for (let i = 0; i < mainRects.length; i += 4) {
+      ctx.fillRect(mainRects[i], mainRects[i + 1], mainRects[i + 2], mainRects[i + 3]);
+    }
+    ctx.fillStyle = inkAccent;
+    for (let i = 0; i < accentRects.length; i += 4) {
+      ctx.fillRect(accentRects[i], accentRects[i + 1], accentRects[i + 2], accentRects[i + 3]);
+    }
+
+    // 3. Ultra-subtle notched-bracket technical callout labels (desktop only for visual calm)
+    if (!isCompact) {
+      screenAnchors.forEach(({ tool, sx, sy, rad }) => {
+        const isTop = tool.labelPos === 'top';
+        const anchorY = isTop ? sy - rad * 1.12 : sy + rad * 1.12;
+        const labelY = isTop ? sy - rad * 1.82 : sy + rad * 1.82;
+        const labelX = sx + (tool.x > 0.5 ? 12 : tool.x < -1 ? -8 : 0);
+
+        let hoverBoost = 0;
+        if (pointerIn) {
+          const d = Math.hypot(sx - mouseX, sy - mouseY);
+          if (d < 180) hoverBoost = (1 - d / 180) * 0.24;
+        }
+        const baseAlpha = isDark ? 0.17 : 0.15;
+        drawCallout(labelX, labelY, sx, anchorY, tool.label, Math.min(0.42, baseAlpha + hoverBoost), isDark, tool.accent);
+      });
+    }
+
+    if (!reducedMotion) {
+      requestAnimationFrame(render);
+    }
   };
 
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    requestAnimationFrame(render);
-  }
+  requestAnimationFrame(render);
 }
 
 /* Subtle Magnetic Pull on Primary CTA */
@@ -254,8 +714,9 @@ function renderHero() {
 }
 
 function renderWorkPlate(p, isBanner = false) {
-  if (p.cover) {
-    return `<img src="${p.cover}" alt="${loc(p.title)}" loading="${isBanner ? 'eager' : 'lazy'}" decoding="async" />`;
+  const imgSrc = isBanner && p.banner ? p.banner : p.cover;
+  if (imgSrc) {
+    return `<img src="${imgSrc}" alt="${loc(p.title)}" loading="${isBanner ? 'eager' : 'lazy'}" decoding="async" />`;
   }
   const bg = p.placeholderTone || '#EAE6DF';
   const fg = p.placeholderInk || '#1A1918';
@@ -276,103 +737,158 @@ function renderWorks() {
   const groups = PORTFOLIO_DATA.workIndexGroups || [];
   const projectMap = new Map(PORTFOLIO_DATA.projects.map((p) => [p.id, p]));
 
-  if (indexRoot && groups.length) {
-    // Filter out unfinished placeholder groups (e.g. "待上传") for museum-grade completeness
-    const visibleGroups = groups
-      .map((g) => ({
-        ...g,
-        items: (g.items || []).filter((item) => {
-          const proj = projectMap.get(item.projectId);
-          return proj && !proj.hiddenInGrid && !(item.badge && /待上传|Coming/i.test(loc(item.badge)));
-        }),
-      }))
-      .filter((g) => g.items.length > 0);
-
-    const firstProjId = visibleGroups[0]?.items[0]?.projectId || 'hongsong-ai-design-system';
-    const firstProj = projectMap.get(firstProjId) || PORTFOLIO_DATA.projects[0];
-
-    let itemIdx = 0;
-    const renderGroup = (g) => `
-      <div class="works-group">
-        <header class="works-group-head">
-          <h3 class="works-group-title">${loc(g.title)}</h3>
-        </header>
-        <ul class="works-group-list">
-          ${g.items
-            .map((item) => {
-              const proj = projectMap.get(item.projectId);
-              const isFirst = itemIdx === 0;
-              itemIdx += 1;
-              return `
-            <li class="works-group-item">
-              <button type="button" class="works-group-btn ${isFirst ? 'is-active' : ''}" data-open-work="${item.projectId}">
-                ${proj?.cover ? `<img class="works-mobile-thumb" src="${proj.cover}" alt="${loc(item.title)}" loading="lazy" decoding="async" />` : ''}
-                <span class="works-item-copy">
-                  <span class="works-item-title">${loc(item.title)}</span>
-                </span>
-              </button>
-            </li>`;
-            })
-            .join('')}
-        </ul>
-      </div>`;
+  if (indexRoot) {
+    // Ordered flagship works with unified museum-grade exposed covers
+    const order = ['hongsong-ai-design-system', 'hongsong-ad-design', 'hongsong-xuetang', 'hongsong-campaigns', 'blade-of-blood'];
+    const visibleProjects = order
+      .map((id) => projectMap.get(id))
+      .filter((p) => p && !p.hiddenInGrid);
 
     indexRoot.innerHTML = `
-      <div class="works-index-intro">
+      <style>
+        .works-index-layout {
+          display: block !important;
+        }
+        .works-gallery-head {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 24px;
+          margin-bottom: clamp(32px, 4vw, 56px);
+        }
+        .works-gallery-count {
+          font-size: 11px;
+          letter-spacing: 0.14em;
+          color: var(--ink-muted);
+          text-transform: uppercase;
+        }
+        .works-gallery-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: clamp(24px, 3vw, 48px);
+          row-gap: clamp(44px, 5vw, 72px);
+        }
+        @media (max-width: 760px) {
+          .works-gallery-grid {
+            grid-template-columns: 1fr;
+            row-gap: 40px;
+          }
+        }
+        .works-gallery-card {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          cursor: pointer;
+          outline: none;
+          min-width: 0;
+        }
+        .works-gallery-cover {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          overflow: hidden;
+          border-radius: 2px;
+          background: #ece9e3;
+        }
+        .works-gallery-cover img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .works-gallery-card:hover .works-gallery-cover img,
+        .works-gallery-card:focus-visible .works-gallery-cover img {
+          transform: scale(1.038);
+        }
+        .works-gallery-copy {
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+        }
+        .works-gallery-meta {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          font-size: 11px;
+          letter-spacing: 0.08em;
+          color: var(--ink-muted);
+        }
+        .works-gallery-title {
+          margin: 0;
+          font-size: clamp(19px, 1.5vw, 24px);
+          font-weight: 400;
+          line-height: 1.38;
+          letter-spacing: -0.015em;
+          color: var(--ink);
+          transition: opacity 220ms ease;
+        }
+        .works-gallery-card:hover .works-gallery-title {
+          opacity: 0.72;
+        }
+        .works-gallery-sub {
+          margin: 0;
+          font-size: 13.5px;
+          font-weight: 400;
+          line-height: 1.65;
+          color: var(--ink-muted);
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+      </style>
+
+      <div class="works-gallery-head">
         <div>
           <span class="works-index-kicker mono">01 / WORKS</span>
           <h2 class="works-index-heading" data-i18n="works.statement">${t('works.statement')}</h2>
         </div>
-        <button type="button" class="works-index-preview is-visible" id="worksIndexPreview" data-active-work="${firstProj.id}" aria-label="打开当前预览作品">
-          <div class="works-preview-frame">
-            <img id="worksPreviewImg" src="${firstProj.cover}" alt="${loc(firstProj.title)}" decoding="async" />
-          </div>
-          <div class="works-preview-caption">
-            <span class="works-preview-title" id="worksPreviewTitle">${loc(firstProj.title)}</span>
-            <span class="works-preview-cta mono" id="worksPreviewYear">${lang === 'zh' ? '查看案例' : 'View Case'}</span>
-          </div>
-        </button>
+        <span class="works-gallery-count mono">${String(visibleProjects.length).padStart(2, '0')} ${lang === 'zh' ? '精选案例' : 'SELECTED CASES'}</span>
       </div>
 
-      <div class="works-index-right">
-        <div class="works-index-stack">${visibleGroups.map(renderGroup).join('')}</div>
-      </div>`;
+      <div class="works-gallery-grid">
+        ${visibleProjects
+          .map((p, idx) => {
+            const num = String(idx + 1).padStart(2, '0');
+            return `
+              <article class="works-gallery-card" data-open-work="${p.id}" tabindex="0" role="button" aria-label="${loc(p.title)}">
+                <div class="works-gallery-cover">
+                  <img src="${p.cover}" alt="${loc(p.title)}" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" />
+                </div>
+                <div class="works-gallery-copy">
+                  <div class="works-gallery-meta mono">
+                    <span>${num} · ${loc(p.categoryLabel)}</span>
+                    <span>${lang === 'zh' ? '查看案例 →' : 'VIEW CASE →'}</span>
+                  </div>
+                  <h3 class="works-gallery-title">${loc(p.title)}</h3>
+                  <p class="works-gallery-sub">${loc(p.subtitle)}</p>
+                </div>
+              </article>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
 
-    const previewBox = $('#worksIndexPreview');
-    const previewImg = $('#worksPreviewImg');
-    const previewTitle = $('#worksPreviewTitle');
-    const previewYear = $('#worksPreviewYear');
-    const allBtns = Array.from(indexRoot.querySelectorAll('[data-open-work]'));
-
-    const activatePreview = (pid, activeBtn) => {
-      const proj = projectMap.get(pid);
-      if (!proj || !previewBox) return;
-      allBtns.forEach((b) => b.classList.toggle('is-active', b === activeBtn));
-      const itemTitle = activeBtn?.querySelector('.works-item-title')?.textContent || loc(proj.title);
-      if (previewTitle) previewTitle.textContent = itemTitle;
-      if (previewYear) previewYear.textContent = lang === 'zh' ? '查看案例' : 'View Case';
-      if (previewBox.getAttribute('data-active-work') === pid) return;
-      previewBox.setAttribute('data-active-work', pid);
-      if (proj.cover && previewImg) {
-        previewImg.classList.add('is-swapping');
-        setTimeout(() => {
-          previewImg.src = proj.cover;
-          previewImg.alt = itemTitle;
-          previewImg.classList.remove('is-swapping');
-        }, 120);
-      }
-    };
-
-    previewBox?.addEventListener('click', () => {
-      const pid = previewBox.getAttribute('data-active-work');
-      if (pid) openModal(pid);
-    });
-
-    allBtns.forEach((btn) => {
-      const pid = btn.getAttribute('data-open-work');
-      btn.addEventListener('click', () => openModal(pid));
-      btn.addEventListener('mouseenter', () => activatePreview(pid, btn));
-      btn.addEventListener('focus', () => activatePreview(pid, btn));
+    indexRoot.querySelectorAll('[data-open-work]').forEach((card) => {
+      const pid = card.getAttribute('data-open-work');
+      const openWork = () => {
+        const proj = projectMap.get(pid);
+        if (proj && proj.externalUrl) {
+          window.location.href = proj.externalUrl;
+        } else {
+          openModal(pid);
+        }
+      };
+      card.addEventListener('click', openWork);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openWork();
+        }
+      });
     });
   }
 
@@ -1430,7 +1946,7 @@ function openModal(id, pushHistory = true) {
   const mainTitle = titleParts[0] || fullTitle;
   const subTitle = titleParts[1] || `${loc(p.categoryLabel)} · ${p.year}`;
 
-  $('#modalMetaTop').textContent = `${loc(p.categoryLabel)} · ${p.year}`;
+  $('#modalMetaTop').textContent = loc(p.categoryLabel);
   if (p.caseLayout === 'editorial-soia') {
     const relatedHtml = related
       .map(
@@ -1441,7 +1957,7 @@ function openModal(id, pushHistory = true) {
             </div>
             <div class="udl-caption">
               <span class="udl-title">${loc(r.title)}</span>
-              <span class="udl-sub">${loc(r.categoryLabel)} · ${r.year}</span>
+              <span class="udl-sub">${loc(r.categoryLabel)}</span>
             </div>
           </article>`
       )
@@ -1449,6 +1965,9 @@ function openModal(id, pushHistory = true) {
     $('#modalBody').innerHTML = renderHongsongSoiaCase(relatedHtml, t('modal.top'), t('modal.related'));
     bindHongsongSoiaInteractions($('#modalBody'), $('#modalSheet'));
   } else {
+    const impactText = p.metrics?.length
+      ? p.metrics.map((m) => `${m.value} ${loc(m.label)}`).join(' · ')
+      : loc(p.narrative.outcome);
     $('#modalBody').innerHTML = `
     <div class="udl-case-banner">
       ${renderWorkPlate(p, true)}
@@ -1462,22 +1981,14 @@ function openModal(id, pushHistory = true) {
         <div class="udl-collapse">
           <div class="udl-meta-stack">
             <div>
-              <span class="udl-meta-row-lbl">${t('modal.client')}</span>
-              <span class="udl-meta-row-val">${loc(p.client)}</span>
-            </div>
-            <div>
-              <span class="udl-meta-row-lbl">${t('modal.role')}</span>
-              <span class="udl-meta-row-val">${loc(p.role)}</span>
-            </div>
-            <div>
               <span class="udl-meta-row-lbl">${t('modal.deliverables')}</span>
               <span class="udl-meta-row-val">${loc(p.deliverables).join(' / ')}</span>
             </div>
             ${
-              p.metrics?.length
+              impactText
                 ? `<div>
                     <span class="udl-meta-row-lbl">${lang === 'zh' ? '业务结果' : 'Impact'}</span>
-                    <span class="udl-meta-row-val udl-impact-val">${p.metrics.map((m) => `${m.value} ${loc(m.label)}`).join(' · ')}</span>
+                    <span class="udl-meta-row-val udl-impact-val">${impactText}</span>
                   </div>`
                 : ''
             }
@@ -1511,6 +2022,121 @@ function openModal(id, pushHistory = true) {
             <div class="udl-media-pair${ratioCls}">
               ${block.items.map((item) => renderMediaItem(item, loc(p.title))).join('')}
             </div>`;
+          }
+          if (block.type === 'market-switcher' && Array.isArray(block.markets)) {
+            const first = block.markets[0];
+            return `
+            <section class="udl-ms-wrap" data-ms-root>
+              <style>
+                .udl-ms-wrap { width: 100%; padding: clamp(24px, 3vw, 40px) 0; display: flex; flex-direction: column; gap: 18px; }
+                .udl-ms-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+                .udl-ms-title { margin: 0; font-size: clamp(20px, 1.9vw, 26px); font-weight: 400; color: var(--ink); }
+                .udl-ms-tabs { display: inline-flex; padding: 4px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface, #fff); gap: 4px; }
+                .udl-ms-btn { appearance: none; border: 0; background: transparent; padding: 8px 16px; border-radius: 99px; font-size: 12px; color: var(--ink-muted); cursor: pointer; transition: background 220ms ease, color 220ms ease; }
+                .udl-ms-btn.is-active { background: var(--ink); color: var(--bg); }
+                .udl-ms-stage { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(20px, 3vw, 40px); align-items: center; border: 1px solid var(--line); border-radius: 4px; padding: clamp(18px, 2.4vw, 28px); background: var(--surface, #fff); }
+                @media (max-width: 780px) { .udl-ms-stage { grid-template-columns: 1fr; } }
+                .udl-ms-poster { width: 100%; aspect-ratio: 3 / 4; max-height: 460px; overflow: hidden; border-radius: 2px; background: #131315; }
+                .udl-ms-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 240ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+                .udl-ms-right { display: flex; flex-direction: column; gap: 22px; }
+                .udl-ms-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+                .udl-ms-tag { padding: 6px 12px; border: 1px solid var(--line); border-radius: 3px; font-size: 12px; color: var(--ink); }
+                .udl-ms-pipe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+                @media (max-width: 600px) { .udl-ms-pipe { grid-template-columns: 1fr; } }
+                .udl-ms-pstep { display: flex; flex-direction: column; gap: 6px; }
+                .udl-ms-pstep-n { font-size: 11px; color: #b8332a; letter-spacing: 0.06em; }
+                .udl-ms-pstep-v { font-size: 12.5px; color: var(--ink); line-height: 1.65; }
+              </style>
+              <div class="udl-ms-bar">
+                <h3 class="udl-ms-title">${loc(block.title)}</h3>
+                <div class="udl-ms-tabs">
+                  ${block.markets.map((m, i) => `<button type="button" class="udl-ms-btn ${i === 0 ? 'is-active' : ''}" data-ms-idx="${i}" data-ms-poster="${m.poster}" data-ms-tags="${m.tags.join('|')}">${m.label}</button>`).join('')}
+                </div>
+              </div>
+              <div class="udl-ms-stage">
+                <div class="udl-ms-poster"><img data-ms-img src="${first.poster}" alt="${first.label}" loading="lazy" decoding="async" /></div>
+                <div class="udl-ms-right">
+                  <div class="udl-ms-tags" data-ms-tags-box>
+                    ${first.tags.map((t) => `<span class="udl-ms-tag mono">${t}</span>`).join('')}
+                  </div>
+                  <div class="udl-ms-pipe">
+                    ${(block.pipeline || []).map((st) => `<div class="udl-ms-pstep"><span class="udl-ms-pstep-n mono">${st.step}</span><span class="udl-ms-pstep-v">${st.items.join(' · ')}</span></div>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </section>`;
+          }
+          if (block.type === 'ledger' && Array.isArray(block.cols)) {
+            return `
+            <section class="udl-case-ledger">
+              <style>
+                .udl-case-ledger {
+                  width: 100%;
+                  padding: clamp(28px, 3.6vw, 48px) 0;
+                }
+                .udl-ledger-top {
+                  display: flex;
+                  align-items: baseline;
+                  justify-content: space-between;
+                  gap: 16px;
+                  flex-wrap: wrap;
+                  margin-bottom: 20px;
+                }
+                .udl-ledger-title {
+                  margin: 0;
+                  font-size: clamp(20px, 1.9vw, 26px);
+                  font-weight: 400;
+                  letter-spacing: -0.02em;
+                  color: var(--ink);
+                }
+                .udl-ledger-kicker {
+                  font-size: 11px;
+                  letter-spacing: 0.1em;
+                  color: var(--ink-muted);
+                }
+                .udl-ledger-cols {
+                  display: grid;
+                  grid-template-columns: repeat(3, minmax(0, 1fr));
+                  border-top: 1px solid var(--line);
+                  border-bottom: 1px solid var(--line);
+                }
+                @media (max-width: 820px) {
+                  .udl-ledger-cols { grid-template-columns: 1fr; }
+                }
+                .udl-ledger-col {
+                  padding: 22px 20px;
+                  border-right: 1px solid var(--line);
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  min-width: 0;
+                }
+                .udl-ledger-col:last-child { border-right: none; }
+                @media (max-width: 820px) {
+                  .udl-ledger-col { border-right: none; border-bottom: 1px solid var(--line); padding: 18px 0; }
+                  .udl-ledger-col:last-child { border-bottom: none; }
+                }
+                .udl-ledger-tag { font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); }
+                .udl-ledger-head { margin: 0; font-size: 16px; font-weight: 500; color: var(--ink); }
+                .udl-ledger-body { margin: 0; font-size: 13px; line-height: 1.7; color: var(--ink-muted); }
+              </style>
+              <div class="udl-ledger-top">
+                <h3 class="udl-ledger-title">${loc(block.title)}</h3>
+                ${block.kicker ? `<span class="udl-ledger-kicker mono">${loc(block.kicker)}</span>` : ''}
+              </div>
+              <div class="udl-ledger-cols">
+                ${block.cols
+                  .map(
+                    (c) => `
+                  <div class="udl-ledger-col">
+                    <span class="udl-ledger-tag mono">${c.tag}</span>
+                    <h4 class="udl-ledger-head">${loc(c.head)}</h4>
+                    <p class="udl-ledger-body">${loc(c.body)}</p>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+            </section>`;
           }
           if (block.type === 'editorial') {
             const paras = loc(block.paragraphs) || [];
@@ -1567,7 +2193,7 @@ function openModal(id, pushHistory = true) {
             </div>
             <div class="udl-caption">
               <span class="udl-title">${loc(r.title)}</span>
-              <span class="udl-sub">${loc(r.categoryLabel)} · ${r.year}</span>
+              <span class="udl-sub">${loc(r.categoryLabel)}</span>
             </div>
           </article>`
           )
@@ -1585,6 +2211,28 @@ function openModal(id, pushHistory = true) {
       moreBtn.textContent = expanded ? t('modal.less') : t('modal.more');
     });
   }
+
+  $$('[data-ms-root]').forEach((msRoot) => {
+    const btns = Array.from(msRoot.querySelectorAll('[data-ms-idx]'));
+    const img = msRoot.querySelector('[data-ms-img]');
+    const tagsBox = msRoot.querySelector('[data-ms-tags-box]');
+    if (!btns.length || !img || !tagsBox) return;
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        const nextSrc = btn.getAttribute('data-ms-poster');
+        const nextTags = (btn.getAttribute('data-ms-tags') || '').split('|').filter(Boolean);
+        img.style.opacity = '0.35';
+        img.style.transform = 'scale(1.03)';
+        setTimeout(() => {
+          if (nextSrc) img.src = nextSrc;
+          img.style.opacity = '1';
+          img.style.transform = 'scale(1)';
+        }, 160);
+        tagsBox.innerHTML = nextTags.map((tg) => `<span class="udl-ms-tag mono">${tg}</span>`).join('');
+      });
+    });
+  });
 
   $$('[data-soia-jump]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -2860,28 +3508,58 @@ function runIntroCurtain() {
     const targetEl = $('.hero-en');
     curtain.classList.add('is-morphing');
 
+    const finalizeHandoff = (() => {
+      let handedOff = false;
+      return () => {
+        if (handedOff) return;
+        handedOff = true;
+        // Reveal real .hero-en first, then remove curtain on the very next paint frame
+        // so there is never a 1-frame blank flash or double-draw jump.
+        document.body.classList.remove('is-intro-active', 'is-intro-landing');
+        requestAnimationFrame(() => {
+          curtain.remove();
+        });
+      };
+    })();
+
     if (wordEl && targetEl) {
+      // Lock wordEl at its settled natural position before measuring so no leftover translateY skews FLIP
+      wordEl.style.transition = 'none';
+      wordEl.style.transform = 'translate3d(0, 0, 0)';
+      wordEl.style.opacity = '1';
+      void wordEl.offsetWidth;
+
       const from = wordEl.getBoundingClientRect();
       const to = targetEl.getBoundingClientRect();
+      const fromFs = parseFloat(getComputedStyle(wordEl).fontSize) || from.height;
+      const toFs = parseFloat(getComputedStyle(targetEl).fontSize) || to.height;
+      const s = fromFs > 0 ? toFs / fromFs : 1;
       const dx = to.left - from.left;
       const dy = to.top - from.top;
-      const sx = from.width > 0 ? to.width / from.width : 1;
-      const sy = from.height > 0 ? to.height / from.height : 1;
-      const s = (sx + sy) / 2;
 
+      // Clear inline transition override and start exact 0.78s GPU flight
+      wordEl.style.transition = '';
       wordEl.classList.add('is-flying');
-      wordEl.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+      void wordEl.offsetWidth;
+      wordEl.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${s.toFixed(5)})`;
+
+      wordEl.addEventListener(
+        'transitionend',
+        (ev) => {
+          if (ev.propertyName === 'transform') finalizeHandoff();
+        },
+        { once: true }
+      );
+      // Fallback safety cap strictly AFTER the 780ms transition finishes
+      setTimeout(finalizeHandoff, 840);
+    } else {
+      setTimeout(finalizeHandoff, 300);
     }
 
     // Stagger surrounding Hero copy & dock in as Bon glides home
     setTimeout(() => {
       document.body.classList.add('is-intro-landing');
-    }, 120);
-
-    setTimeout(() => {
-      document.body.classList.remove('is-intro-active', 'is-intro-landing');
-      curtain.remove();
-    }, 620);
+    }, 140);
   };
 
   const tick = (now) => {

@@ -3,480 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bon — AI Design System · 60fps Launch Motion Reel</title>
+  <title>Bon — AI Design System · 60fps Director Cut (5 Beats)</title>
   <style>
     :root {
       --canvas: #f5f5f7;
       --surface: #ffffff;
-      --surface-dark: #141417;
       --ink: #161618;
       --ink-muted: #626268;
-      --accent: #16794b;
-      --accent-soft: rgba(22, 121, 75, 0.1);
+      --accent: #dd1615;
+      --accent-bright: #f87171;
+      --accent-soft: rgba(221, 22, 21, 0.1);
       --line: rgba(22, 22, 24, 0.08);
       --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--canvas);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      user-select: none;
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--canvas); color: var(--ink);
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased; user-select: none;
     }
-
     .stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
+      position: relative; width: 100%; height: 100%; overflow: hidden;
       background:
-        radial-gradient(640px 380px at 50% 44%, rgba(22, 121, 75, 0.055), transparent 72%),
+        radial-gradient(680px 400px at 50% 44%, rgba(221, 22, 21, 0.065), transparent 72%),
         var(--canvas);
     }
-
-    /* Subtle architectural hairline grid */
     .stage::before {
-      content: '';
-      position: absolute;
-      inset: 0;
+      content: ''; position: absolute; inset: 0;
       background-image:
         linear-gradient(to right, rgba(22, 22, 24, 0.032) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(22, 22, 24, 0.032) 1px, transparent 1px);
-      background-size: 48px 48px;
-      pointer-events: none;
+      background-size: 48px 48px; pointer-events: none;
     }
+    .chrome-corner { display: none !important; }
+    .chrome-tl { top: 18px; left: 22px; }
+    .chrome-tr { top: 18px; right: 22px; }
+    .chrome-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-    .chrome-corner {
-      position: absolute;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      z-index: 5;
-    }
-    .chrome-tl { top: 20px; left: 24px; }
-    .chrome-tr { top: 20px; right: 24px; }
-    .chrome-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    /* Camera rig — zooms cleanly without will-change blur */
     .camera {
-      position: relative;
-      width: 900px;
-      height: 520px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: absolute; top: 50%; left: 50%;
+      width: 900px; height: 520px;
+      display: flex; align-items: center; justify-content: center;
       transform-origin: center center;
+      perspective: 1100px;
     }
-
-    /* ONE SHAPE, NEVER CUT */
     .morph-shape {
-      position: relative;
-      background: var(--surface);
+      position: relative; background: var(--surface);
       border: 1px solid rgba(22, 22, 24, 0.09);
-      box-shadow:
-        0 24px 60px -20px rgba(22, 22, 24, 0.14),
-        0 2px 6px rgba(22, 22, 24, 0.04);
-      overflow: hidden;
-      transform-origin: center center;
+      box-shadow: 0 28px 68px -22px rgba(22, 22, 24, 0.16), 0 2px 6px rgba(22, 22, 24, 0.04);
+      overflow: hidden; transform-origin: center center;
     }
-
+    /* Specular glass sweep overlay */
+    .sheen {
+      position: absolute; inset: 0; pointer-events: none; z-index: 15;
+      background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.28) 50%, transparent 65%);
+      transform: translateX(-120%);
+    }
     .scene-layer {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
       pointer-events: none;
     }
 
-    /* Beat 1: Prompt Pill */
+    /* Beat 1: Prompt + AI Handoff */
     .prompt-row {
-      width: 100%;
-      height: 100%;
-      padding: 0 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      width: 100%; height: 100%; padding: 0 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .prompt-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-    }
+    .prompt-left { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 500; }
     .prompt-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 8px;
-      border-radius: 99px;
-      flex-shrink: 0;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      padding: 4px 9px; border-radius: 8px; background: var(--accent-soft); color: var(--accent);
     }
-    .prompt-caret {
-      display: inline-block;
-      width: 2px;
-      height: 16px;
-      background: var(--accent);
-      vertical-align: -2px;
-      margin-left: 2px;
-    }
+    .prompt-caret { display: inline-block; width: 2px; height: 18px; background: var(--accent); vertical-align: middle; margin-left: 2px; }
     .prompt-send {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--ink);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff;
+      display: grid; place-items: center; font-size: 14px; font-weight: 700; flex-shrink: 0;
     }
 
-    /* Beat 2: Skill Architecture */
-    .skill-panel {
-      width: 100%;
-      height: 100%;
-      padding: 26px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    /* Beat 2: 3D Depth Topology Node Orchestration */
+    .topo-panel {
+      width: 100%; height: 100%; padding: 24px 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .skill-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .topo-head { display: flex; justify-content: space-between; align-items: flex-end; }
+    .kicker { font-family: var(--font-mono); font-size: 10.5px; color: var(--accent); font-weight: 700; letter-spacing: 0.08em; }
+    .panel-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+    .topo-stage {
+      position: relative; flex: 1; margin: 12px 0;
+      display: grid; grid-template-columns: 1fr 124px 1fr; align-items: center; gap: 12px;
     }
-    .skill-kicker {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--accent);
+    .topo-col { display: flex; flex-direction: column; gap: 12px; }
+    .topo-node {
+      padding: 11px 14px; border-radius: 13px; background: #f7f7f9; border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 8px 18px -10px rgba(22, 22, 24, 0.12);
     }
-    .skill-title {
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      margin-top: 4px;
+    .topo-node-name { font-size: 12.5px; font-weight: 600; }
+    .topo-node-val { font-family: var(--font-mono); font-size: 11px; color: var(--accent); font-weight: 700; }
+    .topo-core {
+      width: 112px; height: 112px; margin: 0 auto; border-radius: 26px;
+      background: linear-gradient(145deg, #161618 0%, #3a1717 100%);
+      color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; box-shadow: 0 20px 40px -12px rgba(221, 22, 21, 0.42);
+      border: 1px solid rgba(248, 113, 113, 0.35);
     }
-    .skill-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 16px 0;
-    }
-    .skill-chip {
-      border: 1px solid var(--line);
-      background: #fafafa;
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .skill-chip-name {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .skill-chip-val {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .skill-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .skill-meta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-    }
+    .topo-core-val { font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: var(--accent-bright); }
+    .topo-core-lbl { font-family: var(--font-mono); font-size: 9.5px; color: rgba(255,255,255,0.72); letter-spacing: 0.08em; }
+    .topo-lines { position: absolute; inset: 0; pointer-events: none; }
+    .topo-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--line); }
     .apply-btn {
-      padding: 8px 16px;
-      border-radius: 99px;
-      background: var(--ink);
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      transform-origin: center center;
+      padding: 8px 16px; border-radius: 99px; background: var(--ink); color: #fff;
+      font-size: 12px; font-weight: 600;
     }
 
-    /* Beat 3: Live UI Preview with Theme Switch */
-    .preview-panel {
-      width: 100%;
-      height: 100%;
-      padding: 24px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    /* Beat 3: Live Code -> Component + Dark Optical Sweep */
+    .code-panel {
+      width: 100%; height: 100%; padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 14px;
     }
-    .preview-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .preview-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.06em;
-    }
+    .preview-bar { display: flex; align-items: center; justify-content: space-between; }
+    .preview-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; }
     .theme-switch {
-      position: relative;
-      width: 52px;
-      height: 28px;
-      border-radius: 99px;
-      padding: 3px;
+      position: relative; width: 52px; height: 28px; border-radius: 99px; background: #e0e0e6;
     }
     .theme-knob {
-      position: absolute;
-      top: 3px;
-      height: 22px;
-      border-radius: 99px;
-      background: #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+      border-radius: 99px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
-    .preview-cards {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 14px;
-      flex: 1;
-      margin-top: 16px;
+    .split-code-ui { flex: 1; display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 16px; }
+    .code-box {
+      padding: 14px 16px; border-radius: 15px; background: #14161a; color: #d4d7df;
+      font-family: var(--font-mono); font-size: 11px; line-height: 1.75;
+      border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; justify-content: center;
     }
-    .ui-card {
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid transparent;
+    .code-line { white-space: nowrap; overflow: hidden; }
+    .c-key { color: #93c5fd; }
+    .c-val { color: #f87171; }
+    .c-mut { color: #6b7280; }
+    .live-card {
+      padding: 18px; border-radius: 16px; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .ui-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-family: var(--font-mono);
-      padding: 4px 9px;
-      border-radius: 99px;
-      width: fit-content;
+      display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px;
+      border-radius: 99px; width: fit-content; margin-bottom: 8px;
     }
-    .ui-h {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-top: 12px;
-      line-height: 1.3;
-    }
-    .ui-sub {
-      font-size: 12.5px;
-      margin-top: 6px;
-      line-height: 1.5;
-    }
-    .ui-bars {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .ui-bar {
-      height: 6px;
-      border-radius: 99px;
-      flex: 1;
+    .ui-h { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .ui-sub { font-size: 12px; line-height: 1.48; }
+    .ui-cta-bar {
+      height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600; color: #fff; background: var(--accent);
     }
 
-    /* Beat 4: Real Impact Odometers */
+    /* Beat 4: 3x2 Pull-Back Component Wall (Scale Reveal) */
+    .wall-panel {
+      width: 100%; height: 100%; padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .wall-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 12px;
+    }
+    .wall-tile {
+      padding: 13px 14px; border-radius: 14px; background: #f7f7f9; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .wall-tile-tag { font-family: var(--font-mono); font-size: 9.5px; color: var(--accent); font-weight: 700; }
+    .wall-tile-name { font-size: 13px; font-weight: 700; margin-top: 3px; }
+    .wall-mini-bar { height: 6px; border-radius: 99px; background: rgba(221, 22, 21, 0.16); overflow: hidden; }
+    .wall-mini-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+
+    /* Beat 5: Impact Odometers + Brand Lockup */
     .metrics-panel {
-      width: 100%;
-      height: 100%;
-      padding: 26px 32px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      align-items: center;
-      gap: 20px;
+      width: 100%; height: 100%; padding: 0 32px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: center;
     }
-    .metric-col {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .metric-val {
-      font-size: 40px;
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      display: flex;
-      align-items: baseline;
-    }
-    .metric-accent {
-      color: var(--accent);
-    }
-    .metric-label {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      letter-spacing: 0.01em;
-    }
+    .metric-col { text-align: center; }
+    .metric-val { font-size: 46px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+    .metric-accent { color: var(--accent); }
+    .metric-label { margin-top: 8px; font-size: 12px; color: var(--ink-muted); }
 
-    /* Beat 5: Brand Lockup */
     .brand-panel {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 16px;
     }
-    .brand-word {
-      font-size: 26px;
-      font-weight: 600;
-      letter-spacing: -0.04em;
-    }
-    .brand-dot {
-      color: var(--accent);
-    }
-    .brand-sep {
-      width: 1px;
-      height: 18px;
-      background: var(--line);
-    }
-    .brand-sub {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-    }
+    .brand-word { font-size: 26px; font-weight: 700; letter-spacing: -0.04em; }
+    .brand-dot { color: var(--accent); }
+    .brand-sep { width: 1px; height: 22px; background: rgba(22, 22, 24, 0.16); }
+    .brand-sub { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--ink-muted); }
 
-    /* Multiplayer Cursor */
-    .cursor-wrap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 20;
-      transform-origin: 0 0;
-    }
-    .cursor-svg {
-      width: 22px;
-      height: 22px;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
-    }
+    /* Dual Cursors (Human Bon + AI Agent Handoff) */
+    .cursor-wrap { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 22; transform-origin: 4px 4px; }
+    .cursor-svg { width: 22px; height: 22px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22)); }
     .cursor-pill {
-      position: absolute;
-      top: 16px;
-      left: 14px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: var(--accent);
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(22, 121, 75, 0.28);
+      position: absolute; top: 18px; left: 14px; padding: 3px 8px; border-radius: 99px;
+      background: #16794b; color: #fff; font-size: 10px; font-weight: 600; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(22, 121, 75, 0.3);
+    }
+    .cursor-pill.is-ai {
+      background: linear-gradient(135deg, #161618 0%, #16794b 100%);
     }
     .click-ripple {
-      position: absolute;
-      top: -14px;
-      left: -14px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      pointer-events: none;
-      opacity: 0;
+      position: absolute; top: -10px; left: -10px; width: 28px; height: 28px;
+      border-radius: 50%; border: 2px solid #16794b; opacity: 0;
     }
 
-    /* Minimal playback HUD */
-    .hud {
-      position: absolute;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 12px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(22, 22, 24, 0.08);
-      box-shadow: 0 6px 20px rgba(22, 22, 24, 0.08);
-      z-index: 30;
-    }
+    /* HUD hidden for pure cinema auto-loop playback */
+    .hud { display: none !important; }
     .hud-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: none;
-      background: var(--ink);
-      color: #fff;
-      font-size: 11px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+      width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--ink);
+      color: #fff; font-size: 11px; cursor: pointer; display: grid; place-items: center;
     }
-    .hud-track {
-      width: 160px;
-      height: 4px;
-      border-radius: 99px;
-      background: rgba(22, 22, 24, 0.12);
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
-    }
-    .hud-fill {
-      height: 100%;
-      background: var(--accent);
-      transform-origin: left center;
-      transform: scaleX(0);
-    }
-    .hud-time {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      min-width: 64px;
-      text-align: right;
+    .hud-track { width: 160px; height: 4px; border-radius: 99px; background: rgba(22, 22, 24, 0.12); overflow: hidden; cursor: pointer; }
+    .hud-fill { height: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(0); }
+    .hud-time { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); min-width: 68px; text-align: right; white-space: nowrap; }
+
+    @media (max-width: 560px) {
+      .chrome-corner { font-size: 9px; letter-spacing: 0.04em; }
+      .chrome-tl { top: 10px; left: 12px; }
+      .chrome-tr { display: none; }
+      .hud { bottom: 10px; padding: 4px 10px; gap: 8px; }
+      .hud-btn { width: 22px; height: 22px; font-size: 9.5px; }
+      .hud-track { width: 96px; }
+      .hud-time { font-size: 9.5px; min-width: auto; }
     }
   </style>
 </head>
 <body>
   <div class="stage">
-    <div class="chrome-corner chrome-tl"><span class="chrome-dot"></span>BON · AI DESIGN SYSTEM</div>
-    <div class="chrome-corner chrome-tr" id="beatLabel">01 / PROMPT</div>
+    <div class="chrome-corner chrome-tl"><span class="chrome-dot"></span>BON · AI DESIGN SYSTEM · DIRECTOR CUT</div>
+    <div class="chrome-corner chrome-tr" id="beatLabel">01 / PROMPT HANDOFF</div>
 
     <div class="camera" id="camera">
       <div class="morph-shape" id="morphShape">
+        <div class="sheen" id="sheen"></div>
+
         <!-- Beat 1: Prompt -->
         <div class="scene-layer" id="scene1">
           <div class="prompt-row">
@@ -488,83 +249,103 @@
           </div>
         </div>
 
-        <!-- Beat 2: Skill Architecture -->
+        <!-- Beat 2: 3D Topology Node Graph -->
         <div class="scene-layer" id="scene2">
-          <div class="skill-panel">
-            <div class="skill-head">
+          <div class="topo-panel">
+            <div class="topo-head">
               <div>
-                <div class="skill-kicker">HONGSONG DESIGN SKILL · V2.4</div>
-                <div class="skill-title">组件与 Token 自动编排</div>
+                <div class="kicker">02 · SKILL ARCHITECTURE GRAPH</div>
+                <div class="panel-title">四层资产自动编排注入</div>
               </div>
-              <span class="skill-meta">READY</span>
+              <span class="kicker">42 TOKENS · 320 ICONS</span>
             </div>
-            <div class="skill-grid">
-              <div class="skill-chip" id="chip0"><span class="skill-chip-name">Design Tokens</span><span class="skill-chip-val">42 vars</span></div>
-              <div class="skill-chip" id="chip1"><span class="skill-chip-name">核心组件覆盖</span><span class="skill-chip-val">80%</span></div>
-              <div class="skill-chip" id="chip2"><span class="skill-chip-name">深浅色语义映射</span><span class="skill-chip-val">Auto</span></div>
-              <div class="skill-chip" id="chip3"><span class="skill-chip-name">WCAG 对比度门禁</span><span class="skill-chip-val">AA+</span></div>
+            <div class="topo-stage">
+              <svg class="topo-lines" viewBox="0 0 584 190" fill="none">
+                <path id="tl0" d="M 216 44 C 248 44, 248 95, 274 95" stroke="#dd1615" stroke-width="2" stroke-opacity="0.5"/>
+                <path id="tl1" d="M 216 144 C 248 144, 248 95, 274 95" stroke="#dd1615" stroke-width="2" stroke-opacity="0.5"/>
+                <path id="tl2" d="M 310 95 C 336 95, 336 44, 368 44" stroke="#dd1615" stroke-width="2" stroke-opacity="0.5"/>
+                <path id="tl3" d="M 310 95 C 336 95, 336 144, 368 144" stroke="#dd1615" stroke-width="2" stroke-opacity="0.5"/>
+              </svg>
+              <div class="topo-col">
+                <div class="topo-node" id="tn0"><span class="topo-node-name">Design Tokens</span><span class="topo-node-val">42 vars</span></div>
+                <div class="topo-node" id="tn1"><span class="topo-node-name">官方矢量图标库</span><span class="topo-node-val">320 SVGs</span></div>
+              </div>
+              <div class="topo-core" id="topoCore">
+                <span class="topo-core-val">SKILL</span>
+                <span class="topo-core-lbl">LIVE CORE</span>
+              </div>
+              <div class="topo-col">
+                <div class="topo-node" id="tn2"><span class="topo-node-name">适老热区门禁</span><span class="topo-node-val">52px</span></div>
+                <div class="topo-node" id="tn3"><span class="topo-node-name">深浅色语义映射</span><span class="topo-node-val">AA+ 6.4:1</span></div>
+              </div>
             </div>
-            <div class="skill-footer">
-              <span class="skill-meta">Figma ↔ Production Code</span>
-              <div class="apply-btn" id="applyBtn">Apply Skill →</div>
+            <div class="topo-foot">
+              <span class="kicker" style="color:var(--ink-muted);">FIGMA ↔ EXECUTABLE CODE</span>
+              <div class="apply-btn" id="applyBtn">Compile &amp; Preview →</div>
             </div>
           </div>
         </div>
 
-        <!-- Beat 3: Live UI Preview -->
+        <!-- Beat 3: Live Code -> Component + Optical Dark Sweep -->
         <div class="scene-layer" id="scene3">
-          <div class="preview-panel" id="previewPanel">
+          <div class="code-panel">
             <div class="preview-bar">
-              <span class="preview-tag" id="previewTag">GENERATED COMPONENT · LIVE TOKENS</span>
-              <div class="theme-switch" id="themeSwitch">
-                <div class="theme-knob" id="themeKnob"></div>
-              </div>
+              <span class="preview-tag" id="previewTag">LIVE TOKEN COMPILATION · ZERO DRIFT</span>
+              <div class="theme-switch" id="themeSwitch"><div class="theme-knob" id="themeKnob"></div></div>
             </div>
-            <div class="preview-cards">
-              <div class="ui-card" id="uiCardMain">
+            <div class="split-code-ui">
+              <div class="code-box">
+                <div class="code-line"><span class="c-mut">// hongsong.skill.ts</span></div>
+                <div class="code-line" id="cl0"><span class="c-key">brand</span>: <span class="c-val">"#dd1615"</span>,</div>
+                <div class="code-line" id="cl1"><span class="c-key">elderBody</span>: <span class="c-val">"18px / 1.45"</span>,</div>
+                <div class="code-line" id="cl2"><span class="c-key">touchTarget</span>: <span class="c-val">"52px"</span>,</div>
+                <div class="code-line" id="cl3"><span class="c-key">contrast</span>: <span class="c-val">"6.4:1 AA+"</span>,</div>
+                <div class="code-line" id="cl4"><span class="c-key">theme</span>: <span class="c-val" id="codeTheme">"light"</span></div>
+              </div>
+              <div class="live-card" id="liveCard">
                 <div>
                   <span class="ui-pill" id="uiPill">红松学堂 · 兴趣直播</span>
-                  <div class="ui-h" id="uiTitle">银龄声乐与美学进阶课</div>
-                  <div class="ui-sub" id="uiSub">由 AI Design Skill 直接生成，自动对齐间距、字阶与深浅色语义变量。</div>
+                  <div class="ui-h" id="uiTitle">零基础声乐发声精讲</div>
+                  <div class="ui-sub" id="uiSub">由红松 Design Skill 编译生成，自动锁定大字阶、高对比度与双主题语义变量。</div>
                 </div>
-                <div class="ui-bars">
-                  <div class="ui-bar" id="uiBar1"></div>
-                  <div class="ui-bar" id="uiBar2"></div>
-                  <div class="ui-bar" id="uiBar3"></div>
-                </div>
-              </div>
-              <div class="ui-card" id="uiCardSide">
-                <div>
-                  <span class="ui-pill" id="uiPill2">TOKEN AUDIT</span>
-                  <div class="ui-h" style="font-size: 15px;" id="uiSideTitle">零样式漂移</div>
-                  <div class="ui-sub" id="uiSideSub">对比度 5.7:1 · 响应式自适应 · 一次交付研发</div>
-                </div>
-                <div class="skill-chip-val" style="width: fit-content;">✓ PASS</div>
+                <div class="ui-cta-bar" id="uiCta">一键进入教室（52px）</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Beat 4: Real Impact Odometers -->
+        <!-- Beat 4: 3x2 Pull-Back Component Scale Wall -->
         <div class="scene-layer" id="scene4">
-          <div class="metrics-panel">
-            <div class="metric-col">
-              <div class="metric-val"><span id="odo1">0</span><span class="metric-accent">%</span></div>
-              <div class="metric-label">设计组件 Skill 落地覆盖</div>
+          <div class="wall-panel">
+            <div class="topo-head">
+              <div>
+                <div class="kicker">04 · COMPONENT MATRIX SCALE</div>
+                <div class="panel-title">核心业务组件 Skill 化矩阵</div>
+              </div>
+              <span class="kicker">6 / 6 VERIFIED</span>
             </div>
-            <div class="metric-col">
-              <div class="metric-val"><span id="odo2">0</span><span class="metric-accent">M+</span></div>
-              <div class="metric-label">服务千万级用户产品体验</div>
-            </div>
-            <div class="metric-col">
-              <div class="metric-val"><span id="odo3">0.0</span><span class="metric-accent">×</span></div>
-              <div class="metric-label">产研设计交付协作提速</div>
+            <div class="wall-grid">
+              <div class="wall-tile" id="wt0"><div><div class="wall-tile-tag">NAV · 01</div><div class="wall-tile-name">适老顶栏与底坞</div></div><div class="wall-mini-bar"><div class="wall-mini-fill" style="width:94%"></div></div></div>
+              <div class="wall-tile" id="wt1"><div><div class="wall-tile-tag">VOICE · 02</div><div class="wall-tile-name">悬浮波形语音胶囊</div></div><div class="wall-mini-bar"><div class="wall-mini-fill" style="width:100%"></div></div></div>
+              <div class="wall-tile" id="wt2"><div><div class="wall-tile-tag">CARD · 03</div><div class="wall-tile-name">直播课表与开播卡</div></div><div class="wall-mini-bar"><div class="wall-mini-fill" style="width:88%"></div></div></div>
+              <div class="wall-tile" id="wt3"><div><div class="wall-tile-tag">SHEET · 04</div><div class="wall-tile-name">防误触底部确认抽屉</div></div><div class="wall-mini-bar"><div class="wall-mini-fill" style="width:82%"></div></div></div>
+              <div class="wall-tile" id="wt4"><div><div class="wall-tile-tag">ICON · 05</div><div class="wall-tile-name">320 枚官方矢量索引</div></div><div class="wall-mini-bar"><div class="wall-mini-fill" style="width:100%"></div></div></div>
+              <div class="wall-tile" id="wt5"><div><div class="wall-tile-tag">QA · 06</div><div class="wall-tile-name">自动化规范走查门禁</div></div><div class="wall-mini-bar"><div class="wall-mini-fill" style="width:96%"></div></div></div>
             </div>
           </div>
         </div>
 
-        <!-- Beat 5: Brand Lockup -->
+        <!-- Beat 5: Real Impact Odometers -->
         <div class="scene-layer" id="scene5">
+          <div class="metrics-panel">
+            <div class="metric-col"><div class="metric-val"><span id="odo1">0</span><span class="metric-accent">px</span></div><div class="metric-label">组件落地零样式漂移</div></div>
+            <div class="metric-col"><div class="metric-val"><span id="odo2">0.0</span><span class="metric-accent">M</span></div><div class="metric-label">服务千万级银龄用户</div></div>
+            <div class="metric-col"><div class="metric-val"><span id="odo3">0</span><span class="metric-accent">px</span></div><div class="metric-label">适老主热区硬性门禁</div></div>
+          </div>
+        </div>
+
+        <!-- Beat 6: Brand Lockup -->
+        <div class="scene-layer" id="scene6">
           <div class="brand-panel">
             <span class="brand-word">Bon<span class="brand-dot">.</span></span>
             <span class="brand-sep"></span>
@@ -573,7 +354,7 @@
         </div>
       </div>
 
-      <!-- Driven Multiplayer Cursor -->
+      <!-- Human Cursor -->
       <div class="cursor-wrap" id="cursor">
         <div class="click-ripple" id="ripple"></div>
         <svg class="cursor-svg" viewBox="0 0 24 24" fill="none">
@@ -581,20 +362,28 @@
         </svg>
         <div class="cursor-pill">Bon</div>
       </div>
+
+      <!-- AI Agent Multiplayer Cursor -->
+      <div class="cursor-wrap" id="aiCursor">
+        <svg class="cursor-svg" viewBox="0 0 24 24" fill="none">
+          <path d="M4.5 3.5L19.5 11.2L12.6 13.2L10.2 20L4.5 3.5Z" fill="#dd1615" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <div class="cursor-pill is-ai">Skill Agent</div>
+      </div>
     </div>
 
     <div class="hud">
       <button class="hud-btn" id="playBtn" aria-label="播放或暂停">❚❚</button>
       <div class="hud-track" id="hudTrack"><div class="hud-fill" id="hudFill"></div></div>
-      <span class="hud-time" id="hudTime">00.0 / 12.0s</span>
+      <span class="hud-time" id="hudTime">00.0 / 18.0s</span>
     </div>
   </div>
 
   <script>
-    const DURATION = 12.0;
+    const DURATION = 18.0;
+    const $ = (id) => document.getElementById(id);
 
-    // Closed-form critically/under-damped spring step response (0 -> 1)
-    function springStep(t, t0, omega = 16, zeta = 0.86) {
+    function springStep(t, t0, omega = 15, zeta = 0.86) {
       if (t <= t0) return 0;
       const dt = t - t0;
       if (zeta < 1) {
@@ -605,255 +394,206 @@
       const env = Math.exp(-omega * dt);
       return 1 - env * (1 + omega * dt);
     }
-
     function clamp01(v) { return Math.max(0, Math.min(1, v)); }
     function lerp(a, b, p) { return a + (b - a) * p; }
-
     function mixColor(c1, c2, p) {
       const k = clamp01(p);
-      const r = Math.round(lerp(c1[0], c2[0], k));
-      const g = Math.round(lerp(c1[1], c2[1], k));
-      const b = Math.round(lerp(c1[2], c2[2], k));
-      return `rgb(${r},${g},${b})`;
+      return `rgb(${Math.round(lerp(c1[0], c2[0], k))},${Math.round(lerp(c1[1], c2[1], k))},${Math.round(lerp(c1[2], c2[2], k))})`;
     }
-
-    const $ = (id) => document.getElementById(id);
-    const camera = $('camera');
-    const shape = $('morphShape');
-    const cursor = $('cursor');
-    const ripple = $('ripple');
-    const beatLabel = $('beatLabel');
-    const typedText = $('typedText');
-    const caret = $('caret');
-    const sendBtn = $('sendBtn');
-    const applyBtn = $('applyBtn');
-    const themeSwitch = $('themeSwitch');
-    const themeKnob = $('themeKnob');
-    const previewPanel = $('previewPanel');
-    const previewTag = $('previewTag');
-    const uiCardMain = $('uiCardMain');
-    const uiCardSide = $('uiCardSide');
-    const uiPill = $('uiPill');
-    const uiPill2 = $('uiPill2');
-    const uiTitle = $('uiTitle');
-    const uiSub = $('uiSub');
-    const uiSideTitle = $('uiSideTitle');
-    const uiSideSub = $('uiSideSub');
-    const uiBar1 = $('uiBar1');
-    const uiBar2 = $('uiBar2');
-    const uiBar3 = $('uiBar3');
-    const odo1 = $('odo1');
-    const odo2 = $('odo2');
-    const odo3 = $('odo3');
-    const hudFill = $('hudFill');
-    const hudTime = $('hudTime');
-
-    const PROMPT_STR = '生成红松学堂课程卡片 · 自动适配深浅色';
-
     function setLayer(el, op, blurPx, scale = 1) {
       el.style.opacity = op.toFixed(3);
       el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
       el.style.transform = scale !== 1 ? `scale(${scale.toFixed(4)})` : 'none';
     }
 
-    // Pure deterministic seek(t) — zero CSS transitions, zero state between frames
+    const PROMPT_STR = '用红松 Design Skill 生成适老课程卡并同步暗黑模式';
+
     window.seek = function seek(rawT) {
       const t = ((rawT % DURATION) + DURATION) % DURATION;
+      const fit = Math.min(window.innerWidth / 780, window.innerHeight / 420);
 
-      // Responsive fit for any iframe/viewport
-      const fit = Math.min(window.innerWidth / 900, window.innerHeight / 520, 1);
+      // 6 continuous morph transitions (One Shape, Never Cut)
+      const s2 = springStep(t, 2.60, 14, 0.86); // Prompt -> 3D Topology
+      const s3 = springStep(t, 6.00, 13, 0.86); // Topology -> Live Code + UI
+      const s4 = springStep(t, 10.20, 13, 0.86); // Live UI -> 3x2 Scale Wall
+      const s5 = springStep(t, 13.40, 14, 0.88); // Wall -> Odometers
+      const s6 = springStep(t, 15.80, 14, 0.90); // Odometers -> Brand Lockup
+      const sLoop = springStep(t, 17.30, 15, 0.92); // Back to Prompt
 
-      // Shape morph timeline (One Shape, Never Cut)
-      const s2 = springStep(t, 2.15, 14, 0.88); // pill -> skill card
-      const s3 = springStep(t, 4.75, 13, 0.86); // skill card -> live UI preview
-      const s4 = springStep(t, 7.55, 14, 0.88); // preview -> impact metrics
-      const s5 = springStep(t, 9.85, 14, 0.90); // metrics -> brand pill
-      const sLoop = springStep(t, 11.4, 15, 0.92); // back to beat 1 pill
+      let w = 480, h = 64, r = 32;
+      w = lerp(w, 640, s2); h = lerp(h, 344, s2); r = lerp(r, 24, s2);
+      w = lerp(w, 720, s3); h = lerp(h, 366, s3); r = lerp(r, 24, s3);
+      w = lerp(w, 740, s4); h = lerp(h, 366, s4); r = lerp(r, 24, s4);
+      w = lerp(w, 640, s5); h = lerp(h, 176, s5); r = lerp(r, 22, s5);
+      w = lerp(w, 390, s6); h = lerp(h, 66, s6);  r = lerp(r, 33, s6);
+      w = lerp(w, 480, sLoop); h = lerp(h, 64, sLoop); r = lerp(r, 32, sLoop);
 
-      let w = 430, h = 62, r = 31;
-      w = lerp(w, 580, s2); h = lerp(h, 310, s2); r = lerp(r, 22, s2);
-      w = lerp(w, 680, s3); h = lerp(h, 350, s3); r = lerp(r, 24, s3);
-      w = lerp(w, 640, s4); h = lerp(h, 176, s4); r = lerp(r, 22, s4);
-      w = lerp(w, 380, s5); h = lerp(h, 66, s5);  r = lerp(r, 33, s5);
-      w = lerp(w, 430, sLoop); h = lerp(h, 62, sLoop); r = lerp(r, 31, sLoop);
+      // 3D perspective pitch on Beat 2 & Beat 4 pull-back
+      let rotX = lerp(0, 6.5, clamp01(s2 - s3)) + lerp(0, 5.5, clamp01(s4 - s5));
+      let rotY = Math.sin(t * 1.1) * 2.2 * clamp01(s2 - s5);
 
-      // Dark mode morph during Beat 3 (5.8s -> 7.4s)
-      const darkIn = springStep(t, 5.85, 15, 0.92);
-      const darkOut = springStep(t, 7.45, 16, 0.94);
+      const darkIn = springStep(t, 7.65, 15, 0.90);
+      const darkOut = springStep(t, 10.05, 16, 0.92);
       const darkMix = clamp01(darkIn - darkOut);
 
+      const shape = $('morphShape');
       shape.style.width = `${w.toFixed(2)}px`;
       shape.style.height = `${h.toFixed(2)}px`;
       shape.style.borderRadius = `${r.toFixed(2)}px`;
       shape.style.background = mixColor([255, 255, 255], [20, 20, 23], darkMix);
       shape.style.borderColor = darkMix > 0.5 ? 'rgba(255,255,255,0.12)' : 'rgba(22,22,24,0.09)';
+      shape.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
 
-      // Gentle camera zoom per beat
-      let camScale = 1.06;
-      camScale = lerp(camScale, 1.0, s2);
+      // Specular glass sweep during dark mode switch (t=7.65..8.45)
+      const sweepP = clamp01((t - 7.65) / 0.72);
+      $('sheen').style.transform = `translateX(${lerp(-120, 140, sweepP).toFixed(1)}%)`;
+      $('sheen').style.opacity = t >= 7.65 && t <= 8.45 ? '1' : '0';
+
+      let camScale = 1.05;
+      camScale = lerp(camScale, 1.00, s2);
       camScale = lerp(camScale, 0.98, s3);
-      camScale = lerp(camScale, 1.04, s4);
-      camScale = lerp(camScale, 1.08, s5);
-      camScale = lerp(camScale, 1.06, sLoop);
-      camera.style.transform = `scale(${(fit * camScale).toFixed(4)})`;
+      camScale = lerp(camScale, 0.96, s4);
+      camScale = lerp(camScale, 1.04, s5);
+      camScale = lerp(camScale, 1.08, s6);
+      camScale = lerp(camScale, 1.05, sLoop);
+      $('camera').style.transform = `translate(-50%, -50%) scale(${(fit * camScale).toFixed(4)})`;
 
-      // Beat indicator
-      if (t < 2.15) beatLabel.textContent = '01 / PROMPT';
-      else if (t < 4.75) beatLabel.textContent = '02 / SKILL ORCHESTRATION';
-      else if (t < 7.55) beatLabel.textContent = '03 / LIVE TOKEN PREVIEW';
-      else if (t < 9.85) beatLabel.textContent = '04 / MEASURED IMPACT';
-      else beatLabel.textContent = '05 / BON · AI DESIGN';
+      if (t < 2.60 || t >= 17.30) $('beatLabel').textContent = '01 / PROMPT HANDOFF';
+      else if (t < 6.00) $('beatLabel').textContent = '02 / 3D SKILL TOPOLOGY';
+      else if (t < 10.20) $('beatLabel').textContent = '03 / CODE → LIVE OPTICAL THEME';
+      else if (t < 13.40) $('beatLabel').textContent = '04 / COMPONENT SCALE MATRIX';
+      else if (t < 15.80) $('beatLabel').textContent = '05 / MEASURED IMPACT';
+      else $('beatLabel').textContent = '06 / BON · AI DESIGN';
 
-      // --- Scene 1: Prompt ---
-      const op1In = t < 0.25 ? clamp01(t / 0.22) : 1;
-      const op1Out = 1 - clamp01((t - 2.02) / 0.22);
-      const op1LoopIn = clamp01((t - 11.42) / 0.28);
-      const op1 = Math.max(op1In * op1Out, op1LoopIn);
+      // --- Scene 1 ---
+      const op1 = Math.max((t < 0.25 ? clamp01(t / 0.22) : 1) * (1 - clamp01((t - 2.45) / 0.22)), clamp01((t - 17.35) / 0.28));
       setLayer($('scene1'), op1, (1 - op1) * 7);
+      const typeP = clamp01((t - 0.35) / 1.55);
+      $('typedText').textContent = t < 17.2 ? PROMPT_STR.slice(0, Math.floor(typeP * PROMPT_STR.length)) : '准备编译下一个组件…';
+      $('caret').style.opacity = (t < 2.25 && Math.floor(t * 6) % 2 === 0) ? '1' : '0';
+      $('sendBtn').style.transform = `scale(${(1 - clamp01(1 - Math.abs(t - 2.32) / 0.12) * 0.15).toFixed(3)})`;
 
-      const typeP = clamp01((t - 0.35) / 1.15);
-      const chars = Math.floor(typeP * PROMPT_STR.length);
-      typedText.textContent = t < 11.35 ? PROMPT_STR.slice(0, chars) : '准备生成下一个组件…';
-      caret.style.opacity = (t < 1.9 && Math.floor(t * 6) % 2 === 0) ? '1' : '0';
-
-      // Send button micro-press at t=1.90
-      const press1 = clamp01(1 - Math.abs(t - 1.92) / 0.12);
-      sendBtn.style.transform = `scale(${(1 - press1 * 0.14).toFixed(3)})`;
-
-      // --- Scene 2: Skill Architecture ---
-      const op2In = clamp01((t - 2.25) / 0.25);
-      const op2Out = 1 - clamp01((t - 4.58) / 0.22);
-      const op2 = op2In * op2Out;
-      setLayer($('scene2'), op2, (1 - op2) * 8, lerp(0.96, 1, op2In));
-
+      // --- Scene 2: 3D Topology ---
+      const op2 = clamp01((t - 2.72) / 0.24) * (1 - clamp01((t - 5.82) / 0.22));
+      setLayer($('scene2'), op2, (1 - op2) * 8, lerp(0.96, 1, clamp01((t - 2.72) / 0.24)));
       for (let i = 0; i < 4; i++) {
-        const cp = springStep(t, 2.38 + i * 0.12, 16, 0.85);
-        const chip = $('chip' + i);
-        chip.style.opacity = clamp01(cp).toFixed(3);
-        chip.style.transform = `translateY(${((1 - cp) * 14).toFixed(2)}px)`;
+        const np = springStep(t, 2.85 + i * 0.14, 15, 0.84);
+        const nd = $('tn' + i);
+        nd.style.opacity = clamp01(np).toFixed(3);
+        nd.style.transform = `translateY(${((1 - np) * 18).toFixed(2)}px)`;
       }
-      const press2 = clamp01(1 - Math.abs(t - 4.48) / 0.12);
-      applyBtn.style.transform = `scale(${(1 - press2 * 0.10).toFixed(3)})`;
+      const coreP = springStep(t, 3.05, 13, 0.80);
+      $('topoCore').style.transform = `scale(${lerp(0.84, 1, coreP).toFixed(3)})`;
+      $('applyBtn').style.transform = `scale(${(1 - clamp01(1 - Math.abs(t - 5.72) / 0.12) * 0.12).toFixed(3)})`;
 
-      // --- Scene 3: Live UI Preview + Stretchy Toggle Knob ---
-      const op3In = clamp01((t - 4.88) / 0.25);
-      const op3Out = 1 - clamp01((t - 7.38) / 0.22);
-      const op3 = op3In * op3Out;
-      setLayer($('scene3'), op3, (1 - op3) * 8, lerp(0.97, 1, op3In));
+      // --- Scene 3: Code -> Live UI + Dark Optical Switch ---
+      const op3 = clamp01((t - 6.12) / 0.24) * (1 - clamp01((t - 10.00) / 0.22));
+      setLayer($('scene3'), op3, (1 - op3) * 8, lerp(0.97, 1, clamp01((t - 6.12) / 0.24)));
+      for (let i = 0; i < 5; i++) {
+        const cp = clamp01((t - (6.22 + i * 0.16)) / 0.20);
+        $('cl' + i).style.opacity = cp.toFixed(3);
+      }
+      $('codeTheme').textContent = darkMix > 0.5 ? '"dark"' : '"light"';
 
-      // Leading/trailing edge springs for liquid pill stretch on theme toggle
-      const lead = springStep(t, 5.80, 20, 0.82);
-      const trail = springStep(t, 5.86, 14, 0.88);
-      const leftPx = lerp(3, 27, trail);
-      const rightPx = lerp(25, 49, lead);
-      themeKnob.style.left = `${leftPx.toFixed(2)}px`;
-      themeKnob.style.width = `${Math.max(22, rightPx - leftPx).toFixed(2)}px`;
-      themeSwitch.style.background = mixColor([224, 224, 230], [22, 121, 75], darkMix);
+      const lead = springStep(t, 7.62, 20, 0.82), trail = springStep(t, 7.68, 14, 0.88);
+      $('themeKnob').style.left = `${lerp(3, 27, trail).toFixed(2)}px`;
+      $('themeKnob').style.width = `${Math.max(22, lerp(25, 49, lead) - lerp(3, 27, trail)).toFixed(2)}px`;
+      $('themeSwitch').style.background = mixColor([224, 224, 230], [221, 22, 21], darkMix);
+      $('previewTag').style.color = mixColor([98, 98, 104], [154, 154, 164], darkMix);
 
-      previewTag.style.color = mixColor([98, 98, 104], [150, 150, 158], darkMix);
-      const cardBg = mixColor([247, 247, 249], [28, 28, 33], darkMix);
-      const cardBorder = darkMix > 0.5 ? 'rgba(255,255,255,0.08)' : 'rgba(22,22,24,0.06)';
-      uiCardMain.style.background = cardBg;
-      uiCardMain.style.borderColor = cardBorder;
-      uiCardSide.style.background = cardBg;
-      uiCardSide.style.borderColor = cardBorder;
+      const lc = $('liveCard');
+      lc.style.background = mixColor([247, 247, 249], [28, 28, 33], darkMix);
+      lc.style.borderColor = darkMix > 0.5 ? 'rgba(255,255,255,0.08)' : 'rgba(22,22,24,0.06)';
+      $('uiTitle').style.color = mixColor([22, 22, 24], [242, 242, 245], darkMix);
+      $('uiSub').style.color = mixColor([98, 98, 104], [160, 160, 168], darkMix);
+      $('uiPill').style.background = darkMix > 0.5 ? 'rgba(248,113,113,0.16)' : 'rgba(221,22,21,0.1)';
+      $('uiPill').style.color = darkMix > 0.5 ? '#f87171' : '#dd1615';
 
-      const inkCol = mixColor([22, 22, 24], [242, 242, 245], darkMix);
-      const mutCol = mixColor([98, 98, 104], [160, 160, 168], darkMix);
-      uiTitle.style.color = inkCol;
-      uiSideTitle.style.color = inkCol;
-      uiSub.style.color = mutCol;
-      uiSideSub.style.color = mutCol;
-      uiPill.style.background = darkMix > 0.5 ? 'rgba(52,211,153,0.16)' : 'rgba(22,121,75,0.1)';
-      uiPill.style.color = darkMix > 0.5 ? '#34d399' : '#16794b';
-      uiPill2.style.background = uiPill.style.background;
-      uiPill2.style.color = uiPill.style.color;
-      uiBar1.style.background = darkMix > 0.5 ? '#34d399' : '#16794b';
-      uiBar2.style.background = darkMix > 0.5 ? 'rgba(255,255,255,0.14)' : 'rgba(22,22,24,0.10)';
-      uiBar3.style.background = uiBar2.style.background;
+      // --- Scene 4: 3x2 Pull-back Component Wall ---
+      const op4 = clamp01((t - 10.35) / 0.24) * (1 - clamp01((t - 13.22) / 0.22));
+      setLayer($('scene4'), op4, (1 - op4) * 8, lerp(1.06, 1.0, clamp01((t - 10.35) / 0.35)));
+      for (let i = 0; i < 6; i++) {
+        const wp = springStep(t, 10.45 + i * 0.09, 16, 0.85);
+        $('wt' + i).style.opacity = clamp01(wp).toFixed(3);
+        $('wt' + i).style.transform = `translateY(${((1 - wp) * 16).toFixed(2)}px)`;
+      }
 
-      // --- Scene 4: Real Impact Odometers ---
-      const op4In = clamp01((t - 7.68) / 0.24);
-      const op4Out = 1 - clamp01((t - 9.68) / 0.22);
-      const op4 = op4In * op4Out;
-      setLayer($('scene4'), op4, (1 - op4) * 8, lerp(0.96, 1, op4In));
+      // --- Scene 5: Odometers ---
+      const op5 = clamp01((t - 13.52) / 0.24) * (1 - clamp01((t - 15.62) / 0.22));
+      setLayer($('scene5'), op5, (1 - op5) * 8, lerp(0.96, 1, clamp01((t - 13.52) / 0.24)));
+      const odoP = springStep(t, 13.58, 10, 0.94);
+      $('odo1').textContent = '0';
+      $('odo2').textContent = (11.8 * clamp01(odoP)).toFixed(1);
+      $('odo3').textContent = String(Math.round(52 * clamp01(odoP)));
 
-      const odoP = springStep(t, 7.72, 10, 0.94);
-      odo1.textContent = String(Math.round(80 * clamp01(odoP)));
-      odo2.textContent = String(Math.round(10 * clamp01(odoP)));
-      odo3.textContent = (3.2 * clamp01(odoP)).toFixed(1);
+      // --- Scene 6: Brand ---
+      const op6 = clamp01((t - 15.92) / 0.24) * (1 - clamp01((t - 17.22) / 0.22));
+      setLayer($('scene6'), op6, (1 - op6) * 7, lerp(0.95, 1, clamp01((t - 15.92) / 0.24)));
 
-      // --- Scene 5: Brand Lockup ---
-      const op5In = clamp01((t - 9.98) / 0.24);
-      const op5Out = 1 - clamp01((t - 11.38) / 0.24);
-      const op5 = op5In * op5Out;
-      setLayer($('scene5'), op5, (1 - op5) * 7, lerp(0.95, 1, op5In));
-
-      // --- Cursor Choreography (Drives Every Change) ---
-      // Waypoints: start(620,340) -> sendBtn(638,260) -> applyBtn(675,375) -> themeSwitch(728,118) -> rest(620,340)
-      let cx = 620, cy = 340;
-      const m1 = springStep(t, 1.35, 12, 0.9);
-      const m2 = springStep(t, 3.85, 11, 0.9);
-      const m3 = springStep(t, 5.20, 12, 0.88);
-      const m4 = springStep(t, 7.20, 10, 0.92);
-
-      cx = lerp(620, 636, m1); cy = lerp(340, 260, m1);
-      cx = lerp(cx, 668, m2);  cy = lerp(cy, 376, m2);
-      cx = lerp(cx, 730, m3);  cy = lerp(cy, 124, m3);
-      cx = lerp(cx, 620, m4);  cy = lerp(cy, 340, m4);
-
+      // --- Dual Cursor Choreography (Bon + AI Skill Agent) ---
+      let cx = 640, cy = 340;
+      const m1 = springStep(t, 1.75, 12, 0.90);
+      const m2 = springStep(t, 5.05, 11, 0.90);
+      const m3 = springStep(t, 6.95, 12, 0.88);
+      const m4 = springStep(t, 9.60, 10, 0.92);
+      cx = lerp(640, 660, m1); cy = lerp(340, 260, m1);
+      cx = lerp(cx, 692, m2);  cy = lerp(cy, 388, m2);
+      cx = lerp(cx, 756, m3);  cy = lerp(cy, 116, m3);
+      cx = lerp(cx, 640, m4);  cy = lerp(cy, 340, m4);
       const clickScale = 1 - 0.16 * (
-        clamp01(1 - Math.abs(t - 1.92) / 0.10) +
-        clamp01(1 - Math.abs(t - 4.48) / 0.10) +
-        clamp01(1 - Math.abs(t - 5.80) / 0.10)
+        clamp01(1 - Math.abs(t - 2.32) / 0.10) +
+        clamp01(1 - Math.abs(t - 5.72) / 0.10) +
+        clamp01(1 - Math.abs(t - 7.62) / 0.10)
       );
+      $('cursor').style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) scale(${clickScale.toFixed(3)})`;
+      $('cursor').style.opacity = t > 13.0 && t < 17.3 ? (1 - clamp01((t - 13.0) / 0.3)).toFixed(2) : '1';
 
-      cursor.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) scale(${clickScale.toFixed(3)})`;
-      cursor.style.opacity = t > 9.6 && t < 11.4 ? (1 - clamp01((t - 9.6) / 0.3)).toFixed(2) : '1';
+      // AI Agent cursor joins during Beat 2 & Beat 3 code compilation
+      const aiIn = springStep(t, 2.95, 11, 0.88);
+      const aiMove = springStep(t, 6.25, 11, 0.88);
+      const aiOut = springStep(t, 9.50, 12, 0.92);
+      const ax = lerp(210, 450, aiIn) + lerp(0, -140, aiMove);
+      const ay = lerp(380, 250, aiIn) + lerp(0, 34, aiMove);
+      $('aiCursor').style.transform = `translate3d(${ax.toFixed(2)}px, ${ay.toFixed(2)}px, 0)`;
+      $('aiCursor').style.opacity = clamp01(aiIn - aiOut).toFixed(2);
 
-      // Click ripples on the 3 cursor clicks
-      const clickTimes = [1.90, 4.46, 5.78];
+      const clickTimes = [2.30, 5.70, 7.60];
       let ripP = -1;
-      for (const ct of clickTimes) {
-        if (t >= ct && t <= ct + 0.42) ripP = (t - ct) / 0.42;
-      }
+      for (const ct of clickTimes) if (t >= ct && t <= ct + 0.42) ripP = (t - ct) / 0.42;
       if (ripP >= 0) {
-        ripple.style.opacity = (1 - ripP).toFixed(3);
-        ripple.style.transform = `scale(${(0.5 + ripP * 1.4).toFixed(3)})`;
-      } else {
-        ripple.style.opacity = '0';
-      }
+        $('ripple').style.opacity = (1 - ripP).toFixed(3);
+        $('ripple').style.transform = `scale(${(0.5 + ripP * 1.4).toFixed(3)})`;
+      } else $('ripple').style.opacity = '0';
 
-      // HUD
-      hudFill.style.transform = `scaleX(${(t / DURATION).toFixed(4)})`;
-      hudTime.textContent = `${t.toFixed(1).padStart(4, '0')} / ${DURATION.toFixed(1)}s`;
+      $('hudFill').style.transform = `scaleX(${(t / DURATION).toFixed(4)})`;
+      $('hudTime').textContent = `${t.toFixed(1).padStart(4, '0')} / ${DURATION.toFixed(1)}s`;
     };
 
-    // Live 60fps playback loop
-    let playing = true;
-    let currentT = 0;
-    let lastTs = performance.now();
-
+    let playing = true, visible = true, currentT = 0, lastTs = performance.now();
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'visibility') {
+        visible = !!e.data.visible;
+        if (visible) lastTs = performance.now();
+      }
+    });
     function frame(now) {
       const dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
-      if (playing) currentT = (currentT + dt) % DURATION;
-      window.seek(currentT);
+      if (playing && visible) {
+        currentT = (currentT + dt) % DURATION;
+        window.seek(currentT);
+      }
       requestAnimationFrame(frame);
     }
-
     $('playBtn').addEventListener('click', () => {
       playing = !playing;
       $('playBtn').textContent = playing ? '❚❚' : '▶';
     });
-
     $('hudTrack').addEventListener('click', (e) => {
       const rect = e.currentTarget.getBoundingClientRect();
-      const ratio = clamp01((e.clientX - rect.left) / rect.width);
-      currentT = ratio * DURATION;
+      currentT = clamp01((e.clientX - rect.left) / rect.width) * DURATION;
       window.seek(currentT);
     });
-
     window.seek(0);
     requestAnimationFrame(frame);
   </script>

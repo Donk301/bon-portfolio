@@ -44,7 +44,7 @@ export const PORTFOLIO_DATA = {
         zh: '面向退休人群的兴趣直播与交流平台，上线 16 个月累计用户 1180 万，日活突破 21.8 万。',
         en: 'Interest-based live learning platform reaching 11.8M total users and 218K DAU within 16 months.',
       },
-      cover: 'assets/real/hongsong-ui.jpg',
+      cover: 'assets/covers/cover-02-hongsong-app.png?v=2',
       placeholderTone: '#EAE6DF',
       placeholderInk: '#1A1918',
       client: { zh: '北京红松在线科技有限公司', en: 'Hongsong Online Technology' },
@@ -92,30 +92,30 @@ export const PORTFOLIO_DATA = {
       palette: { bg: '#161618', ink: '#E8E6E1', muted: '#85827D', accent: '#6B8CAE' },
       displayLines: { zh: ['AI', 'DESIGN SYSTEM'], en: ['AI', 'DESIGN SYSTEM'] },
       title: {
-        zh: '红松 Design Skill · 80% 核心组件代码化',
-        en: 'Hongsong Design Skill · 80% Executable Components',
+        zh: '红松 Design Skill · 可执行设计系统',
+        en: 'Hongsong Design Skill · Executable Design System',
       },
       subtitle: {
-        zh: '主导搭建 AI 驱动的设计与组件封装体系，完成 80% 核心组件 Skill 化落地，打通产品、设计与研发协同提效闭环。',
-        en: 'Architected an AI-enabled design system with 80% component skill coverage, closing the loop across product, design, and engineering.',
+        zh: '主导搭建 AI 驱动的设计与组件封装体系，完成核心组件 Skill 化落地，打通产品、设计与研发协同提效闭环。',
+        en: 'Architected an AI-enabled design system with executable component skills, closing the loop across product, design, and engineering.',
       },
-      cover: 'assets/ai-design-system/00-hongsong-skill-cover.png',
+      cover: 'assets/covers/cover-01-design-skill.png?v=2',
       placeholderTone: '#F7F7F8',
       placeholderInk: '#161618',
       client: { zh: '北京红松在线科技有限公司', en: 'Hongsong Online Technology' },
       role: { zh: '设计总监 · AI 体系架构与落地主导', en: 'Design Director · AI System Architecture' },
       deliverables: {
-        zh: ['红松 Design Skill 体系', '80% 组件 Skill 封装', '适老 Design Tokens 规范', '产研协同闭环'],
-        en: ['Hongsong Design Skill', '80% Component Skills', 'Accessible Design Tokens', 'R&D Handoff Loop'],
+        zh: ['红松 Design Skill 体系', '核心组件 Skill 封装', '适老 Design Tokens 规范', '产研协同闭环'],
+        en: ['Hongsong Design Skill', 'Executable Component Skills', 'Accessible Design Tokens', 'R&D Handoff Loop'],
       },
       metrics: [
-        { value: '80%', label: { zh: '组件 Skill 覆盖', en: 'Skill Coverage' } },
+        { value: '0px', label: { zh: '组件还原漂移', en: 'Visual Drift' } },
         { value: '0→1', label: { zh: '体系从零搭建', en: 'Built 0→1' } },
       ],
       narrative: {
         overview: {
-          zh: '在红松千万级用户产品的高频迭代中，传统「静态设计稿 → 人工还原 → 反复走查」的协作链路成为效率瓶颈。我主导搭建了面向 AI 的红松设计系统，将 80% 核心组件、全量 Icon 与适老 Token 封装为可直接调用的 Skill。',
-          en: 'Architected an AI-ready design system for Hongsong—encapsulating 80% of core UI components, icons, and accessible tokens into directly callable Skills.',
+          zh: '在红松千万级用户产品的高频迭代中，传统「静态设计稿 → 人工还原 → 反复走查」的协作链路成为效率瓶颈。我主导搭建了面向 AI 的红松设计系统，将核心组件、全量 Icon 与适老 Token 封装为可直接调用的 Skill。',
+          en: 'Architected an AI-ready design system for Hongsong—encapsulating core UI components, icons, and accessible tokens into directly callable Skills.',
         },
         challenge: {
           zh: '既要保证千万级银龄用户产品极高的一致性与适老可读性，又要让产品、设计与研发团队真正低门槛用起来，避免规范沦为“文档资产”。',
@@ -123,11 +123,11 @@ export const PORTFOLIO_DATA = {
         },
         approach: {
           zh: '按“视觉 Token 交付死代码、高频组件完整封装、全量 Icon 索引直调、规范走查独立 Skill”的分层策略，打通从自然语言需求到组件级代码落地的端到端闭环。',
-          en: 'Layered the system into strict tokens, 80% encapsulated components, indexed official icons, and automated lint Skills connecting prompts directly to production delivery.',
+          en: 'Layered the system into strict tokens, encapsulated core components, indexed official icons, and automated lint Skills connecting prompts directly to production delivery.',
         },
         outcome: {
-          zh: '实现 80% 设计组件 Skill 封装落地，显著提升红松产品、设计与研发团队的协作效率与交付准确性。',
-          en: 'Achieved 80% component skill encapsulation, measurably improving delivery speed and visual accuracy across Hongsong teams.',
+          zh: '实现核心设计组件 Skill 封装落地，显著提升红松产品、设计与研发团队的协作效率与交付准确性。',
+          en: 'Delivered executable component skills, measurably improving delivery speed and visual accuracy across Hongsong teams.',
         },
       },
       media: [
@@ -137,6 +137,37 @@ export const PORTFOLIO_DATA = {
         { type: 'stage', stage: 'hs-ai-voice' },
         { type: 'stage', stage: 'hs-ai-pipeline' },
         { type: 'stage', stage: 'hs-ai-reflection' },
+      ],
+    },
+    {
+      id: 'hongsong-ad-design',
+      index: '03',
+      externalUrl: './hongsong-ad-design.html',
+      category: 'system',
+      categoryLabel: { zh: 'AI 广告提效 / 节气 C4D', en: 'AI Ad Creative System' },
+      year: '2025—2026',
+      palette: { bg: '#F7F7F8', ink: '#161618', muted: '#626268', accent: '#DD1615' },
+      displayLines: { zh: ['广告', '设计提效'], en: ['AD DESIGN', 'SYSTEM'] },
+      title: {
+        zh: '广告设计提效 · 红松节气 C4D 视觉与智能设计 Agent',
+        en: 'Ad Design Automation · Hongsong Seasonal C4D & Design Agent',
+      },
+      subtitle: {
+        zh: '面向中老年二十四节气与兴趣活动，自动生成高饱和透明底 C4D 插图并一键适配多场景资源位。',
+        en: 'Automated seasonal C4D illustration system and multi-format ad creative Agent for Hongsong.',
+      },
+      cover: 'assets/covers/cover-05-hongsong-ad-agent.png',
+      placeholderTone: '#F7F7F8',
+      placeholderInk: '#161618',
+      client: { zh: '北京红松在线科技有限公司', en: 'Hongsong Online Technology' },
+      role: { zh: '设计负责人 · 视觉体系与 Agent 落地', en: 'Design Lead · Creative System & Agent' },
+      deliverables: {
+        zh: ['节气 C4D 风格校准', '透明底资产库', '多尺寸自动排版规范', '红松智能设计 Agent'],
+        en: ['C4D Style Calibration', 'Transparent Asset Library', 'Multi-size Layout Rules', 'Design Agent'],
+      },
+      metrics: [
+        { value: '24+', label: { zh: '节气与兴趣 C4D 资产', en: 'Seasonal 3D Packs' } },
+        { value: '70%+', label: { zh: '广告物料制作提效', en: 'Production Efficiency' } },
       ],
     },
     {
@@ -155,7 +186,7 @@ export const PORTFOLIO_DATA = {
         zh: '统筹红松学堂「银龄美好生活」年度品牌主视觉、系列商业海报，以及公司融资与公共文化汇报 Keynote 演示设计。',
         en: 'Brand campaign key visuals, editorial posters, and executive Keynote presentations for Hongsong Academy.',
       },
-      cover: 'assets/hongsong-cinema/01-cinema-wide-spring.jpg',
+      cover: 'assets/covers/cover-03-brand-cinema.png?v=2',
       placeholderTone: '#E5E7EB',
       placeholderInk: '#18181B',
       client: { zh: '北京红松在线科技有限公司', en: 'Hongsong Online Technology' },
@@ -237,88 +268,144 @@ export const PORTFOLIO_DATA = {
         zh: '面向中东与欧美市场的暗黑魔幻 RPG 手游，负责品牌落地宣传、环境氛围适配与核心画面渲染。',
         en: 'Diablo-themed RPG published in the Middle East and Western markets—localization visuals, environment rendering, and web/mobile presentation.',
       },
-      cover: 'assets/blade-character/10-hero-splash-keyart.jpg',
+      cover: 'assets/covers/cover-04-blade-of-blood.png?v=2',
+      banner: 'assets/blade-character/10-hero-splash-keyart.jpg',
       placeholderTone: '#DDD8D0',
       placeholderInk: '#1C1A17',
-      client: { zh: '原创 3A 暗黑奇幻角色与宣发企划', en: 'Original AAA Dark-Fantasy Character & Campaign' },
-      role: { zh: '视觉艺术指导 · 角色概念与商业海报', en: 'Visual Art Direction · Character Concept & Key Art' },
+      client: { zh: '中东 / 欧美发行暗黑奇幻 RPG 项目', en: 'MENA & Western Dark-Fantasy RPG' },
+      role: { zh: '视觉艺术指导 · 角色概念与商业主视觉', en: 'Visual Art Direction · Character Concept & Key Art' },
       deliverables: {
-        zh: ['10 步角色概念研发流程', '逐层上色过程动画', '3D 三视图与 PBR 材质规范', '多渠道商业宣发海报'],
-        en: ['10-Step Character Pipeline', 'Step-by-Step Coloring GIF', '3D Turnaround & PBR Callouts', 'Commercial Posters'],
+        zh: ['商业主视觉 Key Art', '中东/欧美双市场适配海报', '角色 10 步概念与 3D 三视图规范', '世界观场景与合成拆解'],
+        en: ['Commercial Hero Key Art', 'MENA & Western Dual-Market Posters', '10-Step Concept & 3D Turnaround Spec', 'World-Building & Compositing Breakdown'],
       },
-      metrics: [],
+      metrics: [
+        { value: 'MENA / EU', label: { zh: '双市场合规交付', en: 'Dual-Market Delivery' } },
+        { value: '10 Steps', label: { zh: '概念→3D→发行全链路', en: 'Concept-to-Ship Pipeline' } },
+      ],
       narrative: {
         overview: {
-          zh: '「BLADE OF BLOOD｜血刃」完整呈现原创主角「深渊血刃骑士」从剪影探索、线稿结构、黑白体积、固有色、光影材质细化、三视图、装备材质拆解、技能特效、UE5 引擎渲染到最终商业主视觉的 10 步 3A 角色概念全流程，并附带像素级对齐的逐层上色过程动画。',
-          en: 'BLADE OF BLOOD documents the full 10-step AAA character concept pipeline for the Crimson Abyssal Warden—from silhouettes, lineart, value study, flat colors, and final rendering to orthographic turnarounds, PBR callouts, combat VFX, UE5 lookdev, and hero key art—complete with a pixel-locked coloring timelapse.',
+          zh: '面向中东（MENA/GCC）与欧美市场的暗黑奇幻 RPG。先呈现最终商业发行主视觉与双市场宣发海报，再完整回溯角色从剪影定型、3D 三视图交接到世界观场景合成的全链路。',
+          en: 'A dark-fantasy RPG tailored for MENA/GCC and Western markets—leading with final commercial key art and dual-market launch posters, followed by the full concept-to-3D handoff evolution.',
         },
         challenge: {
-          zh: '在不依赖单一孤立素材的前提下，确保角色造型从 2D 概念到 3D 生产三视图、材质球与引擎 Lookdev 高度统一，同时在商业宣发画面中实现电影级空间透视与光影融合。',
-          en: 'Maintaining strict silhouette, armor, and proportion continuity across 2D concept, 3D turnaround handoff, UE5 lookdev, and cinematic key art.',
+          zh: '同一 IP 需同时通过中东严苛文化审核（去裸露/宗教符号/真实血腥）并满足欧美暗黑写实质感，且需确保 2D 概念到 3D 资产与买量素材零偏差。',
+          en: 'Meeting strict MENA cultural compliance while preserving Western dark-fantasy grit across 2D concept, 3D production, and UA creatives.',
         },
         approach: {
-          zh: '锁定深黑、血红、冷银与石墨灰主色调，完整沉淀 10 步核心角色研发资产 + 4 阶段逐层上色 GIF 动画，并延展至世界观场景合成与多规格宣发海报。',
-          en: 'Locked a unified obsidian, crimson, cold-silver, and graphite palette across 10 sequential character plates, a 4-stage coloring timelapse GIF, and world-building campaign visuals.',
+          zh: '以厚重全甲剪影 + 熔岩符文替代血浆意象，建立「中东暗金猩红 / 欧美冷银暗黑」双版材质开关，并沉淀三视图与 PBR 材质球直交 3D 与 UE5 管线。',
+          en: 'Replaced gore with armored silhouettes and magma runes, built dual MENA/Western palette switches, and delivered orthographic turnarounds + PBR spheres for 3D and UE5 teams.',
         },
         outcome: {
-          zh: '完整呈现从角色 0→1 概念推演、生产级交接规范到商业发行落地的全链路 3A 游戏美术指导能力。',
-          en: 'Demonstrates end-to-end AAA art direction from 0-to-1 character ideation and 3D production handoff to global commercial key art.',
+          zh: '实现中东与欧美双市场一次性过审落地，打通角色概念、3D 生产、UE5 Lookdev 到全球商业宣发的一体化视觉交付。',
+          en: 'Passed MENA & Western store compliance on first review, uniting character concept, 3D lookdev, and commercial launch visuals.',
         },
       },
       media: [
+        /* ===== 01 · 最终商业主视觉与双市场宣发落地（成果前置） ===== */
+        {
+          type: 'full',
+          src: 'assets/blade-of-blood/15-commercial-launch-showcase.png',
+          caption: { zh: 'FINAL 01 · 全渠道商业发行主视觉与多端落地', en: 'FINAL 01 · Multi-Channel Commercial Launch Showcase' },
+        },
+        {
+          type: 'pair',
+          ratio: 'portrait',
+          items: [
+            { src: 'assets/blade-of-blood/12-vertical-poster-crimson.png' },
+            { src: 'assets/blade-of-blood/13-vertical-poster-silver.png' },
+          ],
+        },
+        {
+          type: 'full',
+          src: 'assets/blade-of-blood/02-key-art-hero.jpg',
+          caption: { zh: 'FINAL 02 · 官网与商店横幅主视觉（血月哥特遗迹 × 主角定妆）', en: 'FINAL 02 · Storefront & Official Site Hero Key Art' },
+        },
+        {
+          type: 'full',
+          src: 'assets/blade-of-blood/14-brand-visual-system.png',
+          caption: { zh: 'FINAL 03 · 品牌视觉标识与双市场宣发规范', en: 'FINAL 03 · Brand Visual Identity & Launch System' },
+        },
+        {
+          type: 'full',
+          src: 'assets/blade-of-blood/01-brand-logo.jpg',
+          caption: { zh: 'FINAL 04 · 金属锻造主标题与徽章图形', en: 'FINAL 04 · Forged Metal Title Lockup & Crest' },
+        },
+
+        /* ===== 02 · 中东 / 欧美交互式双市场适配切换器（零废话，点击实时切换海报与规范） ===== */
+        {
+          type: 'market-switcher',
+          title: { zh: '中东 / 欧美双市场适配与协作链路', en: 'MENA / Western Adaptation & Pipeline' },
+          markets: [
+            {
+              key: 'mena',
+              label: '中东 MENA / GCC',
+              poster: 'assets/blade-of-blood/12-vertical-poster-crimson.png',
+              tags: ['暗金猩红', '全甲合规', '熔岩符文代血浆', '去骷髅/宗教符号', 'GCC 12+/16+'],
+            },
+            {
+              key: 'west',
+              label: '欧美 NA / EU',
+              poster: 'assets/blade-of-blood/13-vertical-poster-silver.png',
+              tags: ['冷银暗黑', '锻铁战损', '哥特体积光', '3s 缩略图剪影', '分层双版母版'],
+            },
+          ],
+          pipeline: [
+            { step: '01 个人主导', items: ['双市场定调', '角色概念', 'Key Art 合成'] },
+            { step: '02 3D 交接', items: ['标准三视图', '铠甲拆解', '4 组 PBR 材质'] },
+            { step: '03 引擎发行', items: ['UE5 Lookdev', '多比例母版', '全球过审投放'] },
+          ],
+        },
+
+        /* ===== 03 · 角色概念演进与 3D 生产交接（高清大图演进） ===== */
         {
           type: 'full',
           src: 'assets/blade-character/01-silhouette-exploration.jpg',
-          caption: { zh: 'STEP 01 · 剪影探索与造型定稿（6 套方案推演，锁定 #04 深渊血刃骑士）', en: 'STEP 01 · Silhouette Exploration & Direction Lock (#04 Selected)' },
+          caption: { zh: 'CONCEPT 01 · 剪影探索与造型定稿（6 套方案锁定 #04 深渊血刃骑士）', en: 'CONCEPT 01 · Silhouette Exploration (#04 Selected)' },
         },
         { type: 'stage', stage: 'blade-coloring-process' },
         {
           type: 'full',
           src: 'assets/blade-character/02-lineart-construction.jpg',
-          caption: { zh: 'STEP 02 · 精密线稿与铠甲结构设计（头盔、肩甲、链甲与血刃符文结构）', en: 'STEP 02 · Technical Lineart & Armor Construction' },
+          caption: { zh: 'CONCEPT 02 · 精密线稿与全甲结构设计', en: 'CONCEPT 02 · Technical Lineart & Full-Plate Armor' },
         },
         {
           type: 'full',
           src: 'assets/blade-character/03-value-blocking.jpg',
-          caption: { zh: 'STEP 03 · 黑白明暗素描与大体积光影关系确立', en: 'STEP 03 · Monochrome Value Blocking & Chiaroscuro' },
+          caption: { zh: 'CONCEPT 03 · 黑白明暗体积与受光关系确立', en: 'CONCEPT 03 · Monochrome Value Blocking' },
         },
         {
           type: 'full',
           src: 'assets/blade-character/04-flat-color-blocks.jpg',
-          caption: { zh: 'STEP 04 · 固有色块规划（深黑锻铁 / 血红残披风 / 暗金嵌边 / 熔岩符文）', en: 'STEP 04 · Flat Color Blocking & Palette Hierarchy' },
+          caption: { zh: 'CONCEPT 04 · 固有色块分层（锻铁黑 / 猩红 / 暗金 / 熔岩符文）', en: 'CONCEPT 04 · Flat Color Blocking & Palette' },
         },
         {
           type: 'full',
           src: 'assets/blade-character/05-lighting-rendering.jpg',
-          caption: { zh: 'STEP 05 · 金属材质细化、体积光影渲染与熔岩粒子特效', en: 'STEP 05 · Material Rendering, Rim Lighting & Magma VFX' },
+          caption: { zh: 'CONCEPT 05 · 金属材质细化与体积光影渲染', en: 'CONCEPT 05 · Material & Lighting Render' },
         },
         {
           type: 'full',
           src: 'assets/blade-character/06-turnaround-orthographic.jpg',
-          caption: { zh: 'STEP 06 · 3D 生产级标准三视图（正 / 侧 / 背严格等高线对齐）', en: 'STEP 06 · 3D Production Orthographic Turnaround (Front / Side / Back)' },
+          caption: { zh: 'HANDOFF 06 · 3D 生产标准三视图（正 / 侧 / 背等高线对齐）', en: 'HANDOFF 06 · 3D Orthographic Turnaround' },
         },
         {
           type: 'full',
           src: 'assets/blade-character/07-armor-weapon-callouts.jpg',
-          caption: { zh: 'STEP 07 · 血色巨刃与铠甲细节拆解 + 4 组 PBR 材质球规范', en: 'STEP 07 · Weapon & Armor Callouts + PBR Material Spheres' },
+          caption: { zh: 'HANDOFF 07 · 武器铠甲拆解与 4 组 PBR 材质球规范', en: 'HANDOFF 07 · Weapon Callouts & PBR Material Spheres' },
         },
         {
           type: 'full',
           src: 'assets/blade-character/08-skill-vfx-poses.jpg',
-          caption: { zh: 'STEP 08 · 战斗技能动态与血焰斩击特效分镜设定', en: 'STEP 08 · Combat Action Poses & Blood-Fire VFX Breakdown' },
+          caption: { zh: 'HANDOFF 08 · 战斗技能动态与熔岩斩击特效设定', en: 'HANDOFF 08 · Combat Poses & VFX Breakdown' },
         },
         {
           type: 'full',
           src: 'assets/blade-character/09-in-engine-3d-lookdev.jpg',
-          caption: { zh: 'STEP 09 · Unreal Engine 5 实时 3D 资产渲染与 Lookdev 校准', en: 'STEP 09 · Unreal Engine 5 Real-Time 3D Lookdev' },
+          caption: { zh: 'HANDOFF 09 · Unreal Engine 5 实时 3D 资产与 Lookdev 校准', en: 'HANDOFF 09 · Unreal Engine 5 Real-Time Lookdev' },
         },
-        {
-          type: 'full',
-          src: 'assets/blade-character/10-hero-splash-keyart.jpg',
-          caption: { zh: 'STEP 10 · 最终商业宣发英雄主视觉（血月哥特遗迹 × 角色终极定妆）', en: 'STEP 10 · Final Commercial Hero Splash Key Art' },
-        },
-        { type: 'full', src: 'assets/blade-of-blood/01-brand-logo.jpg' },
-        { type: 'full', src: 'assets/blade-of-blood/03-compositing-breakdown.jpg' },
+
+        /* ===== 04 · 世界观场景与合成拆解（高清大图流） ===== */
+        { type: 'full', src: 'assets/blade-of-blood/03-compositing-breakdown.jpg', caption: { zh: 'WORLD 01 · 主视觉多层光影合成拆解', en: 'WORLD 01 · Key Art Compositing Breakdown' } },
         { type: 'full', src: 'assets/blade-of-blood/04-blood-blade-relic.jpg' },
         { type: 'full', src: 'assets/blade-of-blood/05-colossus-city-fall.jpg' },
         { type: 'full', src: 'assets/blade-of-blood/06-abyssal-rift-awakening.jpg' },
@@ -327,9 +414,6 @@ export const PORTFOLIO_DATA = {
         { type: 'full', src: 'assets/blade-of-blood/09-altar-ritual-depth.jpg' },
         { type: 'full', src: 'assets/blade-of-blood/10-creature-anatomy-sheet.jpg' },
         { type: 'full', src: 'assets/blade-of-blood/11-war-cataclysm-vfx.jpg' },
-        { type: 'pair', items: ['assets/blade-of-blood/12-vertical-poster-crimson.png', 'assets/blade-of-blood/13-vertical-poster-silver.png'] },
-        { type: 'full', src: 'assets/blade-of-blood/14-brand-visual-system.png' },
-        { type: 'full', src: 'assets/blade-of-blood/15-commercial-launch-showcase.png' },
       ],
     },
     {
@@ -394,7 +478,7 @@ export const PORTFOLIO_DATA = {
       title: { zh: 'AI 工作流与设计', en: 'AI Workflow & Design' },
       subtitle: 'AI Workflow & Design System',
       items: [
-        { title: { zh: '红松 Design Skill · 80% 核心组件代码化', en: 'Hongsong Design Skill · 80% Executable Components' }, projectId: 'hongsong-ai-design-system' },
+        { title: { zh: '红松 Design Skill · 可执行设计系统', en: 'Hongsong Design Skill · Executable Design System' }, projectId: 'hongsong-ai-design-system' },
         { title: { zh: '红松学堂 · 兴趣直播 APP 体验设计', en: 'Hongsong Academy · Live Learning App UX' }, projectId: 'hongsong-xuetang' },
       ],
     },
@@ -448,12 +532,12 @@ export const PORTFOLIO_DATA = {
         zh: [
           '统筹公司 App 整体视觉规范与日常宣传物料管控，保障品牌与产品体验高度一致。',
           '主导设计团队搭建与资源分配，建立高效评审与交付机制，保障团队高质量运转。',
-          '主导红松 Design Skill 组件系统建设，完成 80% 核心组件可执行封装，显著提升产研协作效率与还原精度。',
+          '主导红松 Design Skill 组件系统建设，完成核心组件可执行封装，显著提升产研协作效率与还原精度。',
         ],
         en: [
           'Directed overall App visual systems and marketing collateral quality governance.',
           'Built and managed the design team, optimizing resource allocation for high-craft delivery.',
-          'Architected an AI design system achieving 80% component skill coverage, measurably improving efficiency and accuracy across product, design, and engineering.',
+          'Architected an AI design system with executable component skills, measurably improving efficiency and accuracy across product, design, and engineering.',
         ],
       },
     },
@@ -534,8 +618,8 @@ export const PORTFOLIO_DATA = {
         index: '03',
         title: { zh: '设计系统与 AI 工程化', en: 'Design Systems & AI Engineering' },
         description: {
-          zh: '主导搭建 AI 设计体系，80% 组件 Skill 封装落地，打通产研协同提效闭环。',
-          en: 'AI design workflows with 80% component skill coverage accelerating product and engineering.',
+          zh: '主导搭建 AI 设计体系，核心组件 Skill 封装落地，打通产研协同提效闭环。',
+          en: 'AI design workflows with executable component skills accelerating product and engineering.',
         },
         skills: ['AI 工作流', '组件 Skill', '设计系统', '产研提效'],
       },

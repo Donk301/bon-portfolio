@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bon — 01 Straight-On Titanium iPhone Duo · 60fps Studio Mockup</title>
+  <style>
+    :root {
+      --ink: #161618;
+      --ink-muted: #5a5a60;
+      --accent: #dd1615;
+      --accent-soft: rgba(221, 22, 21, 0.12);
+      --danger: #8a5a10;
+      --danger-soft: rgba(138, 90, 16, 0.12);
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #e6e4de; color: var(--ink);
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased; user-select: none;
+    }
+    .stage {
+      position: relative; width: 100%; height: 100%; overflow: hidden;
+      background: #e6e4de;
+    }
+    .studio-canvas {
+      position: absolute; top: 50%; left: 50%;
+      width: 960px; height: 540px;
+      transform-origin: center center;
+    }
+    .studio-photo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block; pointer-events: none;
+    }
+
+    /* Generous Left Editorial Zone (0% - 44%) */
+    .studio-editorial {
+      position: absolute; top: 44px; left: 44px; width: 320px; z-index: 12;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .ed-kicker {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--accent); display: flex; align-items: center; gap: 6px;
+    }
+    .ed-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .ed-title { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; color: #161618; }
+    .ed-desc { font-size: 13px; color: #525258; line-height: 1.6; }
+
+    .tab-stack {
+      margin-top: 6px; display: flex; flex-direction: column; gap: 6px;
+      padding: 6px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 30px -14px rgba(22, 22, 24, 0.12);
+    }
+    .tab-pill {
+      padding: 9px 14px; border-radius: 11px;
+      font-size: 12.5px; font-weight: 600; color: #525258;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; transition: background 180ms ease, color 180ms ease;
+    }
+    .tab-pill:hover:not(.is-on) { background: rgba(22, 22, 24, 0.06); color: #161618; }
+    .tab-pill.is-on { background: #161618; color: #ffffff; }
+    .tab-num { font-family: var(--font-mono); font-size: 10px; opacity: 0.7; }
+
+    .mini-metrics {
+      margin-top: 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      padding: 12px 14px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .mm-val { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: var(--accent); }
+    .mm-lbl { font-size: 10px; color: #525258; margin-top: 2px; }
+
+    /* Phone Top Labels */
+    .phone-tag {
+      position: absolute; z-index: 10;
+      padding: 4px 10px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      white-space: nowrap; box-shadow: 0 6px 16px rgba(22, 22, 24, 0.08);
+      transform: translateX(-50%);
+    }
+    .tag-left { top: 84px; left: 528px; color: var(--danger); }
+    .tag-right { top: 80px; left: 702px; color: var(--accent); }
+
+    /* ZERO-SKEW, ZERO-STRETCH STRAIGHT-ON SCREEN MOUNTS */
+    .screen-mount {
+      position: absolute;
+      overflow: hidden;
+      z-index: 6;
+      /* Zero skew, zero rotateY — 100% crisp readable typography! */
+    }
+    .mount-left {
+      left: 467px; top: 148px; width: 121px; height: 274px;
+      border-radius: 12px;
+    }
+    .mount-right {
+      left: 635px; top: 142px; width: 133px; height: 286px;
+      border-radius: 14px;
+    }
+
+    /* Strict uniform scale (scaleX === scaleY) */
+    .phone-ui {
+      width: 242px; height: 548px;
+      transform-origin: top left;
+      position: relative;
+      background: #ffffff;
+    }
+    .mount-left .phone-ui { transform: scale(0.50); }
+    .mount-right .phone-ui { width: 242px; height: 520px; transform: scale(0.55); }
+
+    .screen-layer {
+      position: absolute; inset: 10px 14px 18px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .app-nav { font-size: 15px; font-weight: 700; color: #161618; text-align: center; margin-bottom: 2px; }
+    .search-box {
+      padding: 11px 12px; border-radius: 13px; background: #f8f8fa;
+      border: 1.5px solid rgba(22, 22, 24, 0.09); font-size: 13px; color: #161618;
+      display: flex; align-items: center; justify-content: space-between; min-height: 46px; gap: 6px;
+    }
+    .search-box.is-err { border-color: rgba(148, 96, 20, 0.48); background: #fff6f5; }
+    .search-box.is-ok { border-color: rgba(221, 22, 21, 0.48); background: #fff6f6; }
+    .wave-ribbon {
+      display: inline-flex; align-items: center; gap: 2.5px; padding: 5px 8px;
+      border-radius: 99px; background: var(--accent); height: 26px; flex-shrink: 0;
+    }
+    .wave-bar { width: 2.5px; border-radius: 2px; background: #fff; }
+    .err-banner {
+      padding: 9px 11px; border-radius: 10px; background: var(--danger-soft);
+      color: var(--danger); font-size: 12px; font-weight: 700; line-height: 1.4;
+    }
+    .empty-state {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; color: #8e8e93; font-size: 13px;
+    }
+    .empty-dot {
+      width: 36px; height: 36px; border-radius: 50%; border: 2px solid #c7c7cc;
+      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+    }
+    .course-card {
+      padding: 15px; border-radius: 16px; background: #fff8f8;
+      border: 1.5px solid rgba(221, 22, 21, 0.22);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .tag-green {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft); padding: 4px 9px; border-radius: 7px; width: fit-content;
+    }
+    .card-h { font-size: 18px; font-weight: 800; color: #161618; line-height: 1.25; }
+    .card-sub { font-size: 13px; color: #525258; line-height: 1.45; }
+    .cta-green {
+      margin-top: 4px; height: 46px; border-radius: 12px; background: var(--accent);
+      color: #fff; font-size: 14.5px; font-weight: 700; display: grid; place-items: center;
+    }
+    .cta-tall { height: 52px; font-size: 15.5px; }
+
+    .clutter-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .clutter-tags span { font-size: 10.5px; padding: 3px 7px; border-radius: 5px; background: #fee2e2; color: #b91c1c; font-weight: 700; }
+    .clutter-card { padding: 12px; border-radius: 12px; background: #f8f8fa; border: 1px solid #d4d4dc; display: flex; flex-direction: column; gap: 8px; }
+    .clutter-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .clutter-btns span { font-size: 10.5px; padding: 6px 0; text-align: center; border-radius: 7px; background: #ebebef; color: #52525b; font-weight: 600; }
+    .clutter-btns span.hot { background: #ef4444; color: #fff; font-weight: 700; }
+
+    .ruler-pill {
+      margin-top: auto; padding: 8px 10px; border-radius: 10px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700; text-align: center;
+    }
+    .ruler-bad { background: var(--danger-soft); color: var(--danger); }
+    .ruler-ok { background: var(--accent-soft); color: var(--accent); }
+
+    /* Cursor */
+    .cursor-wrap { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 25; transform-origin: 4px 4px; }
+    .cursor-svg { width: 22px; height: 22px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25)); }
+    .cursor-pill {
+      position: absolute; top: 18px; left: 14px; padding: 3px 8px; border-radius: 99px;
+      background: #16794b; color: #fff; font-size: 10px; font-weight: 600; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(22, 121, 75, 0.35);
+    }
+    .click-ripple { position: absolute; top: -10px; left: -10px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #16794b; opacity: 0; }
+
+    /* HUD hidden for pure cinema auto-loop playback */
+    .hud { display: none !important; }
+    .hud-btn { width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--ink); color: #fff; font-size: 11px; cursor: pointer; display: grid; place-items: center; }
+    .hud-track { width: 160px; height: 4px; border-radius: 99px; background: rgba(22, 22, 24, 0.14); overflow: hidden; cursor: pointer; }
+    .hud-fill { height: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(0); }
+    .hud-time { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); min-width: 68px; text-align: right; white-space: nowrap; }
+
+    @media (max-width: 560px) {
+      .hud { bottom: 8px; padding: 4px 10px; gap: 8px; }
+      .hud-btn { width: 22px; height: 22px; font-size: 9.5px; }
+      .hud-track { width: 96px; }
+      .hud-time { font-size: 9.5px; min-width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="studio-canvas" id="studioCanvas">
+      <!-- Straight-On Nano Banana Pro Studio Photograph -->
+      <img class="studio-photo" src="./assets/ai-design-system/studio-iphone-front-duo.png" alt="Straight-on Titanium iPhone 16 Pro Duo" />
+
+      <div class="studio-editorial">
+        <div class="ed-kicker"><span class="ed-dot"></span>TITANIUM DUO · STRAIGHT-ON MOCKUP</div>
+        <div class="ed-title">真机实测对比<br/>适老体验重构</div>
+        <div class="ed-desc">正视平拍自然钛金属双机，1:1 零畸变承载 60fps 交互动效对比。</div>
+        <div class="tab-stack">
+          <div class="tab-pill is-on" id="tab0"><span>语音检索胶囊</span><span class="tab-num">01</span></div>
+          <div class="tab-pill" id="tab1"><span>信息降噪聚焦</span><span class="tab-num">02</span></div>
+          <div class="tab-pill" id="tab2"><span>52px 适老字阶</span><span class="tab-num">03</span></div>
+        </div>
+        <div class="mini-metrics">
+          <div><div class="mm-val">18px</div><div class="mm-lbl">适老字阶</div></div>
+          <div><div class="mm-val">52px</div><div class="mm-lbl">主热区</div></div>
+          <div><div class="mm-val">6.4:1</div><div class="mm-lbl">AA+ 对比</div></div>
+        </div>
+      </div>
+
+      <div class="phone-tag tag-left" id="leftCap">✕ 淘汰 · 2s 断句</div>
+      <div class="phone-tag tag-right" id="rightCap">✓ 落地 · 波形胶囊</div>
+
+      <div class="screen-mount mount-left">
+        <div class="phone-ui">
+          <div class="screen-layer" id="lScene1">
+            <div class="app-nav">语音搜课</div>
+            <div class="search-box is-err"><span id="badVoiceTxt">我想找那个……</span></div>
+            <div class="err-banner" id="badVoiceErr">2.0s 停顿误判结束<br/>仅搜出「那个」</div>
+            <div class="empty-state"><div class="empty-dot">!</div><div>未找到相关课程</div></div>
+          </div>
+
+          <div class="screen-layer" id="lScene2">
+            <div class="app-nav">课程详情</div>
+            <div class="clutter-tags"><span>限时特惠</span><span>02:14</span><span>返现</span><span>VIP 9折</span></div>
+            <div class="clutter-card">
+              <div style="font-size:13px;font-weight:700;line-height:1.3;">【全能大师班】中老年声乐气息训练营第18期</div>
+              <div style="font-size:11px;color:#71717a;">原价¥299 · 12,840人已报 · 含录播</div>
+              <div class="clutter-btns"><span>收藏</span><span>转发</span><span>领券</span><span class="hot">立即抢购</span></div>
+            </div>
+            <div class="ruler-pill ruler-bad">7 处营销噪音 ✕</div>
+          </div>
+
+          <div class="screen-layer" id="lScene3">
+            <div class="app-nav">我的课堂</div>
+            <div class="clutter-card">
+              <div style="font-size:13px;font-weight:700;color:#27272a;">声乐基础第3讲：腹式呼吸</div>
+              <div style="font-size:11px;color:#8e8e93;">19:30 开播 · 张老师主讲</div>
+              <div style="height:32px;border-radius:7px;background:#4a90e2;color:#fff;font-size:12px;display:grid;place-items:center;">进入教室 (30px)</div>
+            </div>
+            <div class="ruler-pill ruler-bad">30px · 2.6:1 ✕</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-mount mount-right">
+        <div class="phone-ui">
+          <div class="screen-layer" id="rScene1">
+            <div class="app-nav">语音搜课</div>
+            <div class="search-box is-ok">
+              <span id="goodVoiceTxt" style="font-size:12px;">我想找那个…</span>
+              <span class="wave-ribbon">
+                <span class="wave-bar" id="wb0"></span><span class="wave-bar" id="wb1"></span><span class="wave-bar" id="wb2"></span>
+                <span class="wave-bar" id="wb3"></span><span class="wave-bar" id="wb4"></span><span class="wave-bar" id="wb5"></span>
+              </span>
+            </div>
+            <div class="course-card" id="voiceResultCard">
+              <span class="tag-green">今晚 19:30 · 免费</span>
+              <div class="card-h">零基础声乐发声课</div>
+              <div class="cta-green">一键进入教室</div>
+            </div>
+          </div>
+
+          <div class="screen-layer" id="rScene2">
+            <div class="app-nav">课程详情</div>
+            <div class="course-card">
+              <span class="tag-green">今晚 19:30 · 免费直播</span>
+              <div class="card-h">零基础声乐发声课</div>
+              <div class="card-sub">跟老师练好呼吸与开嗓，零基础也能轻松学会。</div>
+              <div class="cta-green">一键免费听课</div>
+            </div>
+            <div class="ruler-pill ruler-ok">3 层聚焦 · 单一行动 ✓</div>
+          </div>
+
+          <div class="screen-layer" id="rScene3">
+            <div class="app-nav">我的课堂</div>
+            <div class="course-card">
+              <div style="font-size:19px;font-weight:800;color:#161618;line-height:1.25;">声乐第 3 讲：呼吸</div>
+              <div style="font-size:13.5px;color:#52525b;">今晚 19:30 · 张老师</div>
+              <div class="cta-green cta-tall">一键进入教室</div>
+            </div>
+            <div class="ruler-pill ruler-ok">52px · 6.4:1 AA+ ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cursor-wrap" id="cursor">
+        <div class="click-ripple" id="ripple"></div>
+        <svg class="cursor-svg" viewBox="0 0 24 24" fill="none">
+          <path d="M4.5 3.5L19.5 11.2L12.6 13.2L10.2 20L4.5 3.5Z" fill="#161618" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <div class="cursor-pill">Bon</div>
+      </div>
+    </div>
+
+    <div class="hud">
+      <button class="hud-btn" id="playBtn" aria-label="播放或暂停">❚❚</button>
+      <div class="hud-track" id="hudTrack"><div class="hud-fill" id="hudFill"></div></div>
+      <span class="hud-time" id="hudTime">00.0 / 15.0s</span>
+    </div>
+  </div>
+
+  <script>
+    const DURATION = 15.0;
+    const $ = (id) => document.getElementById(id);
+
+    function springStep(t, t0, omega = 14, zeta = 0.86) {
+      if (t <= t0) return 0;
+      const dt = t - t0;
+      const wd = omega * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * omega * dt) * (Math.cos(wd * dt) + (zeta * omega / wd) * Math.sin(wd * dt));
+    }
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function lerp(a, b, p) { return a + (b - a) * p; }
+    function setLayer(el, op, blurPx, yPx = 0) {
+      el.style.opacity = op.toFixed(3);
+      el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+      el.style.transform = yPx !== 0 ? `translateY(${yPx.toFixed(2)}px)` : 'none';
+    }
+
+    const FULL_VOICE = '我想找那个……今晚七点半的声乐课';
+
+    window.seek = function seek(rawT) {
+      const t = ((rawT % DURATION) + DURATION) % DURATION;
+      const fit = Math.min(window.innerWidth / 960, window.innerHeight / 540);
+      const cover = Math.max(window.innerWidth / 960, window.innerHeight / 540);
+      const scale = Math.min(cover, fit * 1.04);
+      $('studioCanvas').style.transform = `translate(-50%, -50%) scale(${scale.toFixed(4)})`;
+
+      const idx = t < 5.0 ? 0 : t < 10.0 ? 1 : 2;
+      for (let i = 0; i < 3; i++) $('tab' + i).classList.toggle('is-on', i === idx);
+
+      if (idx === 0) {
+        $('leftCap').textContent = '✕ 淘汰 · 2s 断句';
+        $('rightCap').textContent = '✓ 落地 · 波形胶囊';
+      } else if (idx === 1) {
+        $('leftCap').textContent = '✕ 改造前 · 7 处噪音';
+        $('rightCap').textContent = '✓ 改造后 · 3 层聚焦';
+      } else {
+        $('leftCap').textContent = '✕ 常规 · 11px / 30px';
+        $('rightCap').textContent = '✓ 适老 · 18px / 52px';
+      }
+
+      const op1 = Math.max((t < 0.2 ? clamp01(t / 0.18) : 1) * (1 - clamp01((t - 4.82) / 0.22)), clamp01((t - 14.72) / 0.26));
+      const op2 = clamp01((t - 5.04) / 0.22) * (1 - clamp01((t - 9.82) / 0.22));
+      const op3 = clamp01((t - 10.04) / 0.22) * (1 - clamp01((t - 14.68) / 0.22));
+
+      setLayer($('lScene1'), op1, (1 - op1) * 5); setLayer($('rScene1'), op1, (1 - op1) * 5);
+      setLayer($('lScene2'), op2, (1 - op2) * 5, (1 - op2) * 10); setLayer($('rScene2'), op2, (1 - op2) * 5, (1 - op2) * 10);
+      setLayer($('lScene3'), op3, (1 - op3) * 5, (1 - op3) * 10); setLayer($('rScene3'), op3, (1 - op3) * 5, (1 - op3) * 10);
+
+      const vP = clamp01((t - 0.4) / 2.2);
+      $('badVoiceTxt').textContent = t < 2.0 ? FULL_VOICE.slice(0, Math.min(7, Math.floor(vP * 14) + 2)) : '那个';
+      $('badVoiceErr').style.opacity = t >= 2.0 ? '1' : '0.32';
+      $('goodVoiceTxt').textContent = FULL_VOICE.slice(0, Math.max(2, Math.floor(vP * FULL_VOICE.length)));
+      for (let b = 0; b < 6; b++) $('wb' + b).style.height = `${(5 + Math.abs(Math.sin(t * 11 + b * 0.95)) * 12).toFixed(1)}px`;
+      const resP = springStep(t, 2.45, 14, 0.86);
+      $('voiceResultCard').style.opacity = clamp01(resP).toFixed(3);
+      $('voiceResultCard').style.transform = `translateY(${((1 - resP) * 14).toFixed(2)}px)`;
+
+      let cx = 240, cy = 242;
+      const m1 = springStep(t, 4.35, 12, 0.90);
+      const m2 = springStep(t, 9.35, 12, 0.90);
+      const m3 = springStep(t, 14.1, 11, 0.92);
+      cx = lerp(240, 200, m1); cy = lerp(242, 286, m1);
+      cx = lerp(cx, 200, m2);  cy = lerp(cy, 330, m2);
+      cx = lerp(cx, 240, m3);  cy = lerp(cy, 242, m3);
+      const clickScale = 1 - 0.16 * (
+        clamp01(1 - Math.abs(t - 4.98) / 0.10) +
+        clamp01(1 - Math.abs(t - 9.98) / 0.10)
+      );
+      $('cursor').style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) scale(${clickScale.toFixed(3)})`;
+
+      const clickTimes = [4.96, 9.96];
+      let ripP = -1;
+      for (const ct of clickTimes) if (t >= ct && t <= ct + 0.42) ripP = (t - ct) / 0.42;
+      if (ripP >= 0) {
+        $('ripple').style.opacity = (1 - ripP).toFixed(3);
+        $('ripple').style.transform = `scale(${(0.5 + ripP * 1.4).toFixed(3)})`;
+      } else $('ripple').style.opacity = '0';
+
+      $('hudFill').style.transform = `scaleX(${(t / DURATION).toFixed(4)})`;
+      $('hudTime').textContent = `${t.toFixed(1).padStart(4, '0')} / ${DURATION.toFixed(1)}s`;
+    };
+
+    let playing = true, visible = true, manualUntil = 0, currentT = 0, lastTs = performance.now();
+    const SCENE_STARTS = [2.6, 5.6, 10.6];
+    for (let i = 0; i < 3; i++) {
+      $('tab' + i).addEventListener('click', () => {
+        currentT = SCENE_STARTS[i];
+        manualUntil = performance.now() + 8000;
+        $('cursor').style.opacity = '0';
+        window.seek(currentT);
+      });
+    }
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'visibility') {
+        visible = !!e.data.visible;
+        if (visible) lastTs = performance.now();
+      }
+    });
+    function frame(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      if (playing && visible) {
+        if (now > manualUntil) {
+          $('cursor').style.opacity = '1';
+          currentT = (currentT + dt) % DURATION;
+        }
+        window.seek(currentT);
+      }
+      requestAnimationFrame(frame);
+    }
+    $('playBtn').addEventListener('click', () => {
+      playing = !playing;
+      $('playBtn').textContent = playing ? '❚❚' : '▶';
+    });
+    $('hudTrack').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      currentT = clamp01((e.clientX - rect.left) / rect.width) * DURATION;
+      window.seek(currentT);
+    });
+    window.seek(0);
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

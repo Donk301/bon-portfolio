@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bon — 03 Pipeline & Pixel Diff QA · 60fps Director Cut (5 Beats)</title>
+  <style>
+    :root {
+      --canvas: #f5f5f7;
+      --surface: #ffffff;
+      --ink: #161618;
+      --ink-muted: #626268;
+      --accent: #dd1615;
+      --accent-soft: rgba(221, 22, 21, 0.1);
+      --line: rgba(22, 22, 24, 0.08);
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--canvas); color: var(--ink);
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased; user-select: none;
+    }
+    .stage {
+      position: relative; width: 100%; height: 100%; overflow: hidden;
+      background:
+        radial-gradient(660px 380px at 50% 44%, rgba(221, 22, 21, 0.06), transparent 72%),
+        var(--canvas);
+    }
+    .stage::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(22, 22, 24, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 22, 24, 0.032) 1px, transparent 1px);
+      background-size: 48px 48px; pointer-events: none;
+    }
+    .chrome-corner { display: none !important; }
+    .chrome-tl { top: 18px; left: 22px; }
+    .chrome-tr { top: 18px; right: 22px; }
+    .chrome-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    .camera {
+      position: absolute; top: 50%; left: 50%;
+      width: 900px; height: 520px;
+      display: flex; align-items: center; justify-content: center;
+      transform-origin: center center; perspective: 1100px;
+    }
+    .morph-shape {
+      position: relative; background: var(--surface);
+      border: 1px solid rgba(22, 22, 24, 0.09);
+      box-shadow: 0 28px 66px -22px rgba(22, 22, 24, 0.16), 0 2px 6px rgba(22, 22, 24, 0.04);
+      overflow: hidden; transform-origin: center center;
+    }
+    .scene-layer {
+      position: absolute; inset: 0; padding: 22px 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+
+    .head-row { display: flex; justify-content: space-between; align-items: center; }
+    .kicker { font-family: var(--font-mono); font-size: 10.5px; color: var(--accent); font-weight: 700; letter-spacing: 0.06em; }
+    .title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+    .step-pills { display: flex; gap: 7px; }
+    .step-pill { padding: 5px 11px; border-radius: 99px; font-size: 11px; font-weight: 600; border: 1px solid var(--line); background: #f6f6f8; color: var(--ink-muted); }
+
+    .pipe-svg { width: 100%; height: 196px; display: block; }
+
+    /* Beat 2: 6-line Automated Lint Matrix */
+    .lint-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; flex: 1; align-content: center; }
+    .lint-row {
+      padding: 11px 14px; border-radius: 12px; background: #f7f7f9; border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600;
+    }
+    .lint-pass { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 6px; }
+
+    /* Beat 3: 0->300ms Frame QA + Live Bezier Curve */
+    .qa-top-grid { display: grid; grid-template-columns: 1fr 1fr 0.85fr; gap: 14px; flex: 1; margin: 12px 0; }
+    .qa-pane {
+      padding: 14px; border-radius: 15px; background: #f8f8fa; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .qa-pane-lbl { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+    .qa-stage { flex: 1; display: grid; place-items: center; min-height: 104px; }
+    .qa-pill {
+      padding: 11px 20px; border-radius: 13px; background: var(--ink); color: #fff;
+      font-size: 13.5px; font-weight: 600; box-shadow: 0 12px 24px -10px rgba(22, 22, 24, 0.25);
+    }
+    .qa-pill.is-prod { background: var(--accent); box-shadow: 0 12px 24px -10px rgba(221, 22, 21, 0.35); }
+    .qa-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+    .curve-svg { width: 100%; height: 110px; display: block; }
+
+    .scrubber-bar { position: relative; height: 26px; display: flex; align-items: center; }
+    .scrubber-track { width: 100%; height: 6px; border-radius: 99px; background: rgba(22, 22, 24, 0.1); overflow: hidden; }
+    .scrubber-fill { height: 100%; background: var(--accent); transform-origin: left center; }
+    .scrubber-knob {
+      position: absolute; top: 50%; width: 20px; height: 20px; border-radius: 50%;
+      background: #fff; border: 2.5px solid var(--accent); box-shadow: 0 4px 10px rgba(221, 22, 21, 0.28);
+      transform: translate(-50%, -50%);
+    }
+
+    /* Beat 4: 0px Optical Pixel Diff Convergence */
+    .diff-stage {
+      position: relative; flex: 1; margin: 14px 0; border-radius: 16px;
+      background: #f8f8fa; border: 1px solid var(--line); overflow: hidden;
+      display: grid; place-items: center;
+    }
+    .diff-card {
+      position: absolute; width: 240px; padding: 18px 22px; border-radius: 16px;
+      font-size: 15px; font-weight: 700; text-align: center;
+    }
+    .diff-a { background: rgba(22, 22, 24, 0.88); color: #fff; }
+    .diff-b { background: rgba(221, 22, 21, 0.88); color: #fff; }
+    .diff-laser {
+      position: absolute; top: 0; bottom: 0; width: 2px;
+      background: var(--accent); box-shadow: 0 0 14px rgba(221, 22, 21, 0.7);
+    }
+    .diff-readout {
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent);
+      text-align: center;
+    }
+
+    /* Beat 5: Shipped Stamp */
+    .ship-panel { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .ship-dot { width: 11px; height: 11px; border-radius: 50%; background: #f87171; }
+    .ship-txt { font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #fff; }
+
+    .cursor-wrap { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 20; transform-origin: 4px 4px; }
+    .cursor-svg { width: 22px; height: 22px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.22)); }
+    .cursor-pill {
+      position: absolute; top: 18px; left: 14px; padding: 3px 8px; border-radius: 99px;
+      background: #16794b; color: #fff; font-size: 10px; font-weight: 600; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(22, 121, 75, 0.3);
+    }
+    .click-ripple { position: absolute; top: -10px; left: -10px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #16794b; opacity: 0; }
+
+    .hud { display: none !important; }
+    .hud-btn { width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--ink); color: #fff; font-size: 11px; cursor: pointer; display: grid; place-items: center; }
+    .hud-track { width: 160px; height: 4px; border-radius: 99px; background: rgba(22, 22, 24, 0.12); overflow: hidden; cursor: pointer; }
+    .hud-fill { height: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(0); }
+    .hud-time { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); min-width: 68px; text-align: right; white-space: nowrap; }
+
+    @media (max-width: 560px) {
+      .chrome-corner { font-size: 9px; letter-spacing: 0.04em; }
+      .chrome-tl { top: 10px; left: 12px; }
+      .chrome-tr { display: none; }
+      .hud { bottom: 10px; padding: 4px 10px; gap: 8px; }
+      .hud-btn { width: 22px; height: 22px; font-size: 9.5px; }
+      .hud-track { width: 96px; }
+      .hud-time { font-size: 9.5px; min-width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="chrome-corner chrome-tl"><span class="chrome-dot"></span>03 · PIPELINE &amp; PIXEL QA · DIRECTOR CUT</div>
+    <div class="chrome-corner chrome-tr" id="beatLabel">01 / THREE-TRACK PULSE</div>
+
+    <div class="camera" id="camera">
+      <div class="morph-shape" id="morphShape">
+        <!-- Beat 1: Three-Track Pulse -->
+        <div class="scene-layer" id="scenePipe">
+          <div class="head-row">
+            <div><div class="kicker">GIT WORKFLOW · LIVE PULSE</div><div class="title">三轨脉冲交付管线</div></div>
+            <div class="step-pills">
+              <div class="step-pill" id="sp0">01 Skill 组装</div>
+              <div class="step-pill" id="sp1">02 设计 Review</div>
+              <div class="step-pill" id="sp2">03 合入主线</div>
+            </div>
+          </div>
+          <svg class="pipe-svg" viewBox="0 0 680 180" fill="none">
+            <text x="4" y="38" font-size="12.5" font-weight="700" fill="#dd1615">Design Skill</text>
+            <text x="4" y="96" font-size="12.5" fill="#626268">规范走查层</text>
+            <text x="4" y="154" font-size="12.5" fill="#626268">研发主线</text>
+            <line x1="108" y1="34" x2="652" y2="34" stroke="#dd1615" stroke-width="2" stroke-opacity="0.32"/>
+            <line x1="108" y1="150" x2="652" y2="150" stroke="#161618" stroke-width="2" stroke-opacity="0.24"/>
+            <path d="M 210 150 C 252 150, 256 92, 302 92 L 494 92 C 538 92, 542 150, 584 150" stroke="#161618" stroke-width="2" stroke-opacity="0.6" fill="none"/>
+            <line x1="302" y1="40" x2="302" y2="86" stroke="#dd1615" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <path id="pulsePath" d="M 108 34 L 302 34 L 302 92 L 494 92 C 538 92, 542 150, 584 150 L 652 150" stroke="#dd1615" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <circle id="pulseDot" cx="108" cy="34" r="6" fill="#dd1615"/>
+            <circle id="halo0" cx="302" cy="34" r="14" fill="#dd1615" fill-opacity="0.22"/><circle cx="302" cy="34" r="6" fill="#dd1615"/>
+            <text x="318" y="58" font-size="11.5" font-weight="600" fill="#dd1615">01 Skill 组装 · 42 Tokens</text>
+            <circle id="halo1" cx="468" cy="92" r="14" fill="#dd1615" fill-opacity="0.22"/><circle cx="468" cy="92" r="6" fill="#161618"/>
+            <text x="424" y="74" font-size="11.5" font-weight="600" fill="#161618">02 设计 Review · AA+</text>
+            <circle id="halo2" cx="584" cy="150" r="14" fill="#dd1615" fill-opacity="0.22"/><circle cx="584" cy="150" r="6" fill="#161618"/>
+            <text x="546" y="132" font-size="11.5" font-weight="600" fill="#161618">03 PR #128 Merged</text>
+          </svg>
+        </div>
+
+        <!-- Beat 2: 6-Gate Automated Lint Matrix -->
+        <div class="scene-layer" id="sceneLint">
+          <div class="head-row">
+            <div><div class="kicker">AUTOMATED DESIGN LINT</div><div class="title">6 项规范门禁自动校验</div></div>
+            <span class="kicker">6 / 6 PASS</span>
+          </div>
+          <div class="lint-grid">
+            <div class="lint-row" id="lr0"><span>WCAG 对比度 ≥ 4.5:1</span><span class="lint-pass">6.4:1 PASS</span></div>
+            <div class="lint-row" id="lr1"><span>适老主热区 ≥ 52px</span><span class="lint-pass">52px PASS</span></div>
+            <div class="lint-row" id="lr2"><span>正文可读字阶 ≥ 16px</span><span class="lint-pass">18px PASS</span></div>
+            <div class="lint-row" id="lr3"><span>官方 SVG 线宽统一</span><span class="lint-pass">1.85px PASS</span></div>
+            <div class="lint-row" id="lr4"><span>暗黑模式语义映射</span><span class="lint-pass">AUTO PASS</span></div>
+            <div class="lint-row" id="lr5"><span>等宽数字 tabular-nums</span><span class="lint-pass">LOCKED</span></div>
+          </div>
+        </div>
+
+        <!-- Beat 3: 0->300ms Frame QA + Live Bezier Curve -->
+        <div class="scene-layer" id="sceneQa">
+          <div class="head-row">
+            <div><div class="kicker">DIRECT MANIPULATION · BEZIER QA</div><div class="title">0→300ms 逐帧还原与速度曲线实时采样</div></div>
+            <span class="kicker" id="qaMs" style="font-size:15px;">0 ms</span>
+          </div>
+          <div class="qa-top-grid">
+            <div class="qa-pane">
+              <div class="qa-pane-lbl">设计原型 · 基准帧</div>
+              <div class="qa-stage"><div class="qa-pill" id="qaA">红松会员卡</div></div>
+              <div class="qa-meta" id="qaAMeta">Y: +28px · 35%</div>
+            </div>
+            <div class="qa-pane">
+              <div class="qa-pane-lbl">正式前端 · 还原采样</div>
+              <div class="qa-stage"><div class="qa-pill is-prod" id="qaB">红松会员卡</div></div>
+              <div class="qa-meta" id="qaBMeta" style="color:var(--accent);">偏差 0px · PASS ✓</div>
+            </div>
+            <div class="qa-pane">
+              <div class="qa-pane-lbl">cubic-bezier(0.23,1,0.32,1)</div>
+              <svg class="curve-svg" viewBox="0 0 160 110" fill="none">
+                <line x1="16" y1="94" x2="144" y2="94" stroke="rgba(22,22,24,0.12)" stroke-width="1"/>
+                <line x1="16" y1="16" x2="16" y2="94" stroke="rgba(22,22,24,0.12)" stroke-width="1"/>
+                <path id="bezierPath" d="M 16 94 C 45 16, 57 16, 144 16" stroke="#dd1615" stroke-width="2.4" stroke-linecap="round"/>
+                <circle id="bezierDot" cx="16" cy="94" r="5.5" fill="#dd1615" stroke="#fff" stroke-width="2"/>
+              </svg>
+              <div class="qa-meta" style="color:var(--accent);">EASE-OUT LOCKED</div>
+            </div>
+          </div>
+          <div class="scrubber-bar">
+            <div class="scrubber-track"><div class="scrubber-fill" id="scrubFill"></div></div>
+            <div class="scrubber-knob" id="scrubKnob"></div>
+          </div>
+        </div>
+
+        <!-- Beat 4: 0px Optical Diff Overlay -->
+        <div class="scene-layer" id="sceneDiff">
+          <div class="head-row">
+            <div><div class="kicker">OPTICAL PIXEL DIFF</div><div class="title">基准帧 × 正式前端 叠影核验</div></div>
+            <span class="kicker">Δ = 0.0PX</span>
+          </div>
+          <div class="diff-stage">
+            <div class="diff-card diff-a" id="diffA">红松会员卡 · 设计基准</div>
+            <div class="diff-card diff-b" id="diffB">红松会员卡 · 生产代码</div>
+            <div class="diff-laser" id="diffLaser"></div>
+          </div>
+          <div class="diff-readout" id="diffReadout">ΔX: 0.0px · ΔY: 0.0px · 100.0% PIXEL MATCH</div>
+        </div>
+
+        <!-- Beat 5: Obsidian Shipped Stamp -->
+        <div class="scene-layer" id="sceneShip">
+          <div class="ship-panel">
+            <span class="ship-dot"></span>
+            <span class="ship-txt">0PX DRIFT · TOKEN LOCKED · SHIPPED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cursor-wrap" id="cursor">
+        <div class="click-ripple" id="ripple"></div>
+        <svg class="cursor-svg" viewBox="0 0 24 24" fill="none">
+          <path d="M4.5 3.5L19.5 11.2L12.6 13.2L10.2 20L4.5 3.5Z" fill="#161618" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <div class="cursor-pill">Bon</div>
+      </div>
+    </div>
+
+    <div class="hud">
+      <button class="hud-btn" id="playBtn" aria-label="播放或暂停">❚❚</button>
+      <div class="hud-track" id="hudTrack"><div class="hud-fill" id="hudFill"></div></div>
+      <span class="hud-time" id="hudTime">00.0 / 18.0s</span>
+    </div>
+  </div>
+
+  <script>
+    const DURATION = 18.0;
+    const $ = (id) => document.getElementById(id);
+
+    function springStep(t, t0, omega = 15, zeta = 0.86) {
+      if (t <= t0) return 0;
+      const dt = t - t0;
+      if (zeta < 1) {
+        const wd = omega * Math.sqrt(1 - zeta * zeta);
+        const env = Math.exp(-zeta * omega * dt);
+        return 1 - env * (Math.cos(wd * dt) + (zeta * omega / wd) * Math.sin(wd * dt));
+      }
+      const env = Math.exp(-omega * dt);
+      return 1 - env * (1 + omega * dt);
+    }
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function lerp(a, b, p) { return a + (b - a) * p; }
+    function mixColor(c1, c2, p) {
+      const k = clamp01(p);
+      return `rgb(${Math.round(lerp(c1[0], c2[0], k))},${Math.round(lerp(c1[1], c2[1], k))},${Math.round(lerp(c1[2], c2[2], k))})`;
+    }
+    function setLayer(el, op, blurPx) {
+      el.style.opacity = op.toFixed(3);
+      el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+    }
+
+    const pulsePath = $('pulsePath');
+    const pathLen = pulsePath.getTotalLength();
+    pulsePath.style.strokeDasharray = `${pathLen}`;
+
+    const bezierPath = $('bezierPath');
+    const bezierLen = bezierPath.getTotalLength();
+
+    window.seek = function seek(rawT) {
+      const t = ((rawT % DURATION) + DURATION) % DURATION;
+      const fit = Math.min(window.innerWidth / 770, window.innerHeight / 410);
+
+      // 5-beat morph: Pipe(0..4.2) -> Lint(4.2..7.5) -> QA(7.5..12.2) -> Diff(12.2..15.2) -> Ship(15.2..17.2) -> Loop
+      const s2 = springStep(t, 4.20, 14, 0.86);
+      const s3 = springStep(t, 7.50, 14, 0.86);
+      const s4 = springStep(t, 12.20, 14, 0.86);
+      const s5 = springStep(t, 15.20, 14, 0.88);
+      const sLoop = springStep(t, 17.25, 15, 0.90);
+
+      let w = 720, h = 316, r = 24;
+      w = lerp(w, 660, s2); h = lerp(h, 300, s2); r = lerp(r, 24, s2);
+      w = lerp(w, 740, s3); h = lerp(h, 368, s3); r = lerp(r, 24, s3);
+      w = lerp(w, 600, s4); h = lerp(h, 290, s4); r = lerp(r, 24, s4);
+      w = lerp(w, 480, s5); h = lerp(h, 68, s5);  r = lerp(r, 34, s5);
+      w = lerp(w, 720, sLoop); h = lerp(h, 316, sLoop); r = lerp(r, 24, sLoop);
+
+      const darkMix = clamp01(s5 - sLoop);
+      const shape = $('morphShape');
+      shape.style.width = `${w.toFixed(2)}px`;
+      shape.style.height = `${h.toFixed(2)}px`;
+      shape.style.borderRadius = `${r.toFixed(2)}px`;
+      shape.style.background = mixColor([255, 255, 255], [20, 20, 23], darkMix);
+
+      let camScale = lerp(1.0, 1.02, s3);
+      camScale = lerp(camScale, 1.06, s5);
+      camScale = lerp(camScale, 1.0, sLoop);
+      $('camera').style.transform = `translate(-50%, -50%) scale(${(fit * camScale).toFixed(4)})`;
+
+      if (t < 4.20 || t >= 17.25) $('beatLabel').textContent = '01 / THREE-TRACK PULSE';
+      else if (t < 7.50) $('beatLabel').textContent = '02 / 6-GATE AUTOMATED LINT';
+      else if (t < 12.20) $('beatLabel').textContent = '03 / 0→300MS BEZIER FRAME QA';
+      else if (t < 15.20) $('beatLabel').textContent = '04 / 0PX OPTICAL PIXEL DIFF';
+      else $('beatLabel').textContent = '05 / READY TO SHIP';
+
+      const op1 = Math.max(1 - clamp01((t - 4.02) / 0.22), clamp01((t - 17.30) / 0.26));
+      const op2 = clamp01((t - 4.32) / 0.22) * (1 - clamp01((t - 7.32) / 0.22));
+      const op3 = clamp01((t - 7.62) / 0.22) * (1 - clamp01((t - 12.02) / 0.22));
+      const op4 = clamp01((t - 12.32) / 0.22) * (1 - clamp01((t - 15.02) / 0.22));
+      const op5 = clamp01((t - 15.32) / 0.22) * (1 - clamp01((t - 17.15) / 0.22));
+      setLayer($('scenePipe'), op1, (1 - op1) * 7);
+      setLayer($('sceneLint'), op2, (1 - op2) * 7);
+      setLayer($('sceneQa'), op3, (1 - op3) * 7);
+      setLayer($('sceneDiff'), op4, (1 - op4) * 7);
+      setLayer($('sceneShip'), op5, (1 - op5) * 7);
+
+      // Beat 1: Pulse
+      const pipeP = clamp01((t - 0.25) / 3.5);
+      pulsePath.style.strokeDashoffset = `${(pathLen * (1 - pipeP)).toFixed(2)}`;
+      const pt = pulsePath.getPointAtLength(pathLen * pipeP);
+      $('pulseDot').setAttribute('cx', pt.x.toFixed(1));
+      $('pulseDot').setAttribute('cy', pt.y.toFixed(1));
+      const activeStep = pipeP < 0.38 ? 0 : pipeP < 0.72 ? 1 : 2;
+      for (let i = 0; i < 3; i++) {
+        const on = i === activeStep;
+        $('sp' + i).style.background = on ? '#161618' : '#f6f6f8';
+        $('sp' + i).style.color = on ? '#ffffff' : '#626268';
+        $('halo' + i).style.opacity = on ? '1' : '0';
+      }
+
+      // Beat 2: 6-line Lint stagger
+      for (let i = 0; i < 6; i++) {
+        const lp = springStep(t, 4.45 + i * 0.14, 16, 0.85);
+        $('lr' + i).style.opacity = clamp01(lp).toFixed(3);
+        $('lr' + i).style.transform = `translateY(${((1 - lp) * 14).toFixed(2)}px)`;
+      }
+
+      // Beat 3: Direct manipulation drag (t=8.3..11.4) + Bezier curve live dot
+      const dragP = clamp01((t - 8.30) / 3.0);
+      const ms = Math.round(dragP * 300);
+      const eased = 1 - Math.pow(1 - dragP, 3);
+      const y = Math.round((1 - eased) * 28);
+      const op = Math.round((0.35 + eased * 0.65) * 100);
+      $('qaMs').textContent = `${ms} ms`;
+      $('qaA').style.transform = `translateY(${y}px)`; $('qaA').style.opacity = (op / 100).toFixed(3);
+      $('qaB').style.transform = `translateY(${y}px)`; $('qaB').style.opacity = (op / 100).toFixed(3);
+      $('qaAMeta').textContent = `Y: +${y}px · ${op}%`;
+      $('qaBMeta').textContent = `偏差 0px · PASS ✓`;
+      $('scrubFill').style.transform = `scaleX(${dragP.toFixed(4)})`;
+      $('scrubKnob').style.left = `${(dragP * 100).toFixed(2)}%`;
+
+      const bPt = bezierPath.getPointAtLength(bezierLen * dragP);
+      $('bezierDot').setAttribute('cx', bPt.x.toFixed(1));
+      $('bezierDot').setAttribute('cy', bPt.y.toFixed(1));
+
+      // Beat 4: Optical Pixel Diff Convergence (t=12.5..14.6)
+      const convP = springStep(t, 12.55, 12, 0.86);
+      const sep = lerp(96, 0, convP);
+      $('diffA').style.transform = `translateX(${(-sep).toFixed(2)}px)`;
+      $('diffB').style.transform = `translateX(${sep.toFixed(2)}px)`;
+      const laserP = clamp01((t - 13.30) / 1.35);
+      $('diffLaser').style.left = `${(laserP * 100).toFixed(1)}%`;
+      $('diffLaser').style.opacity = t >= 13.25 && t <= 14.75 ? '1' : '0';
+
+      // Cursor choreography
+      let cx = 640, cy = 340;
+      const toKnob = springStep(t, 7.65, 13, 0.88);
+      if (t < 8.30) {
+        cx = lerp(640, 108, toKnob);
+        cy = lerp(340, 405, toKnob);
+      } else if (t <= 11.40) {
+        cx = lerp(108, 792, dragP);
+        cy = 405;
+      } else {
+        const ret = springStep(t, 11.50, 11, 0.92);
+        cx = lerp(792, 640, ret);
+        cy = lerp(405, 340, ret);
+      }
+      const holding = t >= 8.25 && t <= 11.35 ? 0.90 : 1.0;
+      $('cursor').style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) scale(${holding})`;
+      $('cursor').style.opacity = t > 14.8 && t < 17.25 ? (1 - clamp01((t - 14.8) / 0.25)).toFixed(2) : '1';
+
+      if (t >= 8.25 && t <= 8.67) {
+        const ripP = (t - 8.25) / 0.42;
+        $('ripple').style.opacity = (1 - ripP).toFixed(3);
+        $('ripple').style.transform = `scale(${(0.5 + ripP * 1.4).toFixed(3)})`;
+      } else $('ripple').style.opacity = '0';
+
+      $('hudFill').style.transform = `scaleX(${(t / DURATION).toFixed(4)})`;
+      $('hudTime').textContent = `${t.toFixed(1).padStart(4, '0')} / ${DURATION.toFixed(1)}s`;
+    };
+
+    let playing = true, visible = true, currentT = 0, lastTs = performance.now();
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'visibility') {
+        visible = !!e.data.visible;
+        if (visible) lastTs = performance.now();
+      }
+    });
+    function frame(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      if (playing && visible) {
+        currentT = (currentT + dt) % DURATION;
+        window.seek(currentT);
+      }
+      requestAnimationFrame(frame);
+    }
+    $('playBtn').addEventListener('click', () => {
+      playing = !playing;
+      $('playBtn').textContent = playing ? '❚❚' : '▶';
+    });
+    $('hudTrack').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      currentT = clamp01((e.clientX - rect.left) / rect.width) * DURATION;
+      window.seek(currentT);
+    });
+    window.seek(0);
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
