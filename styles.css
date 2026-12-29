@@ -7794,3 +7794,14 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
     grid-template-columns: 1fr;
   }
 }
+
+.footer-icp {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.footer-icp:hover {
+  color: var(--ink);
+  opacity: 1;
+}
