@@ -447,6 +447,84 @@
       color: #d8d8d8;
     }
 
+    /* Minimal WeChat QR Hover / Tap Popover */
+    .wechat-trigger-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .wechat-trigger {
+      appearance: none;
+      border: none;
+      background: none;
+      padding: 0;
+      font: inherit;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .wechat-trigger:hover,
+    .wechat-trigger-wrap.is-open .wechat-trigger {
+      color: var(--ink);
+    }
+
+    .wechat-qr-pop {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 14px);
+      width: 176px;
+      padding: 12px 12px 10px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      box-shadow: 0 16px 36px rgba(17, 17, 19, 0.12), 0 2px 6px rgba(17, 17, 19, 0.04);
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(8px) scale(0.96);
+      transform-origin: bottom right;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+      z-index: 160;
+    }
+
+    .wechat-qr-pop img {
+      width: 150px;
+      height: 150px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .wechat-qr-cap {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.02em;
+    }
+
+    @media (hover: hover) {
+      .wechat-trigger-wrap:hover .wechat-qr-pop,
+      .wechat-trigger-wrap:focus-within .wechat-qr-pop {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .wechat-trigger-wrap.is-open .wechat-qr-pop {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
     /* Proximity Character Coloring */
     .prox-char {
       transition: color 0.08s linear;
@@ -662,14 +740,18 @@
 
     <footer class="footer">
       <div class="footer-left">
-        <span class="slogan" data-prox>© 2026 何建邦 Bon</span>
-        <span class="footer-sep">·</span>
         <a class="footer-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026033375号</a>
       </div>
       <div class="footer-left">
         <a href="mailto:980429263@qq.com" class="email" id="kalanEmail" data-prox>980429263@qq.com</a>
         <span class="footer-sep">·</span>
-        <span class="slogan" data-prox>WeChat：CH_151008</span>
+        <span class="wechat-trigger-wrap" id="wechatWrap">
+          <button type="button" class="wechat-trigger" id="wechatTrigger" aria-expanded="false">微信</button>
+          <div class="wechat-qr-pop" role="tooltip" aria-label="微信二维码">
+            <img src="./assets/wechat-qr.jpg" alt="微信二维码" loading="lazy" decoding="async" />
+            <div class="wechat-qr-cap">WeChat：CH_151008</div>
+          </div>
+        </span>
       </div>
     </footer>
   </main>
@@ -784,7 +866,7 @@
         });
       }
 
-      /* Email copy convenience */
+      /* Email copy & WeChat QR popover (hover desktop + tap mobile) */
       const emailEl = document.getElementById('kalanEmail');
       if (emailEl) {
         emailEl.addEventListener('click', (e) => {
@@ -792,6 +874,22 @@
             e.preventDefault();
             navigator.clipboard.writeText('980429263@qq.com').catch(() => {});
             showToast('已复制邮箱 980429263@qq.com');
+          }
+        });
+      }
+
+      const wechatWrap = document.getElementById('wechatWrap');
+      const wechatTrigger = document.getElementById('wechatTrigger');
+      if (wechatWrap && wechatTrigger) {
+        wechatTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = wechatWrap.classList.toggle('is-open');
+          wechatTrigger.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('click', (e) => {
+          if (!wechatWrap.contains(e.target)) {
+            wechatWrap.classList.remove('is-open');
+            wechatTrigger.setAttribute('aria-expanded', 'false');
           }
         });
       }
