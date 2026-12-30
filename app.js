@@ -1,4 +1,4 @@
-import { PORTFOLIO_DATA } from './data/portfolio.js?v=119';
+import { PORTFOLIO_DATA } from './data/portfolio.js?v=120';
 import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=120';
 
 const UI = {
@@ -1987,7 +1987,7 @@ function openModal(id, pushHistory = true) {
       ? p.metrics.map((m) => `${m.value} ${loc(m.label)}`).join(' · ')
       : loc(p.narrative.outcome);
     $('#modalBody').innerHTML = `
-    <div class="udl-case-banner">
+    <div class="udl-case-banner${p.bannerNatural ? ' is-natural' : ''}">
       ${renderWorkPlate(p, true)}
     </div>
 

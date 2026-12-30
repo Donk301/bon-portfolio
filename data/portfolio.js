@@ -45,6 +45,8 @@ export const PORTFOLIO_DATA = {
         en: 'Interest-based live learning platform reaching 11.8M total users and 218K DAU within 16 months.',
       },
       cover: 'assets/covers/cover-02-hongsong-app.png?v=2',
+      banner: 'assets/hongsong-xuetang/shiguang-park-objectives-1920.png',
+      bannerNatural: true,
       placeholderTone: '#EAE6DF',
       placeholderInk: '#1A1918',
       client: { zh: '北京红松在线科技有限公司', en: 'Hongsong Online Technology' },

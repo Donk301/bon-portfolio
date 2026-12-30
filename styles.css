@@ -1646,6 +1646,16 @@ button {
   display: block;
 }
 
+.udl-case-banner.is-natural {
+  aspect-ratio: auto;
+  background: #ffffff;
+}
+
+.udl-case-banner.is-natural img {
+  height: auto;
+  object-fit: contain;
+}
+
 .udl-case-header {
   display: grid;
   grid-template-columns: 1fr 1fr;
