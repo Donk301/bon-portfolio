@@ -7820,8 +7820,16 @@ body.is-intro-landing .glass-dock { transition-delay: 0.24s; }
   bottom: 0;
   height: 150px;
   pointer-events: none;
-  z-index: 40;
+  z-index: 190;
   overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+body.is-locked .gradual-blur-overlay {
+  opacity: 1;
+  visibility: visible;
 }
 
 .gradual-blur-overlay i {
