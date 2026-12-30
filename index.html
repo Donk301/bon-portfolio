@@ -590,35 +590,6 @@
       transition: color 0.08s linear;
     }
 
-    /* Subtle Floating Cover Preview on Desktop Project Row Hover */
-    .hover-preview {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 248px;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #f4f4f5;
-      box-shadow: 0 18px 42px rgba(17, 17, 19, 0.14), 0 0 0 1px rgba(17, 17, 19, 0.06);
-      pointer-events: none;
-      z-index: 150;
-      opacity: 0;
-      transform: translate3d(-9999px, -9999px, 0) scale(0.94);
-      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .hover-preview.is-visible {
-      opacity: 1;
-    }
-
-    .hover-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     /* Kalan Floating Pill Toast */
     .toast {
       position: fixed;
@@ -831,10 +802,6 @@
     </footer>
   </main>
 
-  <div class="hover-preview" id="hoverPreview" aria-hidden="true">
-    <img id="hoverPreviewImg" alt="" />
-  </div>
-
   <div class="toast" id="kalanToast" role="status" aria-live="polite"></div>
 
   <script>
@@ -879,9 +846,6 @@
       ];
 
       const listEl = document.getElementById('kalanProjectsList');
-      const previewBox = document.getElementById('hoverPreview');
-      const previewImg = document.getElementById('hoverPreviewImg');
-      const isFinePointer = !window.matchMedia('(pointer: coarse)').matches;
 
       if (listEl) {
         listEl.innerHTML = PROJECTS.map(
@@ -909,24 +873,6 @@
               trigger();
             }
           });
-
-          if (isFinePointer && previewBox && previewImg && item && item.cover) {
-            row.addEventListener('mouseenter', (e) => {
-              previewImg.src = item.cover;
-              const px = Math.min(window.innerWidth - 268, e.clientX + 24);
-              const py = Math.max(16, e.clientY - 82);
-              previewBox.style.transform = `translate3d(${px}px, ${py}px, 0) scale(1)`;
-              previewBox.classList.add('is-visible');
-            });
-            row.addEventListener('mousemove', (e) => {
-              const px = Math.min(window.innerWidth - 268, e.clientX + 24);
-              const py = Math.max(16, e.clientY - 82);
-              previewBox.style.transform = `translate3d(${px}px, ${py}px, 0) scale(1)`;
-            });
-            row.addEventListener('mouseleave', () => {
-              previewBox.classList.remove('is-visible');
-            });
-          }
         });
       }
 
