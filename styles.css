@@ -1647,13 +1647,14 @@ button {
 }
 
 .udl-case-banner.is-natural {
-  aspect-ratio: auto;
+  aspect-ratio: 16 / 9;
   background: #ffffff;
 }
 
 .udl-case-banner.is-natural img {
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
 }
 
 .udl-case-header {
