@@ -1947,11 +1947,10 @@ function openModal(id, pushHistory = true) {
   const subTitle = titleParts[1] || `${loc(p.categoryLabel)} · ${p.year}`;
 
   const CASE_WORK_SEQUENCE = [
-    { id: 'hongsong-ai-design-system', label: '红松 Design Skill' },
-    { id: 'hongsong-ad-design', label: '节气广告 Agent', href: './hongsong-ad-design.html' },
-    { id: 'hongsong-xuetang', label: '拾光公园 APP' },
-    { id: 'hongsong-campaigns', label: '红松品牌视觉' },
-    { id: 'blade-of-blood', label: 'Blade of Blood' },
+    { id: 'hongsong-xuetang', label: 'APP设计' },
+    { id: 'hongsong-ad-design', label: '运营自动化Agent', href: './hongsong-ad-design.html' },
+    { id: 'hongsong-ai-design-system', label: '设计系统搭建AI' },
+    { id: 'blade-of-blood', label: '动画视觉' },
   ];
   const seqIdx = CASE_WORK_SEQUENCE.findIndex((item) => item.id === id);
   const nextWork = CASE_WORK_SEQUENCE[seqIdx === -1 ? 0 : (seqIdx + 1) % CASE_WORK_SEQUENCE.length];
