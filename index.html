@@ -417,42 +417,57 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      padding-top: 24px;
-      gap: 12px 24px;
+      padding-top: 22px;
+      gap: 16px;
     }
 
     .footer-left {
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .slogan,
-    .email,
-    .footer-icp {
-      font-size: 14.5px;
-      font-weight: 400;
+    .footer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-icon-btn {
+      appearance: none;
+      border: none;
+      background: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: var(--ink-muted);
-      letter-spacing: 0.01em;
-      transition: color 0.2s ease;
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
 
-    .footer-icp-bar {
-      margin-top: 36px;
-      text-align: center;
+    .footer-icon-btn svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+
+    .footer-icon-btn:hover,
+    .wechat-trigger-wrap.is-open .footer-icon-btn {
+      color: var(--ink);
+      background-color: #f4f4f5;
     }
 
     .footer-icp {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 400;
-      color: #cccccc;
-      letter-spacing: 0.04em;
+      color: #c2c2c2;
+      letter-spacing: 0.03em;
       transition: color 0.2s ease;
     }
 
-    .email:hover,
     .footer-icp:hover {
       color: var(--ink);
     }
@@ -754,11 +769,26 @@
 
     <footer class="footer">
       <div class="footer-left">
-        <a href="mailto:980429263@qq.com" class="email" id="kalanEmail" data-prox>980429263@qq.com</a>
+        <a class="footer-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026033375号</a>
       </div>
-      <div class="footer-left">
+      <div class="footer-actions">
+        <a href="mailto:980429263@qq.com" class="footer-icon-btn" id="kalanEmail" aria-label="发送邮件至 980429263@qq.com" title="980429263@qq.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.5" />
+            <path d="M3.5 6.5L12 13l8.5-6.5" />
+          </svg>
+        </a>
         <span class="wechat-trigger-wrap" id="wechatWrap">
-          <button type="button" class="wechat-trigger" id="wechatTrigger" aria-expanded="false">微信</button>
+          <button type="button" class="footer-icon-btn" id="wechatTrigger" aria-label="微信联系" aria-expanded="false" title="WeChat：CH_151008">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.5 4.5c-3.9 0-7 2.6-7 5.8 0 1.8 1 3.4 2.5 4.5l-.6 2.2 2.4-1.2c.8.2 1.7.4 2.7.4.3 0 .6 0 .9-.1" />
+              <circle cx="7.2" cy="9.4" r="0.7" fill="currentColor" stroke="none" />
+              <circle cx="11.5" cy="9.4" r="0.7" fill="currentColor" stroke="none" />
+              <path d="M15.6 10.2c-3.2 0-5.8 2.1-5.8 4.8 0 2.6 2.6 4.8 5.8 4.8.8 0 1.6-.1 2.3-.4l2.1 1-.5-1.9c1.2-.9 1.9-2.1 1.9-3.5 0-2.7-2.6-4.8-5.8-4.8Z" />
+              <circle cx="13.8" cy="14.5" r="0.65" fill="currentColor" stroke="none" />
+              <circle cx="17.4" cy="14.5" r="0.65" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
           <div class="wechat-qr-pop" role="tooltip" aria-label="微信二维码">
             <img src="./assets/wechat-qr.jpg" alt="微信二维码" loading="lazy" decoding="async" />
             <div class="wechat-qr-cap">WeChat：CH_151008</div>
@@ -766,10 +796,6 @@
         </span>
       </div>
     </footer>
-
-    <div class="footer-icp-bar">
-      <a class="footer-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026033375号</a>
-    </div>
   </main>
 
   <div class="hover-preview" id="hoverPreview" aria-hidden="true">
