@@ -7899,3 +7899,16 @@ body.is-locked .gradual-blur-overlay {
     height: 96px;
   }
 }
+
+/* Seamless v2 -> Case Study Handoff (Zero v1 Homepage Flash) */
+html.v2-case-mode .nav,
+html.v2-case-mode main,
+html.v2-case-mode .glass-dock,
+html.v2-case-mode .intro-curtain {
+  display: none !important;
+}
+
+html.v2-case-mode .udl-modal {
+  transition: opacity 0.22s ease;
+  transform: none;
+}

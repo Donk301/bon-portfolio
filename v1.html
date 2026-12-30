@@ -47,7 +47,12 @@
       rel="stylesheet"
     />
   </noscript>
-  <link rel="stylesheet" href="./styles.css?v=128" />
+  <link rel="stylesheet" href="./styles.css?v=129" />
+  <script>
+    if (location.search.indexOf('from=v2') !== -1) {
+      document.documentElement.classList.add('v2-case-mode');
+    }
+  </script>
 </head>
 <body>
   <!-- Architectural 1.5px Scroll Progress Hairline -->
