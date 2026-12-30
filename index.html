@@ -438,6 +438,14 @@
       transition: color 0.2s ease;
     }
 
+    .footer-icp {
+      font-size: 12px;
+      font-weight: 400;
+      color: #c8c8c8;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+    }
+
     .email:hover,
     .footer-icp:hover {
       color: var(--ink);
@@ -881,16 +889,18 @@
       const wechatWrap = document.getElementById('wechatWrap');
       const wechatTrigger = document.getElementById('wechatTrigger');
       if (wechatWrap && wechatTrigger) {
+        const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
         wechatTrigger.addEventListener('click', (e) => {
+          e.preventDefault();
           e.stopPropagation();
-          const open = wechatWrap.classList.toggle('is-open');
-          wechatTrigger.setAttribute('aria-expanded', String(open));
-        });
-        document.addEventListener('click', (e) => {
-          if (!wechatWrap.contains(e.target)) {
-            wechatWrap.classList.remove('is-open');
-            wechatTrigger.setAttribute('aria-expanded', 'false');
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText('CH_151008').catch(() => {});
           }
+          if (isTouchDevice) {
+            showToast('已复制微信号 CH_151008');
+            return;
+          }
+          showToast('已复制微信号 CH_151008');
         });
       }
 
