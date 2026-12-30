@@ -530,6 +530,37 @@
       margin: 0 auto 8px;
     }
 
+    .email-tip-pop {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 12px);
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      box-shadow: 0 12px 28px rgba(17, 17, 19, 0.1), 0 2px 6px rgba(17, 17, 19, 0.04);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(6px) scale(0.96);
+      transform-origin: bottom right;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+      z-index: 160;
+    }
+
+    @media (hover: hover) {
+      .wechat-trigger-wrap:hover .email-tip-pop,
+      .wechat-trigger-wrap:focus-within .email-tip-pop {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     .wechat-qr-cap {
       font-size: 11.5px;
       color: var(--ink-muted);
@@ -771,12 +802,15 @@
         <a class="footer-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026033375号</a>
       </div>
       <div class="footer-actions">
-        <a href="mailto:980429263@qq.com" class="footer-icon-btn" id="kalanEmail" aria-label="发送邮件至 980429263@qq.com" title="980429263@qq.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2.5" />
-            <path d="M3.5 6.5L12 13l8.5-6.5" />
-          </svg>
-        </a>
+        <span class="wechat-trigger-wrap">
+          <button type="button" class="footer-icon-btn" id="kalanEmail" aria-label="复制邮箱 980429263@qq.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" />
+              <path d="M3.5 6.5L12 13l8.5-6.5" />
+            </svg>
+          </button>
+          <div class="email-tip-pop" role="tooltip">980429263@qq.com</div>
+        </span>
         <span class="wechat-trigger-wrap" id="wechatWrap">
           <button type="button" class="footer-icon-btn" id="wechatTrigger" aria-label="微信联系" aria-expanded="false" title="WeChat：CH_151008">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -907,14 +941,15 @@
         });
       }
 
-      /* Email: copy to clipboard AND allow native mailto: to open mail app */
+      /* Email: hover shows tooltip bubble, click directly copies address */
       const emailEl = document.getElementById('kalanEmail');
       if (emailEl) {
-        emailEl.addEventListener('click', () => {
+        emailEl.addEventListener('click', (e) => {
+          e.preventDefault();
           if (navigator.clipboard) {
             navigator.clipboard.writeText('980429263@qq.com').catch(() => {});
           }
-          showToast('已复制邮箱，正在调起邮件应用');
+          showToast('已复制邮箱 980429263@qq.com');
         });
       }
 
