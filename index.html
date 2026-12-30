@@ -32,7 +32,7 @@
       --ink-watermark: #e6e6e6;
       --line: #f0f0f0;
       --divider: #e0e0e0;
-      --accent: #16794b;
+      --accent: #a0c915;
       --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -1334,7 +1334,7 @@
           const bw = tw + 16, bh = 20;
           const bx = Math.round(x - bw * 0.5) + 0.5;
           const by = Math.round(y - bh * 0.5) + 0.5;
-          const rgb = isAccent ? '22, 121, 75' : '24, 26, 30';
+          const rgb = isAccent ? '160, 201, 21' : '24, 26, 30';
           const midY = Math.round((anchorY + y) * 0.5) + 0.5;
           const sx = Math.round(anchorX) + 0.5, sy = Math.round(anchorY) + 0.5;
           const ex = Math.round(x) + 0.5, ey = y < anchorY ? by + bh + 2 : by - 2;
@@ -1473,7 +1473,7 @@
 
           ctx.fillStyle = 'rgba(26, 26, 26, 0.095)';
           for (let i = 0; i < mainRects.length; i += 4) ctx.fillRect(mainRects[i], mainRects[i + 1], mainRects[i + 2], mainRects[i + 3]);
-          ctx.fillStyle = 'rgba(22, 121, 75, 0.135)';
+          ctx.fillStyle = 'rgba(160, 201, 21, 0.22)';
           for (let i = 0; i < accentRects.length; i += 4) ctx.fillRect(accentRects[i], accentRects[i + 1], accentRects[i + 2], accentRects[i + 3]);
 
           if (!isCompact) {
