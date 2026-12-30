@@ -52,26 +52,26 @@ export const PORTFOLIO_DATA = {
       client: { zh: '拾光公园', en: 'Shiguang Park' },
       role: { zh: '产品体验与品牌视觉主导', en: 'Product UX & Brand Visual Lead' },
       deliverables: {
-        zh: ['品牌视觉系统', '核心主域 UI（探索 · 热爱 · 课程 · 我的）', '高质感适老体验规范', '色彩与组件体系'],
-        en: ['Brand Visual System', 'Core App UI (Explore · Love · Courses · Me)', 'Refined Accessible UX System', 'Color & Component System'],
+        zh: ['UI视觉系统'],
+        en: ['UI Visual System'],
       },
       metrics: [],
       narrative: {
         overview: {
-          zh: '在拾光公园的产品设计中，我们有意识地聚焦在一件事上：不是让 55–70 岁的新中老年用户更快地消磨时间，而是让每一份热爱都被稳妥地留存。它不是用强刺激抢占注意力的工具，而是一座安静、可信赖、充满生命力的线上品质公园——用年轻人同等的一线审美与克制的信息效率，陪伴他们从容拾起每一段好时光。',
-          en: 'Shiguang Park focuses on one quiet principle: not helping adults aged 55–70 kill time faster, but preserving every genuine passion with dignity—combining flagship-grade aesthetics with calm, clear information efficiency.',
+          zh: '在产品设计中，我们有意识地聚焦在一件事上：不是让 55–70 岁的新中老年用户更快地消磨时间，而是让每一份热爱都被稳妥地留存。',
+          en: 'In product design, we consciously focused on one thing: not making adults aged 55–70 pass time faster, but ensuring every passion is thoughtfully preserved.',
         },
         challenge: {
           zh: '传统银发产品常陷入“廉价大红大字 + 强刺激干扰”的刻板印象，既低估了新中老年用户的审美期待，也在冗余层级中增加了阅读与操作负担。',
           en: 'Conventional senior apps often rely on noisy visual clutter and patronizing styling, underestimating users’ aesthetic expectations while adding unnecessary cognitive load.',
         },
         approach: {
-          zh: '建立「静谧无界 #000000 + 生机活力 #3EE09B + 澄澈温度 #FFFFFF + 克制秩序 #E4E4E4」的克制色板与一线视觉语言；围绕探索、热爱、系列课播放、学习报告、每日日签与个人中心，覆盖电子琴、行书书法、茶道养生、阳台月季、写意国画与慢旅行等高频兴趣场景。',
-          en: 'Crafted a restrained palette (#000000, #3EE09B, #FFFFFF, #E4E4E4) and flagship visual system across Explore, Passion, Course Player, Study Report, Daily Card, and Profile—spanning piano, calligraphy, tea culture, gardening, painting, and slow travel.',
+          zh: '它不是用强刺激抢占注意力的工具，而是一座安静、可信赖、充满生命力的线上品质公园—用年轻人同等的一线审美与克制的信息效率，陪伴他们从容拾起每一段好时光。',
+          en: 'Rather than a tool competing for attention through high-stimulation noise, it is a calm, trustworthy, vibrant online park—crafted with flagship-grade aesthetics and restrained information efficiency.',
         },
         outcome: {
-          zh: '完成从品牌标识、色彩与组件规范到核心全链路页面的完整设计体系构建，树立高质感、有温度的新中老年品质生活体验标杆。',
-          en: 'Delivered an end-to-end brand and product design system spanning identity, tokens, and core user journeys—setting a calm, refined benchmark for lifestyle learning.',
+          zh: '从0到千万用户，成为中老年品质生活体验标杆产品',
+          en: 'Scaled from 0 to 10M+ users, becoming a benchmark lifestyle experience for mature adults.',
         },
       },
       media: [

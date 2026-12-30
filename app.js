@@ -1,4 +1,4 @@
-import { PORTFOLIO_DATA } from './data/portfolio.js?v=121';
+import { PORTFOLIO_DATA } from './data/portfolio.js?v=122';
 import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=120';
 
 const UI = {
