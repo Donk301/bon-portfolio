@@ -1,4 +1,4 @@
-import { PORTFOLIO_DATA } from './data/portfolio.js?v=120';
+import { PORTFOLIO_DATA } from './data/portfolio.js?v=121';
 import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=120';
 
 const UI = {
@@ -1949,7 +1949,7 @@ function openModal(id, pushHistory = true) {
   const CASE_WORK_SEQUENCE = [
     { id: 'hongsong-ai-design-system', label: '红松 Design Skill' },
     { id: 'hongsong-ad-design', label: '节气广告 Agent', href: './hongsong-ad-design.html' },
-    { id: 'hongsong-xuetang', label: '红松学堂 APP' },
+    { id: 'hongsong-xuetang', label: '拾光公园 APP' },
     { id: 'hongsong-campaigns', label: '红松品牌视觉' },
     { id: 'blade-of-blood', label: 'Blade of Blood' },
   ];
