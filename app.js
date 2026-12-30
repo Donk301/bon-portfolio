@@ -2719,6 +2719,10 @@ export const NavIcons = [
 
 function closeModal(fromPopState = false) {
   if (!activeProjectId) return;
+  if (!fromPopState && window.location.search.includes('from=v2')) {
+    window.location.href = './index.html#works';
+    return;
+  }
   activeProjectId = null;
   // Interactive wiring for Soiawork-style Hongsong AI Design System chapters
   $$('[data-soia-bento]').forEach((el) => {
