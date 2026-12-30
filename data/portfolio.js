@@ -77,9 +77,7 @@ export const PORTFOLIO_DATA = {
         },
       },
       media: [
-        { type: 'stage', stage: 'honk-app-showcase' },
-        { type: 'placeholder', tone: '#EAE6DF', ink: '#1A1918', label: { zh: '01 · 产品体验策略与用户洞察（待补充真实方案）', en: '01 · UX Strategy & Insights' } },
-        { type: 'placeholder', tone: '#E3E5E8', ink: '#17181A', label: { zh: '02 · 核心主域 UI 与适老化规范（待补充真实界面）', en: '02 · Core App UI & System' } },
+        { src: 'assets/hongsong-xuetang/shiguang-park-master-1920.png' },
       ],
     },
     {
