@@ -44,7 +44,7 @@ export const PORTFOLIO_DATA = {
         zh: '面向 55–70 岁新中老年的高质感品质生活与兴趣学习 App，从容一点，让热爱慢慢拾起。',
         en: 'A refined lifestyle and interest-learning app for adults aged 55–70—calm, trustworthy, and crafted with flagship aesthetic standards.',
       },
-      cover: 'assets/covers/cover-02-hongsong-app.png?v=2',
+      cover: 'assets/hongsong-xuetang/shiguang-park-cover-1920.png',
       banner: 'assets/hongsong-xuetang/shiguang-park-objectives-1920.png',
       bannerNatural: true,
       placeholderTone: '#F2F3F4',
