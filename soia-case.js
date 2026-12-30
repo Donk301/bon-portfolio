@@ -4,7 +4,7 @@
  * ============================================================================
  */
 
-export function renderHongsongSoiaCase(relatedHtml, topLabel, relatedLabel) {
+export function renderHongsongSoiaCase(footerHtml) {
   const frameWrapStyle =
     'border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #f5f5f7; box-shadow: 0 24px 60px -28px rgba(22,22,24,0.18);';
   const iframeStyle =
@@ -1087,13 +1087,7 @@ export function renderHongsongSoiaCase(relatedHtml, topLabel, relatedLabel) {
       </section>
     </div>
 
-    <div class="udl-related">
-      <div class="udl-related-head">
-        <span>${relatedLabel}</span>
-        <button type="button" class="udl-more-btn" id="udlScrollTopBtn" style="margin-top:0">${topLabel}</button>
-      </div>
-      <div class="udl-related-grid">${relatedHtml}</div>
-    </div>
+    ${footerHtml || ''}
   `;
 }
 

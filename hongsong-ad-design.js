@@ -812,4 +812,11 @@
       pendingText.forEach((el) => textObs.observe(el));
     }
   })();
+
+  const caseScrollTopBtn = document.getElementById("caseScrollTopBtn");
+  if (caseScrollTopBtn) {
+    caseScrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 })();

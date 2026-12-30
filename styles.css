@@ -7912,3 +7912,68 @@ html.v2-case-mode .udl-modal {
   transition: opacity 0.22s ease;
   transform: none;
 }
+
+/* Unified Minimal Case Study Bottom Action Bar */
+.case-bottom-bar {
+  margin-top: clamp(48px, 6vw, 72px);
+  padding: 36px var(--gutter-x) 168px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.case-bottom-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.case-bottom-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 2px;
+  background: transparent;
+  border: none;
+  color: #6b6b6b;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-bottom-action:hover {
+  color: #111111;
+}
+
+.case-bottom-arrow {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-bottom-action:hover .arrow-up {
+  transform: translateY(-2px);
+}
+
+.case-bottom-action:hover .arrow-right {
+  transform: translateX(3px);
+}
+
+.case-bottom-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .case-bottom-bar {
+    padding: 28px var(--gutter-x) 112px;
+  }
+}

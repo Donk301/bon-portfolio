@@ -1946,23 +1946,41 @@ function openModal(id, pushHistory = true) {
   const mainTitle = titleParts[0] || fullTitle;
   const subTitle = titleParts[1] || `${loc(p.categoryLabel)} · ${p.year}`;
 
+  const CASE_WORK_SEQUENCE = [
+    { id: 'hongsong-ai-design-system', label: '红松 Design Skill' },
+    { id: 'hongsong-ad-design', label: '节气广告 Agent', href: './hongsong-ad-design.html' },
+    { id: 'hongsong-xuetang', label: '红松学堂 APP' },
+    { id: 'hongsong-campaigns', label: '红松品牌视觉' },
+    { id: 'blade-of-blood', label: 'Blade of Blood' },
+  ];
+  const seqIdx = CASE_WORK_SEQUENCE.findIndex((item) => item.id === id);
+  const nextWork = CASE_WORK_SEQUENCE[seqIdx === -1 ? 0 : (seqIdx + 1) % CASE_WORK_SEQUENCE.length];
+  const caseFooterHtml = `
+    <footer class="case-bottom-bar">
+      <div class="case-bottom-actions">
+        <button type="button" class="case-bottom-action" id="udlScrollTopBtn">
+          <span>返回顶部</span>
+          <span class="case-bottom-arrow arrow-up" aria-hidden="true">↑</span>
+        </button>
+        <span class="case-bottom-divider" aria-hidden="true"></span>
+        ${
+          nextWork.href
+            ? `<a class="case-bottom-action" id="udlNextWorkBtn" href="${nextWork.href}" title="下个作品：${nextWork.label}">
+                 <span>下个作品</span>
+                 <span class="case-bottom-arrow arrow-right" aria-hidden="true">→</span>
+               </a>`
+            : `<button type="button" class="case-bottom-action" id="udlNextWorkBtn" data-next-work="${nextWork.id}" title="下个作品：${nextWork.label}">
+                 <span>下个作品</span>
+                 <span class="case-bottom-arrow arrow-right" aria-hidden="true">→</span>
+               </button>`
+        }
+      </div>
+    </footer>
+  `;
+
   $('#modalMetaTop').textContent = loc(p.categoryLabel);
   if (p.caseLayout === 'editorial-soia') {
-    const relatedHtml = related
-      .map(
-        (r) => `
-          <article class="udl-card" data-jump="${r.id}" tabindex="0" role="button">
-            <div class="udl-frame">
-              ${renderWorkPlate(r, false)}
-            </div>
-            <div class="udl-caption">
-              <span class="udl-title">${loc(r.title)}</span>
-              <span class="udl-sub">${loc(r.categoryLabel)}</span>
-            </div>
-          </article>`
-      )
-      .join('');
-    $('#modalBody').innerHTML = renderHongsongSoiaCase(relatedHtml, t('modal.top'), t('modal.related'));
+    $('#modalBody').innerHTML = renderHongsongSoiaCase(caseFooterHtml);
     bindHongsongSoiaInteractions($('#modalBody'), $('#modalSheet'));
   } else {
     const impactText = p.metrics?.length
@@ -2178,28 +2196,7 @@ function openModal(id, pushHistory = true) {
         .join('')}
     </div>
 
-    <div class="udl-related">
-      <div class="udl-related-head">
-        <span>${t('modal.related')}</span>
-        <button type="button" class="udl-more-btn" id="udlScrollTopBtn" style="margin-top:0">${t('modal.top')}</button>
-      </div>
-      <div class="udl-related-grid">
-        ${related
-          .map(
-            (r) => `
-          <article class="udl-card" data-jump="${r.id}" tabindex="0" role="button">
-            <div class="udl-frame">
-              ${renderWorkPlate(r, false)}
-            </div>
-            <div class="udl-caption">
-              <span class="udl-title">${loc(r.title)}</span>
-              <span class="udl-sub">${loc(r.categoryLabel)}</span>
-            </div>
-          </article>`
-          )
-          .join('')}
-      </div>
-    </div>
+    ${caseFooterHtml}
   `;
   }
 
@@ -2288,9 +2285,20 @@ function openModal(id, pushHistory = true) {
     stepLoop();
   });
 
-  $('#udlScrollTopBtn').addEventListener('click', () => {
-    $('#modalSheet').scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  const scrollTopBtn = $('#udlScrollTopBtn');
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', () => {
+      $('#modalSheet').scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  const nextWorkBtn = $('#udlNextWorkBtn');
+  if (nextWorkBtn && nextWorkBtn.hasAttribute('data-next-work')) {
+    nextWorkBtn.addEventListener('click', () => {
+      openModal(nextWorkBtn.getAttribute('data-next-work'));
+      $('#modalSheet').scrollTop = 0;
+    });
+  }
 
   $$('[data-jump]').forEach((card) => {
     const jump = () => {

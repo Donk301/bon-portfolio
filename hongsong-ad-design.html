@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./hongsong-ad-design.css?v=16" />
+  <link rel="stylesheet" href="./hongsong-ad-design.css?v=17" />
 </head>
 <body>
   <!-- 0. Top Utility Bar -->
@@ -590,19 +590,24 @@
     </section>
   </main>
 
-  <footer class="container case-footer">
-    <a class="back-link" href="./index.html#works">← 返回项目总览</a>
-    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);opacity:0.75;">辽ICP备2026033375号</a>
-    <a class="next-project" href="./index.html#works">
-      <div class="next-project-label">下一个项目</div>
-      <div class="next-project-title">红松 Design Skill ↗</div>
-    </a>
+  <footer class="container case-footer case-bottom-bar">
+    <div class="case-bottom-actions">
+      <button type="button" class="case-bottom-action" id="caseScrollTopBtn">
+        <span>返回顶部</span>
+        <span class="case-bottom-arrow arrow-up" aria-hidden="true">↑</span>
+      </button>
+      <span class="case-bottom-divider" aria-hidden="true"></span>
+      <a class="case-bottom-action" href="./v1.html?from=v2#work/hongsong-xuetang" title="下个作品：红松学堂 APP">
+        <span>下个作品</span>
+        <span class="case-bottom-arrow arrow-right" aria-hidden="true">→</span>
+      </a>
+    </div>
   </footer>
 
   <div class="gradual-blur-overlay" aria-hidden="true">
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
 
-  <script src="./hongsong-ad-design.js?v=16"></script>
+  <script src="./hongsong-ad-design.js?v=17"></script>
 </body>
 </html>
