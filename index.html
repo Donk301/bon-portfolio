@@ -883,15 +883,14 @@
         });
       }
 
-      /* Email copy & WeChat QR popover (hover desktop + tap mobile) */
+      /* Email: copy to clipboard AND allow native mailto: to open mail app */
       const emailEl = document.getElementById('kalanEmail');
       if (emailEl) {
-        emailEl.addEventListener('click', (e) => {
+        emailEl.addEventListener('click', () => {
           if (navigator.clipboard) {
-            e.preventDefault();
             navigator.clipboard.writeText('980429263@qq.com').catch(() => {});
-            showToast('已复制邮箱 980429263@qq.com');
           }
+          showToast('已复制邮箱，正在调起邮件应用');
         });
       }
 
