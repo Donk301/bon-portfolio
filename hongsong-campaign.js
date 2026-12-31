@@ -1,7 +1,18 @@
 (() => {
-  // 1. Opening 4-Act Hero Motion Stage (1:1 首屏动画.mov)
-  const acts = Array.from(document.querySelectorAll('.reel-act'));
-  const actBtns = Array.from(document.querySelectorAll('[data-act-btn]'));
+  // 1. Opening 4-Act Autonomous Cinema Loop (1:1 首屏动画.mov — ZERO buttons, pure rAF continuous timeline)
+  //    0.0s .. 2.8s : Act 1 — Blueprint arcs & exact Hongsong 4-petal outline + 4 oval cutouts draw smoothly
+  //    2.6s .. 5.2s : Act 2 — 3D Red Lacquer Hongsong Logo inflates with spring overshoot & gentle breathing
+  //    5.0s .. 9.6s : Act 3 — 12-Material 3D Hongsong Logo Matrix glides continuously upward
+  //    9.3s .. 15.2s: Act 4 — Diagonal Cascade Campaign Poster Waterfall glides smoothly left -> seamless wrap!
+  const act0 = document.querySelector('[data-act="0"]');
+  const act1 = document.querySelector('[data-act="1"]');
+  const act2 = document.querySelector('[data-act="2"]');
+  const act3 = document.querySelector('[data-act="3"]');
+  const bpArcs = Array.from(document.querySelectorAll('.bp-arc'));
+  const bpPath = document.querySelector('.bp-logo-path');
+  const bpCutouts = Array.from(document.querySelectorAll('.bp-cutout'));
+  const singleImg = document.getElementById('actSingleImg');
+  const matrixStrip = document.getElementById('matrixScrollStrip');
   const cascadeTrack = document.getElementById('cascadeTrack');
 
   const CASCADE_POSTERS = [
@@ -18,43 +29,76 @@
     const doubled = [...CASCADE_POSTERS, ...CASCADE_POSTERS];
     cascadeTrack.innerHTML = doubled
       .map((src, i) => {
-        const stepY = ((i % 7) - 3) * 26;
+        const stepY = ((i % 7) - 3) * 24;
         return `<div class="cascade-card" style="--step-y:${stepY}px"><img src="${src}" alt="红松盛典海报" loading="eager" /></div>`;
       })
       .join('');
   }
 
-  const ACT_DURATIONS = [2800, 2200, 3200, 5200];
-  let currentAct = 0;
-  let actTimer = null;
-  let cascadeOffset = 0;
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+  const easeOutBack = (t) => {
+    const x = clamp01(t);
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  };
 
-  function setAct(idx) {
-    currentAct = idx % acts.length;
-    acts.forEach((el, i) => el.classList.toggle('is-active', i === currentAct));
-    actBtns.forEach((b, i) => b.classList.toggle('is-active', i === currentAct));
-    if (actTimer) clearTimeout(actTimer);
-    actTimer = setTimeout(() => setAct(currentAct + 1), ACT_DURATIONS[currentAct]);
-  }
+  const CYCLE_MS = 15200;
+  let reelStart = null;
 
-  actBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setAct(Number(btn.dataset.actBtn)));
-  });
-  setAct(0);
+  function tickHeroReel(now) {
+    if (reelStart === null) reelStart = now;
+    const t = (now - reelStart) % CYCLE_MS;
 
-  let lastTs = performance.now();
-  function tickCascade(now) {
-    const dt = Math.min(50, now - lastTs);
-    lastTs = now;
-    if (cascadeTrack && currentAct === 3) {
-      cascadeOffset += (dt * 68) / 1000;
-      const half = cascadeTrack.scrollWidth / 2;
-      if (half > 0 && cascadeOffset >= half) cascadeOffset -= half;
-      cascadeTrack.style.transform = `translate3d(${-cascadeOffset}px, 0, 0)`;
+    // Act 1: 0 .. 2800ms
+    const a1In = clamp01(t / 350);
+    const a1Out = t > 2400 ? 1 - clamp01((t - 2400) / 450) : 1;
+    const a1Op = t < 2900 ? a1In * a1Out : 0;
+    if (act0) act0.style.opacity = a1Op.toFixed(3);
+    const drawArc = easeOutCubic(t / 1300);
+    const drawPath = easeOutCubic((t - 250) / 1500);
+    const drawCut = easeOutCubic((t - 900) / 1100);
+    bpArcs.forEach((el) => { el.style.strokeDashoffset = (560 * (1 - drawArc)).toFixed(1); });
+    if (bpPath) bpPath.style.strokeDashoffset = (1200 * (1 - drawPath)).toFixed(1);
+    bpCutouts.forEach((el) => { el.style.strokeDashoffset = (220 * (1 - drawCut)).toFixed(1); });
+
+    // Act 2: 2500 .. 5200ms
+    const a2In = clamp01((t - 2500) / 450);
+    const a2Out = t > 4750 ? 1 - clamp01((t - 4750) / 450) : 1;
+    const a2Op = t >= 2500 && t <= 5300 ? a2In * a2Out : 0;
+    if (act1) act1.style.opacity = a2Op.toFixed(3);
+    if (singleImg && a2Op > 0) {
+      const pop = easeOutBack((t - 2500) / 750);
+      const breathe = 1 + Math.sin(((t - 2500) / 1000) * 2.4) * 0.025;
+      singleImg.style.transform = `scale(${(0.55 + 0.45 * pop) * breathe})`;
     }
-    requestAnimationFrame(tickCascade);
+
+    // Act 3: 4950 .. 9600ms (continuous upward drift of 12-material logo matrix)
+    const a3In = clamp01((t - 4950) / 500);
+    const a3Out = t > 9100 ? 1 - clamp01((t - 9100) / 500) : 1;
+    const a3Op = t >= 4950 && t <= 9650 ? a3In * a3Out : 0;
+    if (act2) act2.style.opacity = a3Op.toFixed(3);
+    if (matrixStrip && a3Op > 0) {
+      const p3 = clamp01((t - 4950) / 4650);
+      const singleH = matrixStrip.firstElementChild ? matrixStrip.firstElementChild.offsetHeight : 420;
+      matrixStrip.style.transform = `translate3d(0, ${(-p3 * singleH * 0.72).toFixed(1)}px, 0)`;
+    }
+
+    // Act 4: 9300 .. 15200ms (diagonal cascade poster waterfall sliding smoothly left)
+    const a4In = clamp01((t - 9300) / 550);
+    const a4Out = t > 14650 ? 1 - clamp01((t - 14650) / 550) : 1;
+    const a4Op = t >= 9300 ? a4In * a4Out : 0;
+    if (act3) act3.style.opacity = a4Op.toFixed(3);
+    if (cascadeTrack && a4Op > 0) {
+      const p4 = clamp01((t - 9300) / 5900);
+      const halfW = cascadeTrack.scrollWidth / 2 || 1200;
+      cascadeTrack.style.transform = `translate3d(${(-p4 * halfW * 0.75).toFixed(1)}px, 0, 0)`;
+    }
+
+    requestAnimationFrame(tickHeroReel);
   }
-  requestAnimationFrame(tickCascade);
+  requestAnimationFrame(tickHeroReel);
 
   // 2. Intro "更多+" Toggle
   const moreBtn = document.querySelector('[data-udl-more]');

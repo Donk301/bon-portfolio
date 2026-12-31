@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./hongsong-campaign.css?v=1" />
+  <link rel="stylesheet" href="./hongsong-campaign.css?v=2" />
 </head>
 <body>
   <!-- 0. Top Utility Bar -->
@@ -18,46 +18,49 @@
   </header>
 
   <main id="top">
-    <!-- 1. Opening 4-Act Hero Motion Stage (1:1 首屏动画.mov) -->
-    <section class="container hero-reel-wrap" aria-label="红松品牌符号与活动视觉四幕演绎">
+    <!-- 1. Opening 4-Act Autonomous Hero Motion Stage (1:1 首屏动画.mov — ZERO buttons, continuous loop) -->
+    <section class="container hero-reel-wrap" aria-label="红松品牌符号与活动视觉自动循环演绎">
       <div class="hero-reel-stage" id="heroReelStage">
-        <!-- Act 1: Architectural Blueprint Grid Drawing Hongsong 4-Petal Logo -->
-        <div class="reel-act act-blueprint is-active" data-act="0">
+        <!-- Act 1: Architectural Blueprint Grid Drawing Exact Hongsong 4-Petal Logo + 4 Oval Cutouts -->
+        <div class="reel-act act-blueprint" data-act="0">
           <svg viewBox="0 0 760 440" aria-hidden="true">
-            <line class="bp-grid-line" x1="80" y1="80" x2="680" y2="80" />
-            <line class="bp-grid-line" x1="80" y1="220" x2="680" y2="220" />
-            <line class="bp-grid-line" x1="80" y1="360" x2="680" y2="360" />
-            <line class="bp-grid-line" x1="180" y1="40" x2="180" y2="400" />
-            <line class="bp-grid-line" x1="380" y1="40" x2="380" y2="400" />
-            <line class="bp-grid-line" x1="580" y1="40" x2="580" y2="400" />
-            <circle class="bp-arc" cx="250" cy="260" r="88" />
-            <circle class="bp-arc" cx="332" cy="185" r="92" />
-            <circle class="bp-arc" cx="428" cy="185" r="92" />
-            <circle class="bp-arc" cx="510" cy="260" r="88" />
-            <path class="bp-logo-path" d="M210 310 C175 270 198 205 248 212 C238 152 308 110 356 156 C370 132 390 132 404 156 C452 110 522 152 512 212 C562 205 585 270 550 310 C516 348 456 324 432 296 C402 276 358 276 328 296 C304 324 244 348 210 310 Z" />
+            <line class="bp-grid-line" x1="70" y1="88" x2="690" y2="88" />
+            <line class="bp-grid-line" x1="70" y1="154" x2="690" y2="154" />
+            <line class="bp-grid-line" x1="70" y1="220" x2="690" y2="220" />
+            <line class="bp-grid-line" x1="70" y1="286" x2="690" y2="286" />
+            <line class="bp-grid-line" x1="70" y1="352" x2="690" y2="352" />
+            <line class="bp-grid-line" x1="170" y1="34" x2="170" y2="406" />
+            <line class="bp-grid-line" x1="380" y1="34" x2="380" y2="406" />
+            <line class="bp-grid-line" x1="590" y1="34" x2="590" y2="406" />
+            <line class="bp-grid-line" x1="210" y1="34" x2="550" y2="406" />
+            <circle class="bp-arc" cx="242" cy="264" r="82" />
+            <circle class="bp-arc" cx="328" cy="182" r="88" />
+            <circle class="bp-arc" cx="432" cy="182" r="88" />
+            <circle class="bp-arc" cx="518" cy="264" r="82" />
+            <path class="bp-logo-path" d="M214 316 C174 274 198 206 250 214 C242 150 310 108 358 154 C370 132 390 132 402 154 C450 108 518 150 510 214 C562 206 586 274 546 316 C512 352 454 326 430 298 C402 276 358 276 330 298 C306 326 248 352 214 316 Z" />
+            <ellipse class="bp-cutout" cx="252" cy="272" rx="16" ry="34" transform="rotate(-38 252 272)" />
+            <ellipse class="bp-cutout" cx="332" cy="204" rx="16" ry="38" transform="rotate(-14 332 204)" />
+            <ellipse class="bp-cutout" cx="428" cy="204" rx="16" ry="38" transform="rotate(14 428 204)" />
+            <ellipse class="bp-cutout" cx="508" cy="272" rx="16" ry="34" transform="rotate(38 508 272)" />
           </svg>
         </div>
 
         <!-- Act 2: Single Inflated 3D Lacquer Hongsong Logo -->
         <div class="reel-act act-single-3d" data-act="1">
-          <img src="./assets/hongsong-campaign/hero-logo-single-3d.jpg" alt="红松立体漆器品牌符号" />
+          <img id="actSingleImg" src="./assets/hongsong-campaign/hero-logo-single-3d.jpg" alt="红松立体漆器品牌符号" />
         </div>
 
-        <!-- Act 3: 12-Material 3D Hongsong Logo Matrix -->
+        <!-- Act 3: 12-Material 3D Hongsong Logo Matrix (Continuous Vertical Gallery Drift) -->
         <div class="reel-act act-matrix" data-act="2">
-          <img src="./assets/hongsong-campaign/hero-logo-matrix-12.jpg" alt="红松品牌符号十二种物理材质矩阵" />
+          <div class="matrix-scroll-strip" id="matrixScrollStrip">
+            <img src="./assets/hongsong-campaign/hero-logo-matrix-12.jpg" alt="红松品牌符号十二种物理材质矩阵" />
+            <img src="./assets/hongsong-campaign/hero-logo-matrix-12.jpg" alt="" aria-hidden="true" />
+          </div>
         </div>
 
-        <!-- Act 4: Diagonal Cascade Campaign Poster Waterfall -->
+        <!-- Act 4: Diagonal Cascade Campaign Poster Waterfall (1:1 首屏动画.mov finale) -->
         <div class="reel-act act-cascade" data-act="3">
           <div class="cascade-track" id="cascadeTrack"></div>
-        </div>
-
-        <div class="reel-controls" role="group" aria-label="切换首屏动画阶段">
-          <button type="button" class="reel-dot is-active" data-act-btn="0">01 规范线框</button>
-          <button type="button" class="reel-dot" data-act-btn="1">02 立体符号</button>
-          <button type="button" class="reel-dot" data-act-btn="2">03 十二材质</button>
-          <button type="button" class="reel-dot" data-act-btn="3">04 盛典全景</button>
         </div>
       </div>
     </section>
@@ -315,6 +318,6 @@
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
 
-  <script src="./hongsong-campaign.js?v=1"></script>
+  <script src="./hongsong-campaign.js?v=2"></script>
 </body>
 </html>
