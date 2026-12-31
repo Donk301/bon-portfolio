@@ -2,10 +2,10 @@
   // =========================================================================
   // 1. Opening 6-Phase Autonomous Cinema Loop (True 1:1 首屏动画.mov)
   //    - Phase 1 (0.00s .. 2.48s): Architectural CAD blueprint draws exact 1:1 Hongsong logo
-  //    - Phase 2 (2.15s .. 4.35s): Exact same-scale 3D glossy red logo appears & spins 360° in real 3D WebGL volume
-  //    - Phase 3 (4.35s .. 6.85s): Exact same-scale centered swaps across 7 luxury 3D materials
-  //    - Phase 4 (6.85s .. 9.25s): Shrinks to center -> 1 horizontal row of 3 -> expands to 3x3 materials
-  //    - Phase 5 (9.25s .. 13.00s): Expands to 4x4 -> scrolls upward revealing more material rows -> shrinks & disappears
+  //    - Phase 2 (2.16s .. 4.35s): Exact same-scale C4D glossy red logo appears & spins 360° smoothly
+  //    - Phase 3 (4.35s .. 6.85s): Exact same-scale centered swaps across 7 pixel-locked 524x294 C4D materials
+  //    - Phase 4 (6.85s .. 9.35s): Shrinks smoothly to center -> 1 horizontal row of 3 -> expands to 3x3
+  //    - Phase 5 (9.35s .. 13.00s): Expands to 4x4 -> scrolls upward revealing more material rows -> shrinks & disappears
   //    - Phase 6 (12.30s .. 22.40s): Simultaneously, uniform-size 3:4 posters appear (3 together first,
   //                                  then step out one by one along a fixed diagonal angle) -> seamless loop
   // =========================================================================
@@ -18,13 +18,11 @@
   const soloStage = document.getElementById('reelSoloStage');
   const soloCard = document.getElementById('reelSoloCard');
   const soloImg = document.getElementById('reelSoloImg');
-  const soloGlCanvas = document.getElementById('reelSoloGl');
   const gridStage = document.getElementById('reelGridStage');
   const posterStage = document.getElementById('reelPosterStage');
   const posterViewport = document.getElementById('reelPosterViewport');
   const blurOverlay = document.querySelector('.gradual-blur-overlay');
 
-  // Toggle bottom progressive blur only after user scrolls past the opening hero stage
   function syncScrollBlur() {
     if (!blurOverlay) return;
     blurOverlay.classList.toggle('is-visible', window.scrollY > 80);
@@ -47,399 +45,24 @@
     });
   }
 
-  // Preload all 20 normalized pure-white 800x600 3D material logos
+  // Preload all 20 pixel-locked 524x294 pure-white C4D material logos
   const MAT_URLS = Array.from({ length: 20 }, (_, i) =>
-    `./assets/hongsong-campaign/logos/mat-${String(i).padStart(2, '0')}.jpg?v=5`
+    `./assets/hongsong-campaign/logos/mat-${String(i).padStart(2, '0')}.jpg?v=8`
   );
   MAT_URLS.forEach((u) => { const im = new Image(); im.src = u; });
   if (soloImg) soloImg.src = MAT_URLS[9];
 
-  // -------------------------------------------------------------------------
-  // Real-Time Volumetric WebGL 3D Glossy Red Hongsong Sculpture (Phase 2 Spin)
-  // Built directly from mat-09's exact 200x150 Euclidean distance heightfield
-  // so at 0° and 360° its silhouette is 100.0% pixel-identical to mat-09.jpg!
-  // -------------------------------------------------------------------------
-  function createVolumetricLogoRenderer(canvas, data) {
-    if (!canvas || !data) return null;
-    const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
-    if (!gl) return null;
+  // Phase 3 Equal-Scale Material Swap Sequence: every single image has identical 524x294 bounds centered at (400, 300)
+  // Lacquer Red -> Rose Gold -> Iridescent Glass -> Sugar Gummy -> Stitched Leather -> 24K Champagne Gold -> Sherpa Red
+  const SOLO_SWAP_SEQ = [9, 2, 1, 6, 10, 14, 0];
 
-    const gw = data.gw;
-    const gh = data.gh;
-    const bin = atob(data.heightB64);
-    let field = new Float32Array(gw * gh);
-    for (let i = 0; i < gw * gh; i++) {
-      field[i] = bin.charCodeAt(i) / 255.0;
-    }
-
-    // 3 passes of separable [1, 2, 1]/4 smoothing turn the 200x150 field into a C2-smooth spline field with zero grid jaggies!
-    const tmp = new Float32Array(gw * gh);
-    for (let pass = 0; pass < 3; pass++) {
-      for (let y = 0; y < gh; y++) {
-        const row = y * gw;
-        for (let x = 0; x < gw; x++) {
-          const xm = x > 0 ? x - 1 : 0;
-          const xp = x + 1 < gw ? x + 1 : gw - 1;
-          tmp[row + x] = 0.25 * field[row + xm] + 0.5 * field[row + x] + 0.25 * field[row + xp];
-        }
-      }
-      for (let y = 0; y < gh; y++) {
-        const ym = (y > 0 ? y - 1 : 0) * gw;
-        const yc = y * gw;
-        const yp = (y + 1 < gh ? y + 1 : gh - 1) * gw;
-        for (let x = 0; x < gw; x++) {
-          field[yc + x] = 0.25 * tmp[ym + x] + 0.5 * tmp[yc + x] + 0.25 * tmp[yp + x];
-        }
-      }
-    }
-
-    function bilerpField(fx, fy) {
-      const cx = Math.max(0, Math.min(gw - 1.001, fx));
-      const cy = Math.max(0, Math.min(gh - 1.001, fy));
-      const x0 = Math.floor(cx), y0 = Math.floor(cy);
-      const tx = cx - x0, ty = cy - y0;
-      const r0 = y0 * gw, r1 = (y0 + 1) * gw;
-      const v0 = field[r0 + x0] * (1 - tx) + field[r0 + x0 + 1] * tx;
-      const v1 = field[r1 + x0] * (1 - tx) + field[r1 + x0 + 1] * tx;
-      return v0 * (1 - ty) + v1 * ty;
-    }
-
-    const ISO = 0.16;
-    const Z_SCALE = 0.152;
-    const PIVOT_X = -0.026;
-
-    // Mark active quads (where at least 1 corner > ISO) and snap outside corners (< ISO) directly onto the smooth ISO contour!
-    const activeV = new Uint8Array(gw * gh);
-    for (let y = 0; y < gh - 1; y++) {
-      for (let x = 0; x < gw - 1; x++) {
-        const m = Math.max(
-          field[y * gw + x],
-          field[y * gw + x + 1],
-          field[(y + 1) * gw + x],
-          field[(y + 1) * gw + x + 1]
-        );
-        if (m > ISO) {
-          activeV[y * gw + x] = 1;
-          activeV[y * gw + x + 1] = 1;
-          activeV[(y + 1) * gw + x] = 1;
-          activeV[(y + 1) * gw + x + 1] = 1;
-        }
-      }
-    }
-
-    // Vertex layout: [x, y, z, nx, ny, nz] (6 floats — 100% opaque closed manifold, zero fragment discard!)
-    const verts = [];
-    const indices = [];
-    const vIndexFront = new Int32Array(gw * gh).fill(-1);
-    const vIndexBack = new Int32Array(gw * gh).fill(-1);
-
-    function effHeightAt(fx, fy) {
-      const v = bilerpField(fx, fy);
-      if (v <= ISO) return 0.0;
-      const u = Math.min(1.0, (v - ISO) / (0.94 - ISO));
-      // True plump circular-torus cross section: sqrt(2u - u^2)
-      return Math.sqrt(Math.max(0.0, 2.0 * u - u * u));
-    }
-
-    for (let y = 0; y < gh; y++) {
-      for (let x = 0; x < gw; x++) {
-        const k = y * gw + x;
-        if (!activeV[k]) continue;
-
-        let fx = x;
-        let fy = y;
-        let h = 0.0;
-
-        if (field[k] <= ISO) {
-          // Project exterior boundary vertex directly onto the smooth C2 iso-contour f(fx, fy) == ISO via 4 Newton steps!
-          for (let it = 0; it < 4; it++) {
-            const val = bilerpField(fx, fy);
-            const dfx = (bilerpField(fx + 0.35, fy) - bilerpField(fx - 0.35, fy)) / 0.7;
-            const dfy = (bilerpField(fx, fy + 0.35) - bilerpField(fx, fy - 0.35)) / 0.7;
-            const g2 = dfx * dfx + dfy * dfy;
-            if (g2 < 1e-6) break;
-            const step = Math.max(-0.9, Math.min(0.9, (ISO - val) / g2));
-            fx += step * dfx;
-            fy += step * dfy;
-          }
-          h = 0.0; // Exact equator where front (+z) and back (-z) meet seamlessly!
-        } else {
-          h = effHeightAt(fx, fy);
-        }
-
-        const px = ((fx + 0.5) / gw) * 2.0 - 1.0;
-        const py = 1.0 - ((fy + 0.5) / gh) * 2.0;
-        const z = h * Z_SCALE;
-
-        // Smooth analytic-grade surface normal in NDC space
-        const eps = 0.45;
-        const dxNdc = (2.0 * eps) / gw;
-        const dyNdc = (2.0 * eps) / gh;
-        // For boundary vertices (h == 0), normal lies purely in XY plane pointing outward (-grad field)!
-        let nx, ny, nz;
-        if (h <= 0.02) {
-          const gfx = bilerpField(fx + eps, fy) - bilerpField(fx - eps, fy);
-          const gfy = bilerpField(fx, fy - eps) - bilerpField(fx, fy + eps);
-          nx = -gfx;
-          ny = -gfy;
-          nz = h * 4.0;
-        } else {
-          const dhdx = ((effHeightAt(fx + eps, fy) - effHeightAt(fx - eps, fy)) * Z_SCALE) / dxNdc;
-          const dhdy = ((effHeightAt(fx, fy - eps) - effHeightAt(fx, fy + eps)) * Z_SCALE) / dyNdc;
-          nx = -dhdx;
-          ny = -dhdy;
-          nz = 1.0;
-        }
-        const len = Math.hypot(nx, ny, nz) || 1.0;
-        nx /= len; ny /= len; nz /= len;
-
-        vIndexFront[k] = verts.length / 6;
-        verts.push(px, py, z, nx, ny, nz);
-
-        vIndexBack[k] = verts.length / 6;
-        verts.push(px, py, -z, nx, ny, -nz);
-      }
-    }
-
-    for (let y = 0; y < gh - 1; y++) {
-      for (let x = 0; x < gw - 1; x++) {
-        const k00 = y * gw + x;
-        const k10 = k00 + 1;
-        const k01 = k00 + gw;
-        const k11 = k01 + 1;
-        const m00 = field[k00] > ISO, m10 = field[k10] > ISO, m01 = field[k01] > ISO, m11 = field[k11] > ISO;
-        if (!m00 && !m10 && !m01 && !m11) continue;
-
-        const f00 = vIndexFront[k00], f10 = vIndexFront[k10], f01 = vIndexFront[k01], f11 = vIndexFront[k11];
-        const b00 = vIndexBack[k00], b10 = vIndexBack[k10], b01 = vIndexBack[k01], b11 = vIndexBack[k11];
-
-        // Adaptive contour-aligned diagonal split (eliminates diagonal-bias stair ripples on +/-45° oval cutouts!)
-        const useMainDiag = Math.abs(field[k00] - field[k11]) < Math.abs(field[k01] - field[k10]);
-        if (useMainDiag) {
-          if (m00 || m01 || m11) {
-            indices.push(f00, f01, f11);
-            indices.push(b00, b11, b01);
-          }
-          if (m00 || m11 || m10) {
-            indices.push(f00, f11, f10);
-            indices.push(b00, b10, b11);
-          }
-        } else {
-          if (m00 || m01 || m10) {
-            indices.push(f00, f01, f10);
-            indices.push(b00, b10, b01);
-          }
-          if (m10 || m01 || m11) {
-            indices.push(f10, f01, f11);
-            indices.push(b10, b11, b01);
-          }
-        }
-      }
-    }
-
-    const vsSrc = `
-      attribute vec3 aPos;
-      attribute vec3 aNorm;
-      uniform float uAngle;
-      uniform float uPivotX;
-      uniform float uAspect;
-      varying vec3 vNorm;
-      varying vec3 vWorldPos;
-      void main() {
-        float c = cos(uAngle);
-        float s = sin(uAngle);
-        float lx = (aPos.x - uPivotX) * uAspect;
-        float lz = aPos.z * uAspect;
-        float rx = lx * c + lz * s;
-        float rz = -lx * s + lz * c;
-        float ry = aPos.y;
-
-        float spinAmt = sin(uAngle * 0.5);
-        spinAmt = spinAmt * spinAmt;
-        float camD = 3.8;
-        float pScale = mix(1.0, camD / (camD - rz), spinAmt);
-
-        float outX = (rx * pScale) / uAspect + uPivotX;
-        float outY = ry * pScale;
-
-        vec3 nPhys = normalize(vec3(aNorm.x / uAspect, aNorm.y, aNorm.z / uAspect));
-        vNorm = normalize(vec3(nPhys.x * c + nPhys.z * s, nPhys.y, -nPhys.x * s + nPhys.z * c));
-        vWorldPos = vec3(rx, ry, rz);
-        gl_Position = vec4(outX, outY, -rz * 0.25, 1.0);
-      }
-    `;
-
-    const fsSrc = `
-      precision mediump float;
-      varying vec3 vNorm;
-      varying vec3 vWorldPos;
-      void main() {
-        vec3 N = normalize(vNorm);
-        vec3 V = normalize(vec3(-vWorldPos.x * 0.16, -vWorldPos.y * 0.16, 1.0));
-
-        // Exact studio ruby-carmine lacquer palette calibrated to mat-09.jpg
-        vec3 deepCarmine = vec3(0.35, 0.020, 0.020);
-        vec3 midCarmine  = vec3(0.685, 0.062, 0.058);
-        vec3 litCarmine  = vec3(0.815, 0.105, 0.095);
-
-        vec3 L1 = normalize(vec3(-0.34, 0.64, 0.69));
-        vec3 L2 = normalize(vec3(0.52, 0.26, 0.81));
-        float diff1 = max(0.0, dot(N, L1));
-        float diff2 = max(0.0, dot(N, L2));
-        float floorBounce = smoothstep(-0.15, -0.92, N.y) * 0.24;
-
-        vec3 col = mix(deepCarmine, midCarmine, 0.30 + 0.70 * smoothstep(0.0, 0.85, diff1));
-        col = mix(col, litCarmine, diff1 * 0.45 + diff2 * 0.15);
-        col += vec3(0.75, 0.16, 0.14) * floorBounce;
-
-        // Crisp studio softbox clearcoat reflections
-        vec3 R = reflect(-V, N);
-        vec3 H1 = normalize(L1 + V);
-        vec3 H2 = normalize(vec3(0.42, 0.46, 0.78) + V);
-        float spec1 = pow(max(0.0, dot(N, H1)), 88.0);
-        float specBroad = pow(max(0.0, dot(N, H1)), 20.0);
-        float spec2 = pow(max(0.0, dot(N, H2)), 110.0);
-        float softbox = smoothstep(0.81, 0.92, dot(R, normalize(vec3(-0.30, 0.65, 0.70))));
-        float fresnel = pow(1.0 - max(0.0, dot(N, V)), 4.4);
-
-        col += vec3(1.0, 0.97, 0.96) * (spec1 * 0.56 + softbox * 0.48 + spec2 * 0.26);
-        col += vec3(0.92, 0.30, 0.28) * (specBroad * 0.16);
-        col = mix(col, vec3(0.92, 0.85, 0.85), fresnel * 0.24);
-
-        gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
-      }
-    `;
-
-    // Soft studio floor contact shadow right beneath the two bottom lobes (y = -0.475)
-    const shVs = `
-      attribute vec2 aQuad;
-      void main() {
-        gl_Position = vec4(aQuad, 0.9, 1.0);
-      }
-    `;
-    const shFs = `
-      precision mediump float;
-      uniform float uAngle;
-      uniform vec2 uRes;
-      void main() {
-        vec2 uv = (gl_FragCoord.xy / uRes) * 2.0 - 1.0;
-        float c = abs(cos(uAngle));
-        float span = mix(0.04, 0.36, c);
-        float dy = (uv.y + 0.475) / 0.052;
-        float dxL = (uv.x - (-0.026 - span)) / mix(0.14, 0.23, c);
-        float dxR = (uv.x - (-0.026 + span)) / mix(0.14, 0.23, c);
-        float dxC = (uv.x - (-0.026)) / mix(0.14, 0.40, c);
-        float sL = exp(-(dxL * dxL + dy * dy * 1.4));
-        float sR = exp(-(dxR * dxR + dy * dy * 1.4));
-        float sC = exp(-(dxC * dxC + (dy - 0.1) * (dy - 0.1) * 1.7)) * 0.45;
-        float alpha = clamp((sL + sR + sC) * 0.16, 0.0, 0.22);
-        gl_FragColor = vec4(0.08, 0.06, 0.06, alpha);
-      }
-    `;
-
-    function compile(type, src) {
-      const sh = gl.createShader(type);
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      return sh;
-    }
-    function link(vs, fs) {
-      const pr = gl.createProgram();
-      gl.attachShader(pr, compile(gl.VERTEX_SHADER, vs));
-      gl.attachShader(pr, compile(gl.FRAGMENT_SHADER, fs));
-      gl.linkProgram(pr);
-      return pr;
-    }
-
-    const prog = link(vsSrc, fsSrc);
-    const shProg = link(shVs, shFs);
-
-    const vbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
-
-    const extUint = gl.getExtension('OES_element_index_uint');
-    const ibo = gl.createBuffer();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-    const indexArray = extUint ? new Uint32Array(indices) : new Uint16Array(indices);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indexArray, gl.STATIC_DRAW);
-    const indexType = extUint ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
-
-    const quadVbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, quadVbo);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -0.72, 1, -0.72, -1, -0.32, 1, -0.32]), gl.STATIC_DRAW);
-
-    const locPos = gl.getAttribLocation(prog, 'aPos');
-    const locNorm = gl.getAttribLocation(prog, 'aNorm');
-    const uAngle = gl.getUniformLocation(prog, 'uAngle');
-    const uPivotX = gl.getUniformLocation(prog, 'uPivotX');
-    const uAspect = gl.getUniformLocation(prog, 'uAspect');
-
-    const locQuad = gl.getAttribLocation(shProg, 'aQuad');
-    const uShAngle = gl.getUniformLocation(shProg, 'uAngle');
-    const uShRes = gl.getUniformLocation(shProg, 'uRes');
-
-    return function renderAngle(deg) {
-      const rad = (deg * Math.PI) / 180.0;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(1, 1, 1, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-
-      // 1) Soft studio floor contact shadow (alpha blended)
-      gl.disable(gl.DEPTH_TEST);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      gl.useProgram(shProg);
-      gl.bindBuffer(gl.ARRAY_BUFFER, quadVbo);
-      gl.enableVertexAttribArray(locQuad);
-      gl.vertexAttribPointer(locQuad, 2, gl.FLOAT, false, 0, 0);
-      gl.uniform1f(uShAngle, rad);
-      gl.uniform2f(uShRes, canvas.width, canvas.height);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-      // 2) Opaque closed-manifold 3D glossy red sculpture (NO alpha blending -> ZERO depth halo + full hardware MSAA!)
-      gl.disable(gl.BLEND);
-      gl.enable(gl.DEPTH_TEST);
-      gl.depthFunc(gl.LESS);
-      gl.useProgram(prog);
-      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-      const stride = 6 * 4;
-      gl.enableVertexAttribArray(locPos);
-      gl.vertexAttribPointer(locPos, 3, gl.FLOAT, false, stride, 0);
-      gl.enableVertexAttribArray(locNorm);
-      gl.vertexAttribPointer(locNorm, 3, gl.FLOAT, false, stride, 12);
-
-      gl.uniform1f(uAngle, rad);
-      gl.uniform1f(uPivotX, PIVOT_X);
-      gl.uniform1f(uAspect, canvas.width / canvas.height);
-      gl.drawElements(gl.TRIANGLES, indexArray.length, indexType, 0);
-    };
-  }
-
-  const renderSolo3D = createVolumetricLogoRenderer(soloGlCanvas, logoData);
-
-  // Phase 3 Equal-Scale Material Swap Sequence (starts & stays dead-center at exact 1:1 scale, ends on mat-00 sherpa red!)
-  const SOLO_SWAP_SEQ = [9, 2, 1, 12, 3, 14, 0];
-
-  // Phase 4 & 5 Multi-Material Grid (6 rows x 4 cols = 24 slots using our 20 normalized pure-white materials!)
-  // Carefully ordered so:
-  //   - Row 1 cols 0..2 = [mat-04 Chocolate, mat-00 Sherpa Red, mat-05 Bamboo Leaf] (the exact 3-in-a-row trio of s_07.jpg!)
-  //   - Rows 0..2 cols 0..2 = the 3x3 expansion of s_08.jpg!
-  //   - Rows 0..3 cols 0..3 = the 4x4 expansion of s_09.jpg!
-  //   - Rows 4..5 cols 0..3 = fresh material rows scrolling in from below in s_11..s_13!
+  // Phase 4 & 5 Multi-Material Grid (6 rows x 4 cols = 24 slots using our 20 pixel-locked pure-white materials)
   const GRID_MAT_LAYOUT = [
-    // Row 0 (top of 3x3 + col 3)
     15,  1,  2,  3,
-    // Row 1 (THE MIDDLE ROW OF 3: Chocolate, Sherpa Red, Bamboo Leaf + col 3 Sugar Gummy)
      4,  0,  5,  6,
-    // Row 2 (bottom of 3x3 + col 3)
      8, 14,  9, 10,
-    // Row 3 (4th row completing initial 4x4)
     12, 13, 16, 11,
-    // Row 4 (scrolls up from below!)
      7, 17, 18, 19,
-    // Row 5 (scrolls up from below!)
      2, 12,  1,  9,
   ];
 
@@ -456,7 +79,7 @@
     });
   }
 
-  // Phase 6 Uniform-Size Campaign Posters (11 posters stepping cleanly along one fixed diagonal vector!)
+  // Phase 6 Uniform-Size Campaign Posters
   const CASCADE_POSTERS = [
     './assets/hongsong-campaign/corridor-01-vocal.jpg',
     './assets/hongsong-campaign/corridor-02-calligraphy.jpg',
@@ -497,6 +120,7 @@
   };
 
   const CYCLE_MS = 22400;
+  const HANDOFF_MS = 7370; // Exact instant when soloCard finishes shrinking to sc = 0.4592 == gridStage center mat-00!
   let reelStart = null;
   let lastSoloMat = 9;
   let manualSeekMs = null;
@@ -525,43 +149,37 @@
     }
 
     // -----------------------------------------------------------------------
-    // PHASE 2 (2160 .. 4350ms): Exact Same-Scale 3D Red Logo Appears & Spins 360° in 3D Volume
-    // PHASE 3 (4350 .. 6850ms): Exact Same-Scale Centered Multi-Material Swaps (7 Materials)
-    // PHASE 4A (6850 .. 7500ms): Shrinks smoothly in place to center of 3-in-a-row
+    // PHASE 2 (2160 .. 4350ms): Exact Same-Scale C4D Red Logo Appears & Spins 360°
+    // PHASE 3 (4350 .. 6850ms): Exact Same-Scale Centered Swaps Across 7 Materials (Zero Size Jump!)
+    // PHASE 4A (6850 .. 7370ms): Shrinks smoothly to exact center size of 3-in-a-row -> clean handoff at 7370ms
     // -----------------------------------------------------------------------
     const soloIn = clamp01((t - 2160) / 300);
-    const soloOut = t > 7280 ? 1 - clamp01((t - 7280) / 180) : 1;
-    const soloOp = t >= 2160 && t <= 7500 ? soloIn * soloOut : 0;
+    const soloOp = t >= 2160 && t < HANDOFF_MS ? soloIn : 0;
     if (soloStage) soloStage.style.opacity = soloOp.toFixed(3);
 
     if (soloCard && soloImg && soloOp > 0) {
       let matIdx = 9;
       let sc = 1.0;
-      let glWeight = 0.0;
-      let glDeg = 0.0;
+      let rotY = 0.0;
 
       if (t < 4350) {
-        // Equal-scale 3D glossy red sculpture rotating 360° seamlessly
         matIdx = 9;
         sc = 1.0;
-        if (renderSolo3D && t >= 2460 && t <= 4320) {
-          const spinIn = clamp01((t - 2460) / 140);
-          const spinOut = t > 4160 ? 1 - clamp01((t - 4160) / 160) : 1;
-          glWeight = spinIn * spinOut;
-          glDeg = easeInOutCubic((t - 2560) / 1580) * 360.0;
-          renderSolo3D(glDeg);
+        if (t >= 2560 && t <= 4160) {
+          rotY = easeInOutCubic((t - 2560) / 1600) * 360.0;
         }
       } else if (t < 6850) {
-        // Equal-scale, dead-center material swaps (zero scale change, zero flat-card tilt!)
         sc = 1.0;
+        rotY = 0.0;
         const local = t - 4350;
         const stepDur = 2500 / SOLO_SWAP_SEQ.length;
         const step = Math.min(SOLO_SWAP_SEQ.length - 1, Math.floor(local / stepDur));
         matIdx = SOLO_SWAP_SEQ[step];
       } else {
         // Shrinks smoothly from solo width (50% of canvas) down to 3-row center width (20.5% * 1.12 = 22.96% -> ratio 0.4592)
-        matIdx = 0; // Sherpa red center anchor
-        const sh = easeInOutCubic((t - 6850) / 520);
+        matIdx = 0;
+        rotY = 0.0;
+        const sh = easeInOutCubic((t - 6850) / (HANDOFF_MS - 6850));
         sc = lerp(1.0, 0.4592, sh);
       }
 
@@ -569,38 +187,31 @@
         lastSoloMat = matIdx;
         soloImg.src = MAT_URLS[matIdx];
       }
-      if (soloGlCanvas) {
-        soloGlCanvas.style.opacity = glWeight.toFixed(3);
-      }
-      soloImg.style.opacity = (1.0 - glWeight).toFixed(3);
-      soloCard.style.transform = `scale(${sc.toFixed(4)})`;
+      soloCard.style.transform = `rotateY(${rotY.toFixed(1)}deg) scale(${sc.toFixed(4)})`;
     }
 
     // -----------------------------------------------------------------------
-    // PHASE 4 (7150 .. 9250ms):
-    //   - 7150 .. 8150ms: Center stays + Left & Right pop out -> 1 Horizontal Row of 3 (s_07.jpg)
-    //   - 8150 .. 9250ms: Top row of 3 + Bottom row of 3 pop in -> 3x3 Matrix (s_08.jpg)
-    // PHASE 5 (9250 .. 13000ms):
-    //   - 9250 .. 10350ms: Shifts & expands to 4x4 Matrix (16 materials, s_09.jpg)
-    //   - 10450 .. 12250ms: Scrolls upward revealing Row 4 & Row 5 of new materials (s_11..s_13)
+    // PHASE 4 (7370 .. 9350ms):
+    //   - 7370 .. 8250ms: Center stays (zero-jump handoff!) + Left & Right pop out -> Row of 3 (s_07.jpg)
+    //   - 8250 .. 9350ms: Top row of 3 + Bottom row of 3 pop in -> 3x3 Matrix (s_08.jpg)
+    // PHASE 5 (9350 .. 13000ms):
+    //   - 9350 .. 10450ms: Shifts & expands to 4x4 Matrix (16 materials, s_09.jpg)
+    //   - 10500 .. 12250ms: Scrolls upward revealing Row 4 & Row 5 of new materials (s_11..s_13)
     //   - 12250 .. 13000ms: All visible material logos shrink down & disappear simultaneously with Posters!
     // -----------------------------------------------------------------------
-    const gridActive = t >= 7150 && t <= 13050;
+    const gridActive = t >= HANDOFF_MS && t <= 13050;
     if (gridStage) gridStage.style.opacity = gridActive ? '1' : '0';
 
     if (gridActive) {
-      const pTrioSide = easeOutBack((t - 7180) / 480);
-      const pTo4x4 = easeInOutCubic((t - 9250) / 760);
-      const pScrollRows = easeInOutCubic((t - 10450) / 1650); // Scrolls up by 2 full rows!
+      const pTrioSide = easeOutBack((t - HANDOFF_MS) / 480);
+      const pTo4x4 = easeInOutCubic((t - 9350) / 760);
+      const pScrollRows = easeInOutCubic((t - 10500) / 1650);
       const pShrinkOut = t > 12250 ? easeInOutCubic((t - 12250) / 680) : 0;
 
-      // 3x3 spacing (cols 0..2 centered around col 1; rows 0..2 centered around row 1)
       const spanX3 = cW * 0.255;
       const spanY3 = cH * 0.285;
-      // 4x4 spacing (cols 0..3 centered around 1.5; rows 0..3 centered around 1.5)
       const spanX4 = cW * 0.205;
       const spanY4 = cH * 0.228;
-
       const scrollOffsetPx = -pScrollRows * (2.0 * spanY4);
 
       matNodes.forEach(({ el, col, row }) => {
@@ -616,37 +227,32 @@
 
         const x = lerp(x3, x4, pTo4x4);
         const y = lerp(y3, y4, pTo4x4);
-        let baseSc = lerp(1.12, 0.90, pTo4x4);
+        const baseSc = lerp(1.12, 0.90, pTo4x4);
         let pop = 0;
         let op = 0;
 
         if (isMiddleTrio) {
           if (col === 1) {
-            // Center Sherpa Red takes over seamlessly from soloCard at t=7280ms
+            // Exact 1:1 zero-jump handoff from soloCard at t === HANDOFF_MS!
             pop = 1.0;
-            op = clamp01((t - 7240) / 140);
+            op = 1.0;
           } else {
-            // Left (Chocolate) & Right (Bamboo) slide/pop out from center slightly to form the row of 3
             pop = pTrioSide;
-            op = clamp01((t - 7180) / 240);
+            op = clamp01((t - HANDOFF_MS) / 220);
           }
         } else if (is3x3Ring) {
-          // Top row of 3 & Bottom row of 3 appear around the middle row (s_08.jpg)
-          const delay = 8150 + col * 75 + (row === 0 ? 0 : 90);
+          const delay = 8250 + col * 75 + (row === 0 ? 0 : 90);
           pop = easeOutBack((t - delay) / 440);
           op = clamp01((t - delay) / 220);
         } else if (is4x4Edge) {
-          // 4th column & 4th row appear as 3x3 shifts to 4x4 (s_09.jpg)
-          const delay = 9420 + row * 70 + col * 55;
+          const delay = 9500 + row * 70 + col * 55;
           pop = easeOutBack((t - delay) / 440);
           op = clamp01((t - delay) / 240);
         } else if (isScrollExtra) {
-          // Rows 4 & 5 scroll smoothly into view from below during 10.45s .. 12.1s (s_11..s_13)
           pop = 1.0;
-          op = t >= 10350 ? 1.0 : 0.0;
+          op = t >= 10400 ? 1.0 : 0.0;
         }
 
-        // Simultaneous shrink & disappear (scale -> 0.05, opacity -> 0) right as posters appear!
         const finalSc = Math.max(0.01, baseSc * pop * (1.0 - pShrinkOut * 0.92));
         const finalOp = clamp01(op * (1.0 - pShrinkOut));
 
@@ -657,10 +263,8 @@
 
     // -----------------------------------------------------------------------
     // PHASE 6 (12300 .. 22400ms): Uniform-Size Campaign Posters!
-    //   - 100% IDENTICAL dimensions on every poster at every instant (scale === 1 always!)
     //   - 12300ms (simultaneous with material logos shrinking out): FIRST 3 POSTERS appear TOGETHER!
-    //   - 13400ms .. 21200ms: Posters 4..11 step out ONE BY ONE along the EXACT SAME fixed diagonal
-    //     vector (stepX, stepY), while the diagonal train glides smoothly up-left inside posterViewport!
+    //   - 13450ms .. 21200ms: Posters 4..11 step out ONE BY ONE along fixed diagonal vector (stepX, stepY)
     // -----------------------------------------------------------------------
     const p6Active = t >= 12280;
     if (posterStage) posterStage.style.opacity = p6Active ? '1' : '0';
@@ -669,25 +273,19 @@
       const vpW = posterViewport.clientWidth || cW * 0.93;
       const vpH = posterViewport.clientHeight || cH;
 
-      // Fixed diagonal step vector (6 simultaneous cards fit cleanly from top-left to bottom-right with zero clipping!)
       const stepX = vpW * 0.126;
       const stepY = vpH * 0.068;
       const startX = vpW * 0.045;
       const startY = vpH * 0.065;
 
-      // Initial 3 posters start centered nicely (shifted +1.15 diagonal slots down-right),
-      // then as posters 4, 5, 6..11 step out one by one every 760ms, camera glides along the exact same diagonal!
       const STEP_MS = 760;
       const FIRST_SINGLE_MS = 13450;
 
-      // Compute smooth diagonal camera shift (in slot units along (-stepX, -stepY))
-      let slotShift = -1.15; // slots 0,1,2 sit at 1.15, 2.15, 3.15 (dead-center of canvas!)
+      let slotShift = -1.15;
       if (t > FIRST_SINGLE_MS) {
-        // Steps 3, 4, 5 bring slotShift smoothly from -1.15 -> 0.0 (filling 6-card diagonal 0..5 across canvas, like s_18.jpg)
         const fillT = easeInOutCubic((t - FIRST_SINGLE_MS) / (STEP_MS * 2.6));
         slotShift = lerp(-1.15, 0.0, fillT);
 
-        // Steps 6..10 advance slotShift by +1.0 per step so new cards step in at bottom-right while train glides up-left (s_19..s_23)
         for (let k = 6; k < CASCADE_POSTERS.length; k++) {
           const trig = FIRST_SINGLE_MS + (k - 3) * STEP_MS;
           if (t > trig) {
@@ -699,13 +297,10 @@
       const p6EndOut = t > 21550 ? 1 - clamp01((t - 21550) / 720) : 1;
 
       posterNodes.forEach(({ el, idx }) => {
-        // First 3 appear SIMULTANEOUSLY at 12300ms right as material logos shrink & disappear!
-        // Posters 3..10 appear ONE BY ONE every 760ms along the exact fixed diagonal!
         const appearAt = idx < 3 ? 12300 : FIRST_SINGLE_MS + (idx - 3) * STEP_MS;
         const pEnter = easeOutCubic((t - appearAt) / 380);
         const op = clamp01((t - appearAt) / 220) * p6EndOut;
 
-        // Slide smoothly 18px along the exact diagonal angle as it appears — ALWAYS uniform scale(1)!
         const slot = idx - slotShift + (1 - pEnter) * 0.22;
         const x = startX + slot * stepX;
         const y = startY + slot * stepY;
@@ -769,7 +364,7 @@
   );
   secEls.forEach((s) => spy.observe(s));
 
-  // 4. 3-Card Spring Fan Deck (1:1 Reference Video 1)
+  // 4. 3-Card Spring Fan Deck
   const fanCards = Array.from(document.querySelectorAll('.fan-card'));
   const fanPills = Array.from(document.querySelectorAll('[data-fan-pick]'));
   let fanCenter = 1;
@@ -799,7 +394,7 @@
   });
   fanPills.forEach((p) => p.addEventListener('click', () => renderFan(Number(p.dataset.fanPick))));
 
-  // 5. 8-Venue 3D Curved Coverflow Gallery (1:1 Reference Video 3 Motion)
+  // 5. 8-Venue 3D Curved Coverflow Gallery
   const CORRIDOR_DATA = [
     { src: './assets/hongsong-campaign/corridor-01-vocal.jpg', title: '声乐分会场 · 蓝粉毛绒剧场风', sub: '高饱和暖光毛绒舞台 × 撞色手写艺术字 · 白发萌系银龄二重唱' },
     { src: './assets/hongsong-campaign/corridor-02-calligraphy.jpg', title: '书画分会场 · 国潮粗陶青瓷风', sub: '博物馆级粗陶端砚 × 狼毫毛笔与青瓷笔山 × 石刻国风立体大字' },
