@@ -1,5 +1,5 @@
 import { PORTFOLIO_DATA } from './data/portfolio.js?v=123';
-import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=120';
+import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=121';
 
 const UI = {
   zh: {

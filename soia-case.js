@@ -632,15 +632,15 @@ export function renderHongsongSoiaCase(footerHtml) {
             </div>
             <div class="udl-meta-group">
               <span class="udl-meta-label">业务结果</span>
-              <span class="udl-meta-val">1,180W 银龄用户产品落地 · 0px 像素还原漂移 · 52px 全局适老热区门禁</span>
+              <span class="udl-meta-val">服务 1,180W 银龄用户 · 常规业务需求隔日上线 · 跨端体验高度稳定</span>
             </div>
           </div>
         </div>
 
         <div class="udl-ed-prose">
-          <p>红松学堂服务超过 1,180 万银龄用户，在高频业务迭代中，传统「静态设计稿 → 人工还原 → 反复走查」的链路逐渐成为体验一致性与交付效率的瓶颈。我们需要一套能够直接长在产品、设计与研发日常工具里的可执行设计系统。</p>
-          <p data-udl-extra style="display:none;">我们从红松品牌红 (#DD1615)、适老字阶、52px 触控热区与 320 枚官方矢量图标出发，将设计规范重构为按需路由的 AI Design Skill。通过阻尼物理动效工程、注意力防衰减路由与 0px 像素级叠影核验，让每一次自然语言需求都能稳定输出高信任度的生产级界面。</p>
-          <p data-udl-extra style="display:none;">全套体系同步覆盖语音检索波形胶囊、信息降噪聚焦、深浅色语义连续映射及自动化设计走查门禁，使设计判断从静态文档转化为团队可复用的工程生产力。</p>
+          <p>深耕 1,180 万银龄用户市场，我们对中老年群体的视觉习惯、阅读节奏与交互预期有着长期且真实的一手沉淀。当业务进入高频迭代期，传统的静态规范与人工走查已难以守住体验下限；我们需要一套真正融入产研工作流的可执行设计系统，让每一次交付都兼顾速度与克制。</p>
+          <p data-udl-extra style="display:none;">我们将多年沉淀的银龄体验方法论与品牌视觉标准，转化为 AI 可直接理解与调用的组件 Skill。无论是新功能探索还是多端并行迭代，界面都能在清晰的层级秩序、稳定的视觉语言与高容错的易用体验之间保持一致，不再因协作链路拉长或节奏加快而出现品质滑坡。</p>
+          <p data-udl-extra style="display:none;">从需求构想到开发落地，设计判断得以从静态文档升级为可复用的团队生产力——核心产品项目实现隔日高效上线，同时将设计师的精力从重复还原中解放出来，持续聚焦于更有价值的体验创新。</p>
           <button type="button" class="udl-more-toggle" data-udl-more>更多+</button>
         </div>
       </section>
@@ -1083,7 +1083,7 @@ export function renderHongsongSoiaCase(footerHtml) {
 
       <section class="udl-outcome-block">
         <h3 class="udl-outcome-h">Impact</h3>
-        <div class="udl-outcome-line">1,180 万银龄用户产品落地 / 0px 像素还原漂移 / 52px 全局适老热区门禁</div>
+        <div class="udl-outcome-line">服务 1,180W 银龄用户 / 常规业务需求隔日上线 / 跨端视觉与体验高度稳定</div>
       </section>
     </div>
 
