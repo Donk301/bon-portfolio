@@ -1950,6 +1950,7 @@ function openModal(id, pushHistory = true) {
     { id: 'hongsong-xuetang', label: 'APP设计' },
     { id: 'hongsong-ad-design', label: '运营自动化Agent', href: './hongsong-ad-design.html' },
     { id: 'hongsong-ai-design-system', label: '设计系统搭建AI' },
+    { id: 'hongsong-campaign', label: '运营活动视觉', href: './hongsong-campaign.html' },
     { id: 'blade-of-blood', label: '3A视觉' },
   ];
   const seqIdx = CASE_WORK_SEQUENCE.findIndex((item) => item.id === id);
