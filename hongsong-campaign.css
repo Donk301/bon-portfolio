@@ -62,7 +62,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink-muted);
 }
 
-/* 1. Opening 4-Act Hero Motion Stage (Full-Bleed Edge-to-Edge, 1:1 首屏动画.mov) */
+/* 1. Opening 6-Phase Hero Motion Stage (Full-Bleed White Studio Stage, Locked 16:9 Inner Canvas, 1:1 首屏动画.mov) */
 .hero-reel-wrap {
   max-width: 100%;
   padding-inline: 0;
@@ -71,15 +71,20 @@ a { color: inherit; text-decoration: none; }
 .hero-reel-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 82vh;
-  border-radius: 0;
   background: #ffffff;
-  border: none;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
-  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-reel-canvas {
+  position: relative;
+  width: min(100%, calc(78vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: #ffffff;
+  overflow: hidden;
 }
 .reel-layer {
   position: absolute;
@@ -91,70 +96,102 @@ a { color: inherit; text-decoration: none; }
   will-change: opacity, transform;
 }
 
-/* Phase 1: Blueprint Construction Grid + Exact 1:1 Scale Hongsong Logo */
+/* Phase 1: Architectural CAD Blueprint Grid + Exact 1:1 Pixel-Locked Hongsong Logo (1:1 s_02.jpg) */
 .reel-blueprint svg {
   width: 100%;
   height: 100%;
+  display: block;
 }
 .bp-grid-line {
-  stroke: rgba(17, 17, 19, 0.08);
+  stroke: rgba(20, 20, 24, 0.11);
   stroke-width: 1;
-  stroke-dasharray: 4 4;
+  stroke-dasharray: 3.5 3.5;
 }
 .bp-arc {
   fill: none;
-  stroke: rgba(221, 22, 21, 0.34);
-  stroke-width: 1.25;
-  stroke-dasharray: 540;
-  stroke-dashoffset: 540;
+  stroke: rgba(206, 78, 78, 0.5);
+  stroke-width: 1.15;
+  stroke-dasharray: 3.5 3.5;
 }
-.bp-logo-path {
+.bp-ref-dot {
   fill: none;
-  stroke: var(--brand);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1200;
-  stroke-dashoffset: 1200;
+  stroke: rgba(206, 78, 78, 0.65);
+  stroke-width: 1.1;
 }
+.bp-dim-line {
+  stroke: rgba(206, 78, 78, 0.45);
+  stroke-width: 0.95;
+  stroke-dasharray: 2.5 2.5;
+}
+.bp-label {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  fill: rgba(90, 90, 98, 0.65);
+  letter-spacing: 0.01em;
+}
+.bp-label .bp-sym {
+  font-size: 14px;
+  font-weight: 500;
+  fill: rgba(70, 70, 78, 0.78);
+}
+.bp-label-red {
+  fill: rgba(196, 68, 68, 0.78);
+  font-size: 12px;
+}
+.bp-deg {
+  font-size: 15px;
+  fill: rgba(90, 90, 98, 0.62);
+}
+.bp-logo-path,
 .bp-cutout {
   fill: none;
-  stroke: rgba(221, 22, 21, 0.85);
-  stroke-width: 1.85;
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
+  stroke: #585860;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
 }
 
-/* Phase 2 & 3: Same-Scale Centered 3D Logo (360° Rotate + Material Swap) */
+/* Phase 2 & 3: Exact Same-Scale Centered 3D Logo (800x600 inside 1600x900 = 50% x 66.6667%) */
 .reel-solo-stage {
-  perspective: 1100px;
+  position: absolute;
+  inset: 0;
 }
 .reel-solo-card {
-  width: 39%;
-  aspect-ratio: 4 / 3;
+  position: relative;
+  width: 50%;
+  height: 66.6667%;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform-style: preserve-3d;
   will-change: transform, opacity;
 }
-.reel-solo-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-
-/* Phase 4 & 5: Individual Floating 3D Material Logo Nodes (3-in-a-row -> 4x3 Matrix -> Shrink Out) */
-.reel-grid-stage {
+.reel-solo-card img,
+.reel-solo-card canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.reel-solo-card canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Phase 4 & 5: Pure-White Normalized 3D Material Logo Matrix (Row-of-3 -> 3x3 -> 4x4 -> Scrolling Rows -> Shrink Out) */
+.reel-grid-stage {
+  position: absolute;
+  inset: 3.5% 0;
+  overflow: hidden;
 }
 .reel-mat-node {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 18.5%;
+  width: 20.5%;
   aspect-ratio: 4 / 3;
   will-change: transform, opacity;
 }
@@ -162,25 +199,29 @@ a { color: inherit; text-decoration: none; }
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 
-/* Phase 6: Uniform-Size Campaign Posters (3 Pop In -> Diagonal Step-by-Step Cascade) */
+/* Phase 6: Uniform-Size Campaign Posters (3 Pop In Together -> Step Out One-by-One Along Fixed Diagonal) */
 .reel-poster-stage {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
+.reel-poster-viewport {
+  position: absolute;
+  inset: 0 3.5%;
+  overflow: hidden;
+}
 .reel-poster-node {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(136px, 16.5vw, 238px);
+  left: 0;
+  top: 0;
+  width: 22.2%;
   aspect-ratio: 3 / 4;
-  border-radius: 10px;
+  border-radius: 2px;
   overflow: hidden;
   background: #ffffff;
-  box-shadow: 0 22px 52px -16px rgba(17, 17, 19, 0.28);
+  box-shadow: 0 12px 30px -6px rgba(17, 17, 19, 0.18), 0 2px 6px rgba(17, 17, 19, 0.08);
   will-change: transform, opacity;
 }
 .reel-poster-node img {
@@ -738,7 +779,7 @@ a { color: inherit; text-decoration: none; }
   background: rgba(0, 0, 0, 0.14);
 }
 
-/* 8-Layer Progressive Bottom Optical Blur Curtain */
+/* 8-Layer Progressive Bottom Optical Blur Curtain (Activates on scroll so opening Hero Stage stays 100% razor-sharp) */
 .gradual-blur-overlay {
   position: fixed;
   left: 0; right: 0; bottom: 0;
@@ -746,6 +787,11 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
   z-index: 100;
   overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.gradual-blur-overlay.is-visible {
+  opacity: 1;
 }
 .gradual-blur-overlay i { position: absolute; inset: 0; display: block; }
 .gradual-blur-overlay i:nth-child(1) { -webkit-mask-image: linear-gradient(transparent 0%, #000 12.5%, #000 25%, transparent 37.5%); mask-image: linear-gradient(transparent 0%, #000 12.5%, #000 25%, transparent 37.5%); -webkit-backdrop-filter: blur(0.211rem); backdrop-filter: blur(0.211rem); }

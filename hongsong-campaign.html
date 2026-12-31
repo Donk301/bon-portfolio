@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./hongsong-campaign.css?v=4" />
+  <link rel="stylesheet" href="./hongsong-campaign.css?v=5" />
 </head>
 <body>
   <!-- 0. Top Utility Bar -->
@@ -21,42 +21,75 @@
     <!-- 1. Opening 6-Phase Autonomous Hero Motion Stage (True 1:1 首屏动画.mov) -->
     <section class="container hero-reel-wrap" aria-label="红松品牌符号与活动视觉自动循环演绎">
       <div class="hero-reel-stage" id="heroReelStage">
-        <!-- Phase 1: Blueprint Construction Grid Drawing Exact 1:1 Scale Hongsong Logo -->
-        <div class="reel-layer reel-blueprint" id="reelBlueprint">
-          <svg viewBox="0 0 1000 562" aria-hidden="true">
-            <line class="bp-grid-line" x1="160" y1="120" x2="840" y2="120" />
-            <line class="bp-grid-line" x1="160" y1="200" x2="840" y2="200" />
-            <line class="bp-grid-line" x1="160" y1="281" x2="840" y2="281" />
-            <line class="bp-grid-line" x1="160" y1="362" x2="840" y2="362" />
-            <line class="bp-grid-line" x1="160" y1="442" x2="840" y2="442" />
-            <line class="bp-grid-line" x1="280" y1="60" x2="280" y2="502" />
-            <line class="bp-grid-line" x1="500" y1="60" x2="500" y2="502" />
-            <line class="bp-grid-line" x1="720" y1="60" x2="720" y2="502" />
-            <line class="bp-grid-line" x1="300" y1="60" x2="700" y2="502" />
-            <circle class="bp-arc" cx="378" cy="316" r="76" />
-            <circle class="bp-arc" cx="454" cy="244" r="80" />
-            <circle class="bp-arc" cx="546" cy="244" r="80" />
-            <circle class="bp-arc" cx="622" cy="316" r="76" />
-            <path class="bp-logo-path" d="M352 362 C316 324 338 264 384 270 C378 214 438 176 480 218 C491 198 509 198 520 218 C562 176 622 214 616 270 C662 264 684 324 648 362 C618 394 566 372 544 346 C519 327 481 327 456 346 C434 372 382 394 352 362 Z" />
-            <ellipse class="bp-cutout" cx="386" cy="322" rx="14" ry="30" transform="rotate(-38 386 322)" />
-            <ellipse class="bp-cutout" cx="457" cy="262" rx="14" ry="34" transform="rotate(-14 457 262)" />
-            <ellipse class="bp-cutout" cx="543" cy="262" rx="14" ry="34" transform="rotate(14 543 262)" />
-            <ellipse class="bp-cutout" cx="614" cy="322" rx="14" ry="30" transform="rotate(38 614 322)" />
-          </svg>
-        </div>
+        <div class="hero-reel-canvas" id="heroReelCanvas">
+          <!-- Phase 1: Architectural CAD Blueprint Drawing Exact 1:1 Pixel-Locked Hongsong Logo -->
+          <div class="reel-layer reel-blueprint" id="reelBlueprint">
+            <svg id="reelBlueprintSvg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <marker id="bpArrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0,1 L6,3 L0,5 Z" fill="rgba(202, 74, 74, 0.75)" />
+                </marker>
+              </defs>
+              <!-- Faint architectural construction grid -->
+              <g class="bp-grid-group">
+                <line class="bp-grid-line" x1="220" y1="292" x2="1380" y2="292" />
+                <line class="bp-grid-line" x1="220" y1="304" x2="1380" y2="304" />
+                <line class="bp-grid-line" x1="220" y1="418" x2="1380" y2="418" />
+                <line class="bp-grid-line" x1="220" y1="500" x2="1380" y2="500" />
+                <line class="bp-grid-line" x1="220" y1="587" x2="1380" y2="587" />
+                <line class="bp-grid-line" x1="452" y1="90" x2="452" y2="810" />
+                <line class="bp-grid-line" x1="789" y1="90" x2="789" y2="810" />
+                <line class="bp-grid-line" x1="1038" y1="90" x2="1038" y2="810" />
+                <line class="bp-grid-line" x1="485" y1="95" x2="1065" y2="805" />
+              </g>
 
-        <!-- Phase 2 & 3: Same-Scale Centered 3D Logo (360° Rotate -> Same-Scale Material Swaps) -->
-        <div class="reel-layer reel-solo-stage" id="reelSoloStage">
-          <div class="reel-solo-card" id="reelSoloCard">
-            <img id="reelSoloImg" src="./assets/hongsong-campaign/logos/mat-09.jpg" alt="红松立体材质符号" />
+              <!-- Dashed coral-red tangent construction circles & arrowed dimension callouts (1:1 s_02.jpg) -->
+              <g class="bp-guide-group" id="bpGuideGroup">
+                <circle class="bp-arc" pathLength="1000" cx="628" cy="500" r="87" />
+                <circle class="bp-arc" pathLength="1000" cx="727" cy="392" r="88" />
+                <circle class="bp-arc" pathLength="1000" cx="851" cy="392" r="88" />
+                <circle class="bp-arc" pathLength="1000" cx="950" cy="500" r="87" />
+                <circle class="bp-arc" pathLength="1000" cx="789" cy="604" r="86" />
+                <circle class="bp-arc" pathLength="1000" cx="452" cy="542" r="45" />
+                <circle class="bp-ref-dot" cx="452" cy="298" r="6" />
+
+                <!-- Diameter measurement lines -->
+                <line class="bp-dim-line" x1="452" y1="498" x2="452" y2="586" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
+                <line class="bp-dim-line" x1="628" y1="414" x2="628" y2="586" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
+                <line class="bp-dim-line" x1="851" y1="305" x2="851" y2="479" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
+                <line class="bp-dim-line" x1="950" y1="414" x2="950" y2="586" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
+
+                <!-- Precision architectural labels -->
+                <text class="bp-label" x="452" y="280" text-anchor="middle">16.45% x</text>
+                <text class="bp-label bp-label-red" x="452" y="546" text-anchor="middle">x</text>
+                <text class="bp-label" x="618" y="496" text-anchor="end">307.23% x  <tspan class="bp-sym">b</tspan></text>
+                <text class="bp-label" x="860" y="395" text-anchor="start"><tspan class="bp-sym">c</tspan>  318.50% x</text>
+                <text class="bp-label" x="959" y="496" text-anchor="start"><tspan class="bp-sym">a</tspan>  298.19% x</text>
+                <text class="bp-label bp-deg" x="892" y="616">38.5°</text>
+              </g>
+
+              <!-- Exact pixel-traced outer contour & 4 oval cutouts populated from logo3d-data.js -->
+              <path class="bp-logo-path" id="bpOuterPath" pathLength="1000" d="" />
+              <g id="bpCutoutGroup"></g>
+            </svg>
+          </div>
+
+          <!-- Phase 2 & 3: Exact Same-Scale Centered 3D Logo (Volumetric 3D WebGL Spin -> Same-Scale Material Swaps) -->
+          <div class="reel-layer reel-solo-stage" id="reelSoloStage">
+            <div class="reel-solo-card" id="reelSoloCard">
+              <img id="reelSoloImg" src="./assets/hongsong-campaign/logos/mat-09.jpg" alt="红松立体材质符号" />
+              <canvas id="reelSoloGl" width="1600" height="1200" aria-hidden="true"></canvas>
+            </div>
+          </div>
+
+          <!-- Phase 4 & 5: 3-in-a-Row -> 3x3 -> 4x4 -> Scrolling Multi-Material Matrix -> Shrink Out -->
+          <div class="reel-layer reel-grid-stage" id="reelGridStage"></div>
+
+          <!-- Phase 6: Uniform-Size Campaign Posters (3 Appear Together -> Step Out One-by-One Along Fixed Diagonal) -->
+          <div class="reel-layer reel-poster-stage" id="reelPosterStage">
+            <div class="reel-poster-viewport" id="reelPosterViewport"></div>
           </div>
         </div>
-
-        <!-- Phase 4 & 5: 3-in-a-Row -> 4x3 12-Material Logo Matrix -> Shrink Out -->
-        <div class="reel-layer reel-grid-stage" id="reelGridStage"></div>
-
-        <!-- Phase 6: Uniform-Size Posters (3 Pop In -> Diagonal Step-by-Step Cascade) -->
-        <div class="reel-layer reel-poster-stage" id="reelPosterStage"></div>
       </div>
     </section>
 
@@ -313,6 +346,7 @@
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
 
-  <script src="./hongsong-campaign.js?v=3"></script>
+  <script src="./assets/hongsong-campaign/logos/logo3d-data.js?v=7"></script>
+  <script src="./hongsong-campaign.js?v=7"></script>
 </body>
 </html>
