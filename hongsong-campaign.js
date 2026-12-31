@@ -1,20 +1,46 @@
 (() => {
-  // 1. Opening 4-Act Autonomous Cinema Loop (1:1 首屏动画.mov — ZERO buttons, pure rAF continuous timeline)
-  //    0.0s .. 2.8s : Act 1 — Blueprint arcs & exact Hongsong 4-petal outline + 4 oval cutouts draw smoothly
-  //    2.6s .. 5.2s : Act 2 — 3D Red Lacquer Hongsong Logo inflates with spring overshoot & gentle breathing
-  //    5.0s .. 9.6s : Act 3 — 12-Material 3D Hongsong Logo Matrix glides continuously upward
-  //    9.3s .. 15.2s: Act 4 — Diagonal Cascade Campaign Poster Waterfall glides smoothly left -> seamless wrap!
-  const act0 = document.querySelector('[data-act="0"]');
-  const act1 = document.querySelector('[data-act="1"]');
-  const act2 = document.querySelector('[data-act="2"]');
-  const act3 = document.querySelector('[data-act="3"]');
+  // 1. Opening 6-Phase Autonomous Cinema Loop (True 1:1 首屏动画.mov)
+  //    Phase 1 (0.0s .. 2.3s): Exact 1:1-scale blueprint arcs + Hongsong 4-petal outline & 4 cutouts draw smoothly
+  //    Phase 2 (2.2s .. 4.1s): Exact same-scale 3D Red Lacquer Logo appears in place & spins 360° in 3D
+  //    Phase 3 (4.1s .. 6.6s): Still EXACT same scale in center — swaps cleanly through 5 luxury materials
+  //    Phase 4 (6.6s .. 8.5s): Shrinks smoothly to center while left & right material logos slide out (3 in a row!)
+  //    Phase 5 (8.5s .. 11.8s): Expands into full 4x3 (12-material) grid, holds, then all 12 shrink & fade out
+  //    Phase 6 (11.5s .. 19.2s): As logos shrink out, uniform-size posters pop in 3 at first, then cascade
+  //                              one by one along a crisp diagonal angle while gliding smoothly -> seamless loop!
+  const stageEl = document.getElementById('heroReelStage');
+  const bpLayer = document.getElementById('reelBlueprint');
   const bpArcs = Array.from(document.querySelectorAll('.bp-arc'));
   const bpPath = document.querySelector('.bp-logo-path');
   const bpCutouts = Array.from(document.querySelectorAll('.bp-cutout'));
-  const singleImg = document.getElementById('actSingleImg');
-  const matrixStrip = document.getElementById('matrixScrollStrip');
-  const cascadeTrack = document.getElementById('cascadeTrack');
+  const soloStage = document.getElementById('reelSoloStage');
+  const soloCard = document.getElementById('reelSoloCard');
+  const soloImg = document.getElementById('reelSoloImg');
+  const gridStage = document.getElementById('reelGridStage');
+  const posterStage = document.getElementById('reelPosterStage');
 
+  const MAT_URLS = Array.from({ length: 12 }, (_, i) =>
+    `./assets/hongsong-campaign/logos/mat-${String(i).padStart(2, '0')}.jpg`
+  );
+  // Preload all 12 material logos for zero-flicker swaps
+  MAT_URLS.forEach((u) => { const im = new Image(); im.src = u; });
+
+  // Order for Phase 3 same-scale swaps: Lacquer Red -> Sherpa Fur -> Iridescent Glass -> Rose Gold -> Ice Crystal
+  const SOLO_SWAP_SEQ = [9, 0, 1, 2, 11];
+  // Build 12 grid nodes (4 cols x 3 rows)
+  const matNodes = [];
+  if (gridStage) {
+    for (let i = 0; i < 12; i++) {
+      const el = document.createElement('div');
+      el.className = 'reel-mat-node';
+      el.innerHTML = `<img src="${MAT_URLS[i]}" alt="红松材质图标" />`;
+      gridStage.appendChild(el);
+      const col = i % 4;
+      const row = Math.floor(i / 4);
+      matNodes.push({ el, idx: i, col, row });
+    }
+  }
+
+  // Build 8 uniform-size posters for Phase 6 diagonal cascade
   const CASCADE_POSTERS = [
     './assets/hongsong-campaign/corridor-01-vocal.jpg',
     './assets/hongsong-campaign/corridor-02-calligraphy.jpg',
@@ -22,78 +48,182 @@
     './assets/hongsong-campaign/corridor-05-tea.jpg',
     './assets/hongsong-campaign/corridor-06-travel.jpg',
     './assets/hongsong-campaign/corridor-03-painting.jpg',
+    './assets/hongsong-campaign/corridor-07-wellness.jpg',
     './assets/hongsong-campaign/corridor-08-gala.jpg',
   ];
-
-  if (cascadeTrack) {
-    const doubled = [...CASCADE_POSTERS, ...CASCADE_POSTERS];
-    cascadeTrack.innerHTML = doubled
-      .map((src, i) => {
-        const stepY = ((i % 7) - 3) * 24;
-        return `<div class="cascade-card" style="--step-y:${stepY}px"><img src="${src}" alt="红松盛典海报" loading="eager" /></div>`;
-      })
-      .join('');
+  const posterNodes = [];
+  if (posterStage) {
+    CASCADE_POSTERS.forEach((src, i) => {
+      const el = document.createElement('div');
+      el.className = 'reel-poster-node';
+      el.style.zIndex = String(10 + i);
+      el.innerHTML = `<img src="${src}" alt="红松盛典海报" loading="eager" />`;
+      posterStage.appendChild(el);
+      posterNodes.push({ el, idx: i });
+    });
   }
 
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
   const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+  const easeInOutCubic = (t) => {
+    const x = clamp01(t);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  };
   const easeOutBack = (t) => {
     const x = clamp01(t);
-    const c1 = 1.70158;
+    const c1 = 1.45;
     const c3 = c1 + 1;
     return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
   };
 
-  const CYCLE_MS = 15200;
+  const CYCLE_MS = 19200;
   let reelStart = null;
+  let lastSoloMat = -1;
 
   function tickHeroReel(now) {
     if (reelStart === null) reelStart = now;
     const t = (now - reelStart) % CYCLE_MS;
+    const stageW = stageEl ? stageEl.clientWidth : 1280;
+    const stageH = stageEl ? stageEl.clientHeight : 720;
 
-    // Act 1: 0 .. 2800ms
-    const a1In = clamp01(t / 350);
-    const a1Out = t > 2400 ? 1 - clamp01((t - 2400) / 450) : 1;
-    const a1Op = t < 2900 ? a1In * a1Out : 0;
-    if (act0) act0.style.opacity = a1Op.toFixed(3);
-    const drawArc = easeOutCubic(t / 1300);
-    const drawPath = easeOutCubic((t - 250) / 1500);
-    const drawCut = easeOutCubic((t - 900) / 1100);
-    bpArcs.forEach((el) => { el.style.strokeDashoffset = (560 * (1 - drawArc)).toFixed(1); });
-    if (bpPath) bpPath.style.strokeDashoffset = (1200 * (1 - drawPath)).toFixed(1);
-    bpCutouts.forEach((el) => { el.style.strokeDashoffset = (220 * (1 - drawCut)).toFixed(1); });
+    // -----------------------------------------------------------------------
+    // PHASE 1 (0 .. 2450ms): Blueprint Grid draws 1:1 scale Hongsong Logo
+    // -----------------------------------------------------------------------
+    const p1In = clamp01(t / 300);
+    const p1Out = t > 2150 ? 1 - clamp01((t - 2150) / 320) : 1;
+    const p1Op = t < 2500 ? p1In * p1Out : 0;
+    if (bpLayer) bpLayer.style.opacity = p1Op.toFixed(3);
+    const dArc = easeOutCubic(t / 1100);
+    const dPath = easeOutCubic((t - 220) / 1350);
+    const dCut = easeOutCubic((t - 820) / 1000);
+    bpArcs.forEach((el) => { el.style.strokeDashoffset = (540 * (1 - dArc)).toFixed(1); });
+    if (bpPath) bpPath.style.strokeDashoffset = (1200 * (1 - dPath)).toFixed(1);
+    bpCutouts.forEach((el) => { el.style.strokeDashoffset = (220 * (1 - dCut)).toFixed(1); });
 
-    // Act 2: 2500 .. 5200ms
-    const a2In = clamp01((t - 2500) / 450);
-    const a2Out = t > 4750 ? 1 - clamp01((t - 4750) / 450) : 1;
-    const a2Op = t >= 2500 && t <= 5300 ? a2In * a2Out : 0;
-    if (act1) act1.style.opacity = a2Op.toFixed(3);
-    if (singleImg && a2Op > 0) {
-      const pop = easeOutBack((t - 2500) / 750);
-      const breathe = 1 + Math.sin(((t - 2500) / 1000) * 2.4) * 0.025;
-      singleImg.style.transform = `scale(${(0.55 + 0.45 * pop) * breathe})`;
+    // -----------------------------------------------------------------------
+    // PHASE 2 (2200 .. 4100ms): Same-scale 3D Red Logo appears & spins 360°
+    // PHASE 3 (4100 .. 6600ms): Same-scale centered swaps through 5 materials
+    // PHASE 4A (6600 .. 7300ms): Shrinks smoothly into center slot of 3-row
+    // -----------------------------------------------------------------------
+    const soloIn = clamp01((t - 2200) / 280);
+    const soloOut = t > 6900 ? 1 - clamp01((t - 6900) / 220) : 1;
+    const soloOp = t >= 2200 && t <= 7150 ? soloIn * soloOut : 0;
+    if (soloStage) soloStage.style.opacity = soloOp.toFixed(3);
+
+    if (soloCard && soloImg && soloOp > 0) {
+      let matIdx = 9;
+      let rotY = 0;
+      let sc = 1;
+
+      if (t < 4100) {
+        // Exact 360° Y-axis rotation at 1:1 scale
+        const rT = easeInOutCubic((t - 2550) / 1450);
+        rotY = rT * 360;
+      } else if (t < 6600) {
+        // 5 equal-scale material swaps (500ms each) with crisp 3D flip pulse
+        const local = t - 4100;
+        const step = Math.min(SOLO_SWAP_SEQ.length - 1, Math.floor(local / 500));
+        const sub = (local % 500) / 500;
+        matIdx = SOLO_SWAP_SEQ[step];
+        rotY = Math.sin(sub * Math.PI) * 28;
+        sc = 1 + Math.sin(sub * Math.PI) * 0.04;
+      } else {
+        // Shrinks smoothly from solo (39% width) down to row-of-3 center size (18.5% * 1.18)
+        matIdx = 0; // Sherpa red center anchor
+        const sh = easeInOutCubic((t - 6600) / 520);
+        sc = lerp(1, 0.56, sh);
+      }
+
+      if (lastSoloMat !== matIdx) {
+        lastSoloMat = matIdx;
+        soloImg.src = MAT_URLS[matIdx];
+      }
+      soloCard.style.transform = `rotateY(${rotY.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
     }
 
-    // Act 3: 4950 .. 9600ms (continuous upward drift of 12-material logo matrix)
-    const a3In = clamp01((t - 4950) / 500);
-    const a3Out = t > 9100 ? 1 - clamp01((t - 9100) / 500) : 1;
-    const a3Op = t >= 4950 && t <= 9650 ? a3In * a3Out : 0;
-    if (act2) act2.style.opacity = a3Op.toFixed(3);
-    if (matrixStrip && a3Op > 0) {
-      const p3 = clamp01((t - 4950) / 4650);
-      const singleH = matrixStrip.firstElementChild ? matrixStrip.firstElementChild.offsetHeight : 420;
-      matrixStrip.style.transform = `translate3d(0, ${(-p3 * singleH * 0.72).toFixed(1)}px, 0)`;
+    // -----------------------------------------------------------------------
+    // PHASE 4 (6800 .. 8500ms): Center stays + Left & Right pop out (3 in a row!)
+    // PHASE 5 (8500 .. 11800ms): Expands to 4x3 (12-material) grid -> all shrink out
+    // -----------------------------------------------------------------------
+    const gridActive = t >= 6800 && t <= 11900;
+    if (gridStage) gridStage.style.opacity = gridActive ? '1' : '0';
+
+    if (gridActive) {
+      // Trio indices: mat-04 (left), mat-00 (center), mat-05 (right)
+      const trioMap = { 4: -1, 0: 0, 5: 1 };
+      const pTrioIn = easeOutBack((t - 6950) / 650);
+      const pExpand = easeInOutCubic((t - 8450) / 780);
+      const pShrinkOut = t > 10950 ? easeInOutCubic((t - 10950) / 720) : 0;
+
+      const gxSpan = stageW * 0.21;
+      const gySpan = stageH * 0.285;
+      const trioSpan = stageW * 0.26;
+
+      matNodes.forEach(({ el, idx, col, row }) => {
+        const finalX = (col - 1.5) * gxSpan;
+        const finalY = (row - 1) * gySpan;
+        let x = finalX;
+        let y = finalY;
+        let sc = 1;
+        let op = 0;
+
+        if (idx in trioMap) {
+          const slot = trioMap[idx];
+          const tx = slot * trioSpan;
+          const ty = 0;
+          x = lerp(tx, finalX, pExpand);
+          y = lerp(ty, finalY, pExpand);
+          const enterSc = slot === 0 ? 1.18 : 1.18 * pTrioIn;
+          sc = lerp(enterSc, 0.92, pExpand) * (1 - pShrinkOut * 0.85);
+          op = (slot === 0 ? clamp01((t - 6800) / 220) : clamp01((t - 6950) / 300)) * (1 - pShrinkOut);
+        } else {
+          // Remaining 9 materials pop in row-by-row as the trio expands into the 4x3 grid
+          const delay = 8600 + row * 180 + col * 65;
+          const pPop = easeOutBack((t - delay) / 520);
+          sc = 0.92 * pPop * (1 - pShrinkOut * 0.85);
+          op = clamp01((t - delay) / 260) * (1 - pShrinkOut);
+        }
+
+        el.style.opacity = clamp01(op).toFixed(3);
+        el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px), 0) scale(${Math.max(0.01, sc).toFixed(3)})`;
+      });
     }
 
-    // Act 4: 9300 .. 15200ms (diagonal cascade poster waterfall sliding smoothly left)
-    const a4In = clamp01((t - 9300) / 550);
-    const a4Out = t > 14650 ? 1 - clamp01((t - 14650) / 550) : 1;
-    const a4Op = t >= 9300 ? a4In * a4Out : 0;
-    if (act3) act3.style.opacity = a4Op.toFixed(3);
-    if (cascadeTrack && a4Op > 0) {
-      const p4 = clamp01((t - 9300) / 5900);
-      const halfW = cascadeTrack.scrollWidth / 2 || 1200;
-      cascadeTrack.style.transform = `translate3d(${(-p4 * halfW * 0.75).toFixed(1)}px, 0, 0)`;
+    // -----------------------------------------------------------------------
+    // PHASE 6 (11450 .. 19200ms): Uniform-size posters!
+    //   - First 3 pop in simultaneously/tightly along diagonal angle (11.45s .. 12.6s)
+    //   - Posters 4..8 appear one by one along the EXACT SAME diagonal angle while
+    //     the whole diagonal parade glides smoothly up-left so each new poster takes center stage!
+    // -----------------------------------------------------------------------
+    const p6Active = t >= 11400;
+    if (posterStage) posterStage.style.opacity = p6Active ? '1' : '0';
+
+    if (p6Active) {
+      const diagX = Math.min(stageW * 0.135, 178);
+      const diagY = Math.min(stageH * 0.095, 68);
+      const pParade = easeInOutCubic((t - 12750) / 5300);
+      const p6EndOut = t > 18450 ? 1 - clamp01((t - 18450) / 650) : 1;
+
+      // Camera pans smoothly along the diagonal from showing cards 0..2 to showing cards 3..7
+      const camX = lerp(-diagX * 0.9, -diagX * 4.4, pParade);
+      const camY = lerp(-diagY * 0.9, -diagY * 4.4, pParade);
+
+      posterNodes.forEach(({ el, idx }) => {
+        // First 3 pop in together in a crisp 3-beat burst (11.45s, 11.72s, 11.98s);
+        // Posters 4..8 step in one by one every 720ms along the exact same diagonal!
+        const appearAt = idx < 3 ? 11450 + idx * 260 : 12900 + (idx - 3) * 720;
+        const pIn = easeOutCubic((t - appearAt) / 480);
+        const op = clamp01((t - appearAt) / 260) * p6EndOut;
+
+        const baseX = idx * diagX + camX;
+        const baseY = idx * diagY + camY;
+        const slideOffset = (1 - pIn) * 44;
+        const sc = lerp(0.88, 1, pIn);
+
+        el.style.opacity = op.toFixed(3);
+        el.style.transform = `translate3d(calc(-50% + ${(baseX + slideOffset).toFixed(1)}px), calc(-50% + ${(baseY + slideOffset * 0.7).toFixed(1)}px), 0) scale(${sc.toFixed(3)})`;
+      });
     }
 
     requestAnimationFrame(tickHeroReel);
