@@ -869,3 +869,39 @@ a { color: inherit; text-decoration: none; }
   transform: translateX(-2.5%);
   pointer-events: none;
 }
+
+/* Passive course reel: full-bleed gallery, true perspective and synchronized depth. */
+.course-reel { margin-inline: calc(-1 * var(--gutter-x)); }
+.course-reel-track { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; padding: 0 var(--gutter-x); }
+.course-reel-card { margin: 0; user-select: none; border-radius: 7px; overflow: hidden; }
+.course-reel-card img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.course-reel, .course-reel * { cursor: default; pointer-events: none; }
+.course-reel.is-motion { position: relative; height: min(52vw, 880px); overflow: hidden; }
+.course-reel.is-motion .course-reel-track {
+  display: block; padding: 0; position: absolute; inset: 0;
+  perspective: max(780px, 115vw); perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+.course-reel.is-motion .course-reel-card {
+  position: absolute; top: 50%; left: 50%; width: var(--course-width, 26.8%);
+  aspect-ratio: 2 / 3; backface-visibility: hidden;
+  will-change: transform, opacity; box-shadow: 0 12px 28px -17px rgba(23,22,21,.26);
+}
+.theme-motion { overflow: hidden; border-radius: 8px; background: #eee; }
+.theme-motion video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; pointer-events: none; }
+.theme-posters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,1.8vw,26px); margin-top: clamp(12px,1.8vw,26px); }
+.theme-posters figure { border-radius: 8px; overflow: hidden; }
+.theme-posters img { width: 100%; height: auto; display: block; }
+.hero-kv-frame video { pointer-events: none; }
+.trophy-video-card > img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.case-section { scroll-margin-top: 90px; }
+.brand-identity-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(8px,1.2vw,18px); margin-bottom: clamp(8px,1.2vw,18px); }
+.brand-identity-plate { display: grid; place-items: center; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--brand); }
+.brand-identity-plate.is-inverse { color: #fff; background: var(--brand); }
+.brand-identity-plate svg { display:block; width: 43%; max-width: 260px; height: auto; }
+@media(max-width: 660px) {
+  .course-reel.is-motion { height: 94vw; }
+  .course-reel-track { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .course-reel.is-motion .course-reel-track { perspective: 120vw; }
+  .theme-posters { gap: 10px; }
+}

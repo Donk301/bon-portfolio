@@ -8,28 +8,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./hongsong-campaign.css?v=14" />
+  <link rel="stylesheet" href="./hongsong-campaign.css?v=15" />
 </head>
 <body data-reel="campaign">
   <header class="container case-back-nav">
     <a class="back-link" href="./index.html#works">← 作品集</a>
-    <span class="top-right-label">运营活动视觉</span>
+    <a class="top-right-label" href="./hongsong-brand.html">品牌视觉 ↗</a>
   </header>
   <main id="top">
     <section class="campaign-motion-banner" aria-label="红松松友盛典奖杯动态主视觉">
-      <video id="campaignBannerVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="./assets/hongsong-campaign/award-trophy.jpg" aria-label="红松好课季奖杯动画">
+      <video id="campaignBannerVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="./assets/hongsong-campaign/motion-trophy-poster.jpg" aria-label="红松好课季奖杯动画">
         <source src="./assets/hongsong-campaign/motion-trophy-loop.mp4" type="video/mp4" />
       </video>
     </section>
 
     <section class="container udl-editorial-block">
       <div><h1 class="udl-ed-title">红松<br />运营活动视觉</h1></div>
-      <div class="udl-ed-prose"><p>兴趣课程、节日活动、年度盛典及多端运营物料作品汇总。</p></div>
+      <div class="udl-ed-prose"><p>兴趣课堂、主题活动、年度盛典与全渠道运营物料。</p></div>
     </section>
     <nav class="sticky-chapter-nav" aria-label="运营活动视觉分类">
       <div class="container sticky-chapter-inner">
         <a class="chapter-link active" href="#sec-corridor">兴趣课堂</a>
-        <a class="chapter-link" href="#sec-venue">节日活动</a>
+        <a class="chapter-link" href="#sec-venue">主题活动</a>
         <a class="chapter-link" href="#sec-preheat">年度盛典</a>
         <a class="chapter-link" href="#sec-touchpoints">投放物料</a>
         <a class="chapter-link" href="#sec-closing">荣誉视觉</a>
@@ -37,39 +37,34 @@
     </nav>
     <section id="sec-corridor" class="container case-section">
       <div class="sec-head visual-section-head"><h2 class="sec-title">兴趣课堂系列海报</h2></div>
-      <div class="course-poster-grid" id="coursePosterGallery" aria-label="七张兴趣课堂海报"></div>
+      <div class="course-reel" id="courseReel" aria-label="七张兴趣课堂海报连续循环展示">
+        <div class="course-reel-track">
+          <figure class="course-reel-card"><img src="./assets/hongsong-campaign/corridor-01-vocal.jpg" width="1024" height="1536" alt="声乐 · 放声高歌" loading="eager" decoding="async" draggable="false" /></figure>
+          <figure class="course-reel-card"><img src="./assets/hongsong-campaign/corridor-02-calligraphy.jpg" width="1024" height="1536" alt="书法 · 一笔一画" loading="eager" decoding="async" draggable="false" /></figure>
+          <figure class="course-reel-card"><img src="./assets/hongsong-campaign/corridor-03-painting.jpg" width="1024" height="1536" alt="国画 · 山水入画" loading="eager" decoding="async" draggable="false" /></figure>
+          <figure class="course-reel-card"><img src="./assets/hongsong-campaign/corridor-09-guzheng.jpg" width="1024" height="1536" alt="古筝 · 一弦一韵" loading="eager" decoding="async" draggable="false" /></figure>
+          <figure class="course-reel-card"><img src="./assets/hongsong-campaign/corridor-05-tea.jpg" width="1024" height="1536" alt="茶艺 · 一盏好茶" loading="eager" decoding="async" draggable="false" /></figure>
+          <figure class="course-reel-card"><img src="./assets/hongsong-campaign/corridor-06-travel.jpg" width="1024" height="1536" alt="摄影 · 带上相机" loading="eager" decoding="async" draggable="false" /></figure>
+          <figure class="course-reel-card"><img src="./assets/hongsong-campaign/corridor-10-opera.jpg" width="1024" height="1536" alt="戏曲 · 粉墨登场" loading="eager" decoding="async" draggable="false" /></figure>
+        </div>
+      </div>
     </section>
     <section id="sec-venue" class="container case-section">
-      <div class="sec-head visual-section-head"><h2 class="sec-title">节日活动视觉</h2></div>
-      <div class="fan-stage-box">
-        <div class="fan-stage-head">
-          <h3 class="fan-stage-title">新春、暑期与重阳</h3>
-          <span class="fan-stage-hint">点击两侧切换，点击中间放大</span>
-        </div>
-
-        <div class="fan-deck" id="fanDeck">
-          <button type="button" class="fan-card" data-fan-idx="0" data-pos="left" data-original="./assets/hongsong-campaign/fan-01-spring.jpg">
-            <img src="./assets/hongsong-campaign/cards/fan-01-spring.jpg" alt="新春松友春晚 · 积木夜宴风" loading="lazy" />
-          </button>
-          <button type="button" class="fan-card" data-fan-idx="1" data-pos="center" data-original="./assets/hongsong-campaign/fan-02-summer.jpg">
-            <img src="./assets/hongsong-campaign/cards/fan-02-summer.jpg" alt="暑期好课狂欢 · 微缩夜景毛绒风" loading="lazy" />
-          </button>
-          <button type="button" class="fan-card" data-fan-idx="2" data-pos="right" data-original="./assets/hongsong-campaign/fan-03-autumn.jpg">
-            <img src="./assets/hongsong-campaign/cards/fan-03-autumn.jpg" alt="重阳热爱盛典 · 国潮粗陶青瓷风" loading="lazy" />
-          </button>
-        </div>
-
-        <div class="fan-meta-bar" id="fanPills">
-          <button type="button" class="fan-pill" data-fan-pick="0">新春松友春晚</button>
-          <button type="button" class="fan-pill is-active" data-fan-pick="1">暑期好课狂欢</button>
-          <button type="button" class="fan-pill" data-fan-pick="2">重阳热爱盛典</button>
-        </div>
+      <div class="sec-head visual-section-head"><h2 class="sec-title">主题活动视觉</h2></div>
+      <figure class="theme-motion">
+        <video data-passive-video loop muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback poster="./assets/hongsong-campaign/motion-photo-poster.jpg" aria-label="春日摄影季三维动态视觉">
+          <source src="./assets/hongsong-campaign/motion-photography.mp4" type="video/mp4" />
+        </video>
+      </figure>
+      <div class="theme-posters">
+        <figure><img src="./assets/hongsong-campaign/fan-02-summer.jpg" alt="暑期好课狂欢" loading="lazy" decoding="async" /></figure>
+        <figure><img src="./assets/hongsong-campaign/fan-03-autumn.jpg" alt="重阳热爱盛典" loading="lazy" decoding="async" /></figure>
       </div>
     </section>
     <section id="sec-preheat" class="container case-section">
       <div class="sec-head visual-section-head"><h2 class="sec-title">年度盛典视觉</h2></div>
       <div class="hero-kv-frame">
-        <video preload="none" loop muted playsinline poster="./assets/hongsong-campaign/main-kv-16x9.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
+        <video data-passive-video preload="none" loop muted playsinline disablepictureinpicture disableremoteplayback poster="./assets/hongsong-campaign/main-kv-16x9.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
           <source src="./assets/hongsong-campaign/motion-bell-opener.mp4" type="video/mp4" />
         </video>
       </div>
@@ -115,10 +110,8 @@
       <div class="sec-head visual-section-head"><h2 class="sec-title">荣誉与分享视觉</h2></div>
       <div class="closing-grid">
         <figure class="trophy-video-card">
-          <video preload="none" loop muted playsinline poster="./assets/hongsong-campaign/award-trophy.jpg">
-            <source src="./assets/hongsong-campaign/motion-trophy-loop.mp4" type="video/mp4" />
-          </video>
-          <figcaption class="poster-cap"><strong>盛典荣誉奖杯</strong><span>循环动效</span></figcaption>
+          <img src="./assets/hongsong-campaign/award-trophy.jpg" alt="盛典荣誉奖杯" loading="lazy" decoding="async" />
+          <figcaption class="poster-cap"><strong>盛典荣誉奖杯</strong></figcaption>
         </figure>
 
         <div class="closing-right-col">
@@ -157,6 +150,6 @@
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
 
-  <script src="./hongsong-campaign.js?v=14"></script>
+  <script src="./hongsong-campaign.js?v=15"></script>
 </body>
 </html>

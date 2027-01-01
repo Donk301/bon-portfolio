@@ -373,7 +373,7 @@
   }
 
   document.querySelectorAll('video').forEach(video => {
-    const isBanner = video.id === 'campaignBannerVideo';
+    const isBanner = video.id === 'campaignBannerVideo' || video.hasAttribute('data-passive-video');
     if (isBanner) { video.muted = true; if (reduced.matches) video.pause(); }
     let onScreen = false;
     const update = () => {
@@ -498,12 +498,65 @@
   });
   renderFan(fanCenter);
 
-  // 5. Static, complete course poster gallery. The animated reel remains above.
-  const courseGallery = document.getElementById('coursePosterGallery');
-  if (courseGallery) {
-    courseGallery.innerHTML = CORRIDOR_DATA.map(item =>
-      `<figure class="course-poster" data-zoom="${item.src}" data-original="${item.src}"><img src="${cardUrl(item.src)}" alt="${item.title}" width="566" height="850" loading="lazy" decoding="async" /></figure>`
-    ).join('');
+  // 5. Non-interactive 3D poster procession. A continuous phase, no discrete slide changes.
+  const courseReel = document.getElementById('courseReel');
+  if (courseReel) {
+    const cards = Array.from(courseReel.querySelectorAll('.course-reel-card'));
+    const n = cards.length;
+    let phase = 1, visible = false, raf = 0, last = null, cardW = 0;
+    const period = 4200;
+    function drawCourseReel() {
+      if (!cardW || reduced.matches) return;
+      cards.forEach((card, index) => {
+        // Wrap only behind the invisible ends, so every poster enters and exits continuously.
+        const d = ((index - phase + n / 2) % n + n) % n - n / 2;
+        const a = Math.abs(d);
+        const x = d * cardW * 1.105;
+        const z = -cardW * 0.245 * d * d;
+        const angle = Math.max(-68, Math.min(68, 25 * d));
+        const opacity = 1 - clamp01((a - 2.65) / 0.55);
+        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(3)}px, 0, ${z.toFixed(3)}px) rotateY(${angle.toFixed(3)}deg)`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.visibility = opacity <= 0 ? 'hidden' : 'visible';
+      });
+    }
+    function measureCourseReel() {
+      if (reduced.matches) {
+        courseReel.classList.remove('is-motion');
+        cards.forEach(card => { card.removeAttribute('style'); });
+        return;
+      }
+      courseReel.classList.add('is-motion');
+      const w = courseReel.clientWidth;
+      const h = courseReel.clientHeight;
+      cardW = Math.min(w * (w < 660 ? .56 : .268), h * .57);
+      courseReel.style.setProperty('--course-width', cardW + 'px');
+      drawCourseReel();
+    }
+    function courseTick(now) {
+      raf = 0;
+      if (!visible || document.hidden || reduced.matches) { last = null; return; }
+      if (last !== null) phase = (phase + Math.min(50, now - last) / period) % n;
+      last = now;
+      drawCourseReel();
+      raf = requestAnimationFrame(courseTick);
+    }
+    function syncCourseMotion() {
+      if (visible && !document.hidden && !reduced.matches) {
+        if (!raf) { last = null; raf = requestAnimationFrame(courseTick); }
+      } else {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0; last = null;
+      }
+    }
+    measureCourseReel();
+    new ResizeObserver(measureCourseReel).observe(courseReel);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncCourseMotion();
+    }).observe(courseReel);
+    document.addEventListener('visibilitychange', syncCourseMotion);
+    reduced.addEventListener('change', () => { measureCourseReel(); syncCourseMotion(); });
   }
 
   // Legacy curved coverflow support for earlier previews.
