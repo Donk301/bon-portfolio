@@ -1,15 +1,15 @@
 /* ============================================================================
- * DENGWO 1.0 · Kalan-Style Editorial & Interactive UI Showcase
- * Spliced seamlessly underneath 拾光公园 (hongsong-xuetang) inside .udl-case-media
+ * DENGWO · Airy Frosted Glass UI Showcase (Zero Black Blocks, Luminous Light)
+ * Inspired by Kalan's airy editorial pacing & frosted glass craft
  * ============================================================================ */
 
 .dw-kalan-root {
   width: 100%;
   margin-top: clamp(56px, 6vw, 92px);
   padding-top: clamp(44px, 5vw, 72px);
-  border-top: 1px solid rgba(22, 22, 24, 0.08);
+  border-top: 1px solid rgba(22, 26, 36, 0.08);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif;
-  color: #1a1a1a;
+  color: #18202c;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-/* Top Section Title (Matches Kalan "MIUI AROUND MUSIC 1.0" Header) */
+/* Header */
 .dw-kalan-header {
   display: flex;
   align-items: baseline;
@@ -34,16 +34,16 @@
   font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #1a1a1a;
+  color: #18202c;
 }
 
 .dw-kalan-subtag {
   font-size: 12.5px;
-  color: #858891;
-  letter-spacing: 0.04em;
+  color: #7c8798;
+  letter-spacing: 0.02em;
 }
 
-/* Seamless Vertical Band Stack (Zero gaps, sharp 0px edges like Kalan slides) */
+/* Seamless Band Stack */
 .dw-kalan-stack {
   width: 100%;
   display: flex;
@@ -60,12 +60,12 @@
 }
 
 /* --------------------------------------------------------------------------
- * BAND 1: Luminous Translucent Cyan-Cobalt Arc Hero (1:1 Kalan 02-1)
+ * BAND 1: Luminous Sky-Glass Arc Hero
  * -------------------------------------------------------------------------- */
 .dw-band-hero {
-  aspect-ratio: 16 / 9.2;
+  aspect-ratio: 16 / 9;
   min-height: 360px;
-  background: linear-gradient(118deg, #f3fbff 0%, #ddf4ff 32%, #7ad8ff 68%, #47a6ff 100%);
+  background: linear-gradient(122deg, #f4fbff 0%, #dff3ff 34%, #8dd8ff 72%, #59aef9 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -82,45 +82,45 @@
   aspect-ratio: 1;
   left: -8%;
   top: 22%;
-  background: radial-gradient(circle at 60% 24%, rgba(72, 198, 255, 0.56), rgba(145, 227, 255, 0.14) 68%, transparent 100%);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: radial-gradient(circle at 60% 24%, rgba(92, 204, 255, 0.5), rgba(255, 255, 255, 0.2) 68%, transparent 100%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
 .dw-hero-arc.a2 {
-  width: 82%;
+  width: 80%;
   aspect-ratio: 1;
-  left: 9%;
+  left: 10%;
   top: 40%;
-  background: radial-gradient(circle at 52% 20%, rgba(56, 186, 255, 0.62), rgba(124, 219, 255, 0.18) 62%, transparent 100%);
-  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: radial-gradient(circle at 52% 20%, rgba(76, 192, 255, 0.55), rgba(255, 255, 255, 0.24) 64%, transparent 100%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
 }
 
 .dw-hero-arc.a3 {
-  width: 52%;
+  width: 50%;
   aspect-ratio: 1;
-  left: 29%;
+  left: 30%;
   top: 52%;
-  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.34), rgba(105, 214, 255, 0.18) 70%, transparent 100%);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.44), rgba(145, 224, 255, 0.16) 72%, transparent 100%);
 }
 
 .dw-hero-wordmark {
   position: relative;
   z-index: 2;
-  font-size: clamp(22px, 2.4vw, 34px);
+  font-size: clamp(22px, 2.5vw, 34px);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: #ffffff;
-  text-shadow: 0 4px 24px rgba(24, 128, 214, 0.25);
+  text-shadow: 0 6px 28px rgba(39, 138, 224, 0.26);
 }
 
 /* --------------------------------------------------------------------------
- * BAND 2: Editorial Overview + Objectives + Wireframe + 3 Pillars (1:1 02-2..4)
+ * BAND 2: Airy Editorial Overview + Concept Line + 3 Pillars
  * -------------------------------------------------------------------------- */
 .dw-band-overview {
   background:
-    radial-gradient(circle at 72% 100%, rgba(92, 214, 255, 0.18), transparent 46%),
-    #f9fafb;
-  padding: clamp(56px, 6.5vw, 96px) clamp(32px, 6vw, 84px) 0;
+    radial-gradient(circle at 76% 100%, rgba(120, 214, 255, 0.22), transparent 48%),
+    #f8fafd;
+  padding: clamp(54px, 6vw, 90px) clamp(32px, 6vw, 84px) 0;
 }
 
 .dw-ov-grid {
@@ -128,70 +128,66 @@
   grid-template-columns: 0.85fr 1.15fr;
   gap: clamp(28px, 5vw, 72px);
   align-items: end;
-  padding-bottom: clamp(48px, 5.5vw, 84px);
-  border-bottom: 1px solid rgba(22, 22, 24, 0.08);
+  padding-bottom: clamp(44px, 5vw, 74px);
+  border-bottom: 1px solid rgba(24, 32, 44, 0.07);
 }
 
 .dw-ov-name {
   margin: 0 0 6px;
   font-size: clamp(20px, 1.9vw, 26px);
   font-weight: 700;
-  color: #161618;
-  letter-spacing: -0.01em;
+  color: #18202c;
 }
 
 .dw-ov-en {
   margin: 0;
-  font-size: 14px;
-  color: #a1a5ae;
-  font-weight: 400;
+  font-size: 13.5px;
+  color: #93a0b2;
 }
 
 .dw-ov-copy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .dw-ov-copy p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.85;
-  color: #3f434a;
+  color: #465060;
 }
 
-.dw-ov-copy p.is-sub {
-  font-size: 12px;
-  line-height: 1.75;
-  color: #9ba0aa;
+.dw-ov-copy p.is-lead {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #18202c;
 }
 
 .dw-ov-objectives {
-  padding: clamp(28px, 3.5vw, 44px) 0 clamp(40px, 5vw, 68px);
+  padding: clamp(26px, 3.2vw, 40px) 0 clamp(36px, 4.5vw, 58px);
 }
 
 .dw-objectives-tag {
   display: inline-block;
-  font-size: clamp(18px, 1.8vw, 24px);
+  font-size: clamp(18px, 1.8vw, 23px);
   font-weight: 700;
   font-style: italic;
-  color: #29b6f6;
-  letter-spacing: -0.01em;
+  color: #36a8f5;
 }
 
-/* Concept Statement + Fine Cyan Geometric Wireframe */
+/* Statement */
 .dw-band-statement {
   background: #ffffff;
-  border-top: 1px solid rgba(22, 22, 24, 0.06);
-  border-bottom: 1px solid rgba(22, 22, 24, 0.06);
-  padding: clamp(52px, 6vw, 84px) clamp(32px, 6vw, 84px);
+  border-top: 1px solid rgba(24, 32, 44, 0.06);
+  border-bottom: 1px solid rgba(24, 32, 44, 0.06);
+  padding: clamp(48px, 5.5vw, 78px) clamp(32px, 6vw, 84px);
 }
 
 .dw-statement-wire {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.75;
 }
 
 .dw-statement-inner {
@@ -202,15 +198,14 @@
 .dw-slash-glyph {
   display: inline-flex;
   gap: 3px;
-  margin-bottom: 18px;
-  font-size: 20px;
+  margin-bottom: 16px;
+  font-size: 19px;
   font-weight: 800;
   font-style: italic;
-  letter-spacing: -0.05em;
 }
 
-.dw-slash-glyph span:first-child { color: #161618; }
-.dw-slash-glyph span:last-child { color: #c7cbd4; }
+.dw-slash-glyph span:first-child { color: #36a8f5; }
+.dw-slash-glyph span:last-child { color: #cde6fa; }
 
 .dw-statement-line {
   margin: 0;
@@ -218,41 +213,40 @@
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.02em;
-  color: #b4b8c2;
+  color: #b4becd;
 }
 
 .dw-statement-line strong {
-  color: #161618;
-  font-weight: 700;
+  color: #18202c;
 }
 
-/* 3-Column Pillars */
+/* 3 Pillars */
 .dw-band-pillars {
   background: #ffffff;
-  padding: clamp(48px, 5.5vw, 76px) clamp(32px, 6vw, 84px);
-  border-bottom: 1px solid rgba(22, 22, 24, 0.07);
+  padding: clamp(44px, 5vw, 72px) clamp(32px, 6vw, 84px);
+  border-bottom: 1px solid rgba(24, 32, 44, 0.06);
 }
 
 .dw-pillars-head {
-  margin-bottom: clamp(32px, 4vw, 52px);
+  margin-bottom: clamp(28px, 3.6vw, 46px);
 }
 
 .dw-pillars-title {
-  margin: 0 0 8px;
-  font-size: clamp(20px, 2vw, 28px);
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2vw, 27px);
   font-weight: 700;
-  color: #161618;
+  color: #18202c;
 }
 
 .dw-pillars-title span {
-  color: #a6aab3;
+  color: #9ba7b8;
   font-weight: 400;
 }
 
 .dw-pillars-sub {
   margin: 0;
-  font-size: 12.5px;
-  color: #9ba0aa;
+  font-size: 13px;
+  color: #8c98a9;
 }
 
 .dw-pillars-grid {
@@ -265,30 +259,31 @@
   margin: 0 0 8px;
   font-size: 14.5px;
   font-weight: 600;
-  color: #161618;
+  color: #18202c;
 }
 
 .dw-pillar-col p {
   margin: 0;
   font-size: 12.5px;
   line-height: 1.75;
-  color: #848994;
+  color: #7c8798;
 }
 
 /* --------------------------------------------------------------------------
- * SHARED REALISTIC BLACK-TITANIUM IPHONE HARDWARE MOCKUP
+ * SHARED LIGHT TITANIUM-SILVER GLASS IPHONE FRAME (Airy, Luminous, Zero Black)
  * -------------------------------------------------------------------------- */
 .dw-phone {
   position: relative;
-  width: 276px;
+  width: 280px;
   aspect-ratio: 9 / 19.3;
   border-radius: 44px;
-  padding: 9px;
-  background: linear-gradient(145deg, #2b2c31 0%, #101114 48%, #222328 100%);
+  padding: 8px;
+  background: linear-gradient(145deg, #f3f6fa 0%, #d4dce6 48%, #e8edf4 100%);
   box-shadow:
-    0 34px 70px -18px rgba(0, 0, 0, 0.36),
-    0 10px 24px -10px rgba(0, 0, 0, 0.2),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    0 32px 68px -20px rgba(32, 54, 84, 0.22),
+    0 10px 24px -10px rgba(32, 54, 84, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.92),
+    inset 0 0 0 2.5px rgba(154, 168, 188, 0.35);
   flex-shrink: 0;
   user-select: none;
 }
@@ -299,19 +294,14 @@
   height: 100%;
   border-radius: 36px;
   overflow: hidden;
-  background: #ffffff;
+  background: #fbfcfe;
   display: flex;
   flex-direction: column;
   font-size: 12px;
-  color: #111113;
+  color: #18202c;
 }
 
-.dw-phone-screen.is-dark {
-  background: #0d0e11;
-  color: #ffffff;
-}
-
-/* iOS Status Bar + Dynamic Island */
+/* Status Bar + Soft Pill Notch */
 .dw-status-bar {
   position: relative;
   z-index: 12;
@@ -324,6 +314,7 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   flex-shrink: 0;
+  color: #243040;
 }
 
 .dw-status-bar.is-overlay {
@@ -332,6 +323,7 @@
   left: 0;
   right: 0;
   color: #ffffff;
+  text-shadow: 0 1px 6px rgba(20, 44, 76, 0.28);
 }
 
 .dw-island {
@@ -339,10 +331,10 @@
   left: 50%;
   top: 9px;
   transform: translateX(-50%);
-  width: 76px;
-  height: 21px;
+  width: 72px;
+  height: 20px;
   border-radius: 99px;
-  background: #000000;
+  background: #232c3a;
 }
 
 .dw-status-icons {
@@ -394,77 +386,165 @@
   bottom: 7px;
   left: 50%;
   transform: translateX(-50%);
-  width: 96px;
+  width: 92px;
   height: 4px;
   border-radius: 99px;
-  background: rgba(17, 17, 19, 0.22);
+  background: rgba(24, 32, 44, 0.16);
   z-index: 15;
 }
 
-.dw-phone-screen.is-dark .dw-home-ind,
 .dw-home-ind.is-light {
-  background: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.56);
+}
+
+/* Shared Frosted Glass Utility */
+.dw-glass-dock {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 10px;
+  height: 46px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  color: #18202c;
+  padding: 0 10px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 12px 28px -8px rgba(38, 76, 126, 0.18), 0 2px 6px rgba(38, 76, 126, 0.06);
+  z-index: 10;
+}
+
+.dw-dock-disc {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #eef6ff, #dcecff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.dw-dock-disc img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.dw-dock-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.dw-dock-meta strong {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #18202c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dw-dock-meta span {
+  display: block;
+  font-size: 9px;
+  color: #6b788a;
+}
+
+.dw-dock-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: #2f88ff;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(47, 136, 255, 0.34);
+  transition: transform 180ms ease;
+}
+
+.dw-dock-btn:hover {
+  transform: scale(1.06);
 }
 
 /* --------------------------------------------------------------------------
- * BAND 3: "Just · real arrival" Editorial Split (1:1 Kalan 02-4..5)
+ * BAND 3: "Just · be there" Airy Studio Split
  * -------------------------------------------------------------------------- */
 .dw-band-just {
-  background: #f2f3f5;
-  padding: clamp(56px, 6vw, 88px) clamp(32px, 6vw, 84px);
+  background: linear-gradient(135deg, #f3f6fa 0%, #eaf2fb 100%);
+  padding: clamp(54px, 6vw, 84px) clamp(32px, 6vw, 84px);
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  min-height: 420px;
+  min-height: 410px;
 }
 
 .dw-just-copy h3 {
-  margin: 0 0 18px;
-  font-size: clamp(34px, 4vw, 54px);
+  margin: 0 0 16px;
+  font-size: clamp(34px, 4vw, 52px);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.03em;
-  color: #111113;
+  color: #18202c;
 }
 
 .dw-just-copy p {
   margin: 0;
   font-size: 13.5px;
-  color: #6e737d;
+  color: #6d7a8c;
 }
 
 .dw-just-phone-wrap {
   position: relative;
   display: flex;
   justify-content: center;
-  height: 330px;
+  height: 320px;
 }
 
 .dw-just-phone-wrap .dw-phone {
   position: absolute;
-  top: -12px;
-  transform: rotate(-28deg);
-  width: 268px;
+  top: -10px;
+  transform: rotate(-26deg);
+  width: 266px;
 }
 
 /* --------------------------------------------------------------------------
- * BAND 4: Pure #000000 Dark Spotlight — "周围" Home Screen (1:1 Kalan 02-5..6)
+ * BAND 4: Luminous Sky-Blue Glass Spotlight (Replaces Black Block!)
  * -------------------------------------------------------------------------- */
-.dw-band-spotlight {
-  background: #000000;
+.dw-band-sky {
+  background: linear-gradient(135deg, #56b0f6 0%, #489ef0 55%, #66c2fc 100%);
   padding: clamp(56px, 6vw, 84px) 24px 0;
   display: flex;
   justify-content: center;
   align-items: flex-end;
 }
 
-.dw-band-spotlight .dw-phone {
-  width: 318px;
-  margin-bottom: -116px;
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+.dw-sky-ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
-/* Inside Phone: "周围" Light Home UI */
+.dw-band-sky .dw-phone {
+  position: relative;
+  z-index: 2;
+  width: 318px;
+  margin-bottom: -112px;
+}
+
+/* Inside Phone: Airy "周围" Home UI */
 .dw-app-top {
   padding: 6px 16px 8px;
   display: flex;
@@ -479,7 +559,7 @@
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #111113;
+  color: #18202c;
 }
 
 .dw-brand-bars {
@@ -492,32 +572,33 @@
   display: block;
   width: 2.5px;
   border-radius: 99px;
-  background: #111113;
+  background: #2f88ff;
 }
 
-.dw-brand-bars i:nth-child(1) { height: 7px; }
-.dw-brand-bars i:nth-child(2) { height: 13px; background: #1b6ef3; }
-.dw-brand-bars i:nth-child(3) { height: 10px; }
-.dw-brand-bars i:nth-child(4) { height: 6px; }
+.dw-brand-bars i:nth-child(1) { height: 7px; opacity: 0.45; }
+.dw-brand-bars i:nth-child(2) { height: 13px; }
+.dw-brand-bars i:nth-child(3) { height: 10px; opacity: 0.72; }
+.dw-brand-bars i:nth-child(4) { height: 6px; opacity: 0.38; }
 
 .dw-avatar-sm {
   width: 26px;
   height: 26px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(24, 48, 84, 0.14);
 }
 
 .dw-search-pill {
   margin: 2px 16px 12px;
   height: 32px;
   border-radius: 99px;
-  background: #f2f3f6;
+  background: #f0f4fa;
   padding: 0 12px;
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #9398a3;
+  color: #8b97a8;
   font-size: 11px;
 }
 
@@ -531,40 +612,43 @@
 
 .dw-qcard {
   position: relative;
-  height: 76px;
-  border-radius: 14px;
+  height: 78px;
+  border-radius: 16px;
   overflow: hidden;
   padding: 9px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  color: #ffffff;
 }
 
-.dw-qcard.is-hero {
-  background: linear-gradient(135deg, #1b2232 0%, #2c3e5e 100%);
+.dw-qcard.is-sky {
+  background: linear-gradient(135deg, #dff1ff 0%, #c6e5ff 100%);
+  color: #163a63;
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
-.dw-qcard.is-coral {
-  background: linear-gradient(145deg, #e0523c 0%, #9b261c 100%);
+.dw-qcard.is-peach {
+  background: linear-gradient(145deg, #ffe8df 0%, #ffd5c6 100%);
+  color: #6b2b1d;
 }
 
-.dw-qcard.is-sand {
-  background: linear-gradient(145deg, #d7c7b2 0%, #a5927c 100%);
+.dw-qcard.is-mint {
+  background: linear-gradient(145deg, #e1f6ec 0%, #c5ecd9 100%);
+  color: #184d37;
 }
 
 .dw-qcard img.dw-q-3d {
   position: absolute;
-  right: -6px;
-  top: -4px;
+  right: -4px;
+  top: -2px;
   width: 56px;
   height: 56px;
   object-fit: contain;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 6px 10px rgba(30, 64, 112, 0.16));
 }
 
-.dw-qcard.is-coral img.dw-q-3d,
-.dw-qcard.is-sand img.dw-q-3d {
+.dw-qcard.is-peach img.dw-q-3d,
+.dw-qcard.is-mint img.dw-q-3d {
   right: 50%;
   transform: translateX(50%);
   top: 4px;
@@ -576,7 +660,7 @@
   position: relative;
   z-index: 2;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
 }
 
@@ -592,7 +676,7 @@
   padding: 0 16px 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #161618;
+  color: #18202c;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -616,9 +700,9 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1.05;
-  border-radius: 13px;
+  border-radius: 14px;
   overflow: hidden;
-  background: #16181e;
+  background: #e9eef5;
 }
 
 .dw-pcard-img img {
@@ -632,28 +716,28 @@
   position: absolute;
   left: 6px;
   bottom: 6px;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 99px;
-  background: rgba(16, 18, 24, 0.56);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  color: #18202c;
   font-size: 9px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .dw-pcard-cap {
   font-size: 10px;
-  line-height: 1.38;
-  color: #353840;
+  line-height: 1.4;
+  color: #4a5565;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-/* City Filter Pills + Mini Feed + Docked Dark Pill */
+/* City Pills & Mini Feed */
 .dw-city-pills {
-  padding: 0 16px 8px;
+  padding: 0 16px 9px;
   display: flex;
   gap: 6px;
   overflow: hidden;
@@ -661,23 +745,24 @@
 
 .dw-city-pill {
   border: 0;
-  padding: 4px 10px;
+  padding: 4.5px 11px;
   border-radius: 99px;
-  background: #f2f3f6;
-  color: #5b606b;
+  background: #eff3f8;
+  color: #5b6778;
   font-size: 10px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  transition: background 180ms ease, color 180ms ease;
 }
 
 .dw-city-pill:hover {
-  background: #e6e8ee;
+  background: #e2eaf4;
 }
 
 .dw-city-pill.is-active {
-  background: #111113;
+  background: #2f88ff;
   color: #ffffff;
+  box-shadow: 0 4px 10px rgba(47, 136, 255, 0.28);
 }
 
 .dw-mini-feed {
@@ -696,13 +781,12 @@
 .dw-mini-thumb {
   width: 34px;
   height: 34px;
-  border-radius: 9px;
-  background: #f3f5f8;
+  border-radius: 10px;
+  background: #f1f5fb;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  overflow: hidden;
 }
 
 .dw-mini-thumb img {
@@ -720,7 +804,7 @@
   display: block;
   font-size: 11px;
   font-weight: 600;
-  color: #161618;
+  color: #18202c;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -729,83 +813,14 @@
 .dw-mini-text span {
   display: block;
   font-size: 9.5px;
-  color: #8c919c;
-}
-
-.dw-dock-bar {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  height: 46px;
-  border-radius: 24px;
-  background: #1c1e24;
-  color: #ffffff;
-  padding: 0 12px 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-  z-index: 10;
-}
-
-.dw-dock-disc {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.dw-dock-disc img {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-}
-
-.dw-dock-meta {
-  flex: 1;
-  min-width: 0;
-}
-
-.dw-dock-meta strong {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.dw-dock-meta span {
-  display: block;
-  font-size: 9px;
-  color: rgba(255, 255, 255, 0.62);
-}
-
-.dw-dock-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10px;
-  cursor: pointer;
+  color: #8490a1;
 }
 
 /* --------------------------------------------------------------------------
- * BAND 5: Signature Vibrant Dual-Phone Interactive Showcase (1:1 Kalan 02-6..7)
+ * BAND 5: Sunlit Butter-Gold Dual-Phone Interactive Showcase (Kalan Meituan 04-7)
  * -------------------------------------------------------------------------- */
-.dw-band-vibrant {
-  background: linear-gradient(135deg, #eb64f6 0%, #c852f2 48%, #6d5cf7 100%);
+.dw-band-sunlit {
+  background: linear-gradient(135deg, #f6df8c 0%, #f2cf6d 55%, #f7e49e 100%);
   padding: clamp(56px, 6.5vw, 92px) clamp(20px, 4vw, 56px);
   display: flex;
   align-items: center;
@@ -814,7 +829,7 @@
   flex-wrap: wrap;
 }
 
-.dw-watermark-text {
+.dw-watermark-outline {
   position: absolute;
   inset: 0;
   display: flex;
@@ -825,27 +840,28 @@
   overflow: hidden;
 }
 
-.dw-watermark-text span {
-  font-size: clamp(92px, 14vw, 190px);
+.dw-watermark-outline span {
+  font-size: clamp(92px, 14vw, 188px);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.92;
   letter-spacing: -0.02em;
-  color: rgba(255, 255, 255, 0.11);
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(150, 114, 24, 0.18);
   white-space: nowrap;
 }
 
-.dw-band-vibrant .dw-phone {
+.dw-band-sunlit .dw-phone {
   position: relative;
   z-index: 2;
-  width: 286px;
+  width: 288px;
 }
 
-/* Full-Bleed Immersive Voice Capsule Screen (Right Phone — 1:1 Memories/Eli Lieb) */
-.dw-capsule-screen {
+/* Right Phone: Translucent Frosted Sky-Blue Glass Voice Card (1:1 Kalan Short Review Glass!) */
+.dw-glass-capsule-screen {
   position: relative;
   width: 100%;
   height: 100%;
-  background: #0a0b0e;
+  background: linear-gradient(180deg, #8ec3ec 0%, #5b97cb 48%, #487eb3 100%);
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -856,34 +872,42 @@
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 100%;
+  height: 62%;
   object-fit: cover;
-  filter: grayscale(18%) contrast(1.06);
-  transition: opacity 260ms ease;
 }
 
-.dw-capsule-grad {
+.dw-capsule-sky-fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 11, 14, 0.12) 0%, rgba(10, 11, 14, 0.15) 42%, rgba(8, 9, 12, 0.88) 70%, #07080a 100%);
+  background: linear-gradient(180deg, rgba(64, 112, 166, 0.08) 0%, rgba(74, 126, 178, 0.38) 38%, rgba(72, 122, 176, 0.92) 60%, #4b82ba 100%);
 }
 
 .dw-capsule-body {
   position: relative;
   z-index: 3;
-  padding: 0 20px 26px;
+  padding: 0 14px 22px;
+}
+
+.dw-capsule-glass-panel {
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  padding: 15px 15px 14px;
+  box-shadow: 0 14px 32px rgba(24, 58, 96, 0.18);
 }
 
 .dw-capsule-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .dw-capsule-title {
   margin: 0;
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #ffffff;
@@ -891,64 +915,87 @@
 
 .dw-capsule-loc {
   margin: 3px 0 10px;
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.68);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.dw-capsule-pills {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.dw-capsule-pills span {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dw-capsule-pills span.is-gold {
+  background: #f8e382;
+  border-color: #f8e382;
+  color: #3d330c;
 }
 
 .dw-capsule-quote {
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   font-size: 11.5px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.94);
 }
 
 .dw-heart-btn {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 0;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 180ms ease, color 180ms ease;
+  transition: transform 180ms ease, background 180ms ease;
 }
 
 .dw-heart-btn.is-liked {
-  color: #ff5a79;
-  transform: scale(1.12);
+  background: #ff6b86;
+  border-color: #ff6b86;
+  transform: scale(1.08);
 }
 
 .dw-player-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .dw-ctrl-ico {
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.88);
   font-size: 13px;
   padding: 4px;
   cursor: pointer;
 }
 
 .dw-play-circle {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 0;
   background: #ffffff;
-  color: #111113;
+  color: #2f88ff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 20px rgba(24, 62, 110, 0.24);
   transition: transform 180ms ease;
 }
 
@@ -958,11 +1005,11 @@
 
 .dw-scrubber {
   width: 100%;
-  height: 3px;
+  height: 3.5px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.28);
   overflow: hidden;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .dw-scrubber-fill {
@@ -977,25 +1024,15 @@
   display: flex;
   justify-content: space-between;
   font-size: 9px;
-  color: rgba(255, 255, 255, 0.45);
-  margin-bottom: 14px;
+  color: rgba(255, 255, 255, 0.72);
   font-variant-numeric: tabular-nums;
 }
 
-.dw-capsule-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 6px;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 11px;
-}
-
 /* --------------------------------------------------------------------------
- * BAND 6: Neutral Light-Gray 4-Phone Staggered Grid (1:1 Kalan 02-7..8)
+ * BAND 6: Airy Mist-Gray 4-Phone Staggered Grid (All Light & Glass!)
  * -------------------------------------------------------------------------- */
 .dw-band-grid4 {
-  background: #e3e4e6;
+  background: linear-gradient(180deg, #eef2f7 0%, #e7edf5 100%);
   padding: clamp(56px, 6.5vw, 96px) clamp(16px, 3.5vw, 44px);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1014,13 +1051,13 @@
 }
 
 .dw-grid4-slot.is-down {
-  margin-top: 44px;
+  margin-top: 42px;
 }
 
-/* Detail Screen (Phone 2 in Grid4) */
+/* Detail Screen (Phone 2) */
 .dw-detail-hero {
   position: relative;
-  height: 46%;
+  height: 45%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1041,7 +1078,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(16, 16, 18, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(44, 86, 134, 0.08) 0%, rgba(36, 72, 114, 0.56) 100%);
 }
 
 .dw-detail-hero-txt {
@@ -1057,23 +1094,23 @@
 
 .dw-detail-hero-txt span {
   font-size: 9.5px;
-  opacity: 0.78;
+  opacity: 0.9;
 }
 
 .dw-detail-list {
   flex: 1;
   background: #ffffff;
-  border-radius: 18px 18px 0 0;
+  border-radius: 20px 20px 0 0;
   margin-top: -14px;
   position: relative;
   z-index: 3;
-  padding: 12px 14px 56px;
+  padding: 12px 14px 58px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-/* Destination / Ranking Screen (Phone 3 in Grid4) */
+/* Destination / Ranking Screen (Phone 3) */
 .dw-rank-top3 {
   padding: 0 12px 10px;
   display: grid;
@@ -1083,12 +1120,11 @@
 
 .dw-rank-tile {
   aspect-ratio: 1;
-  border-radius: 11px;
+  border-radius: 13px;
   padding: 7px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #ffffff;
   font-size: 9px;
   font-weight: 700;
   position: relative;
@@ -1102,9 +1138,9 @@
   align-self: flex-end;
 }
 
-.dw-rank-tile.r1 { background: linear-gradient(145deg, #1f5f78, #123244); }
-.dw-rank-tile.r2 { background: linear-gradient(145deg, #2b6b45, #143622); }
-.dw-rank-tile.r3 { background: linear-gradient(145deg, #8b3036, #471519); }
+.dw-rank-tile.r1 { background: linear-gradient(145deg, #d7ecff, #b8dfff); color: #194574; }
+.dw-rank-tile.r2 { background: linear-gradient(145deg, #dcf4e7, #bcead2); color: #185139; }
+.dw-rank-tile.r3 { background: linear-gradient(145deg, #ffe7de, #ffd1c0); color: #742c1d; }
 
 .dw-rank-rows {
   padding: 0 12px;
@@ -1114,16 +1150,16 @@
 }
 
 .dw-rank-row {
-  border-radius: 12px;
+  border-radius: 13px;
   padding: 8px 10px;
   display: flex;
   align-items: center;
   gap: 9px;
 }
 
-.dw-rank-row.p1 { background: #fbf1ea; }
-.dw-rank-row.p2 { background: #edf4fc; }
-.dw-rank-row.p3 { background: #eef7f1; }
+.dw-rank-row.p1 { background: #fbf3eb; }
+.dw-rank-row.p2 { background: #edf5ff; }
+.dw-rank-row.p3 { background: #eef8f2; }
 
 .dw-rank-row img {
   width: 30px;
@@ -1135,41 +1171,115 @@
 .dw-rank-row strong {
   display: block;
   font-size: 10.5px;
-  color: #161618;
+  color: #18202c;
 }
 
 .dw-rank-row span {
   display: block;
   font-size: 8.5px;
-  color: #7c818c;
+  color: #798596;
   line-height: 1.4;
 }
 
-/* Dark Voice Transcript Screen (Phone 4 in Grid4) */
-.dw-lyrics-body {
-  padding: 16px 18px;
+/* Light Map Canvas Screen (Phone 4 — 1:1 Kalan Touch Maps!) */
+.dw-map-canvas {
+  position: relative;
+  flex: 1;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.72) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(rgba(255, 255, 255, 0.72) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(160deg, #edf2f8 0%, #e3ebf5 100%);
+  padding: 8px 12px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  justify-content: space-between;
 }
 
-.dw-lyrics-line {
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.24);
+.dw-map-pins {
+  position: relative;
+  height: 175px;
 }
 
-.dw-lyrics-line.is-now {
-  font-size: 17px;
+.dw-map-pin {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.dw-map-pin img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(32, 68, 118, 0.22));
+}
+
+.dw-map-pin span {
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(32, 68, 118, 0.14);
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #18202c;
+}
+
+.dw-map-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  padding-bottom: 10px;
+}
+
+.dw-map-card {
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid #ffffff;
+  padding: 9px;
+  box-shadow: 0 10px 22px -8px rgba(32, 64, 108, 0.14);
+}
+
+.dw-map-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #f8e36f;
+  color: #3a3109;
+  font-size: 8px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.dw-map-card strong {
+  display: block;
+  font-size: 10.5px;
+  color: #18202c;
+}
+
+.dw-map-card span {
+  display: block;
+  font-size: 8.5px;
+  color: #7c8798;
+  margin: 2px 0 7px;
+}
+
+.dw-map-cta {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #2f88ff;
   color: #ffffff;
+  font-size: 8.5px;
+  font-weight: 600;
 }
 
 /* --------------------------------------------------------------------------
- * BAND 7: Compact vs Expanded Interactive Geo-Fence Sheet (1:1 Kalan 02-8..9)
+ * BAND 7: Compact vs Expanded Frosted Glass Check-in Sheet (Zero Black!)
  * -------------------------------------------------------------------------- */
 .dw-band-sheet {
-  background: #f6f7f9;
+  background: linear-gradient(180deg, #f7f9fc 0%, #eff4fa 100%);
   padding: clamp(56px, 6vw, 88px) clamp(20px, 5vw, 64px);
   display: flex;
   align-items: center;
@@ -1182,18 +1292,20 @@
   width: 292px;
 }
 
-.dw-dark-sheet {
+.dw-frost-sheet {
   position: absolute;
-  left: 7px;
-  right: 7px;
-  bottom: 7px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
   border-radius: 26px;
-  background: #23252b;
-  color: #ffffff;
-  padding: 14px 14px 18px;
-  box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.34);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  color: #18202c;
+  padding: 14px 14px 16px;
+  box-shadow: 0 -10px 32px rgba(42, 82, 134, 0.14), 0 8px 24px rgba(42, 82, 134, 0.1);
   z-index: 12;
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dw-sheet-head {
@@ -1213,22 +1325,25 @@
 .dw-sheet-pill {
   height: 30px;
   border-radius: 99px;
-  border: 0;
-  background: rgba(255, 255, 255, 0.09);
-  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(47, 136, 255, 0.14);
+  background: rgba(235, 244, 255, 0.8);
+  color: #36506e;
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 180ms ease, color 180ms ease;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 
 .dw-sheet-pill.is-on {
-  background: #1b6ef3;
+  background: #2f88ff;
+  border-color: #2f88ff;
   color: #ffffff;
+  box-shadow: 0 4px 12px rgba(47, 136, 255, 0.3);
 }
 
 .dw-sheet-slider-card {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(240, 245, 252, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 14px;
   padding: 10px 12px;
   margin-bottom: 8px;
@@ -1238,15 +1353,16 @@
   display: flex;
   justify-content: space-between;
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  color: #3a4759;
   margin-bottom: 8px;
 }
 
 .dw-sheet-track {
   position: relative;
-  height: 16px;
+  height: 14px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(47, 136, 255, 0.14);
   overflow: hidden;
   cursor: pointer;
 }
@@ -1254,15 +1370,15 @@
 .dw-sheet-fill {
   height: 100%;
   border-radius: 99px;
-  background: #ffffff;
-  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(90deg, #58b4ff, #2f88ff);
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* --------------------------------------------------------------------------
- * BAND 8: Pure #000000 Dark Spotlight — System Widgets (1:1 Kalan 02-9..10)
+ * BAND 8: Soft Cloud-Lavender Glass Spotlight — Desktop Widgets (Zero Black!)
  * -------------------------------------------------------------------------- */
 .dw-band-widgets {
-  background: #000000;
+  background: linear-gradient(135deg, #dceeff 0%, #e7e6ff 52%, #d8f0ff 100%);
   padding: clamp(56px, 6vw, 84px) 24px 0;
   display: flex;
   justify-content: center;
@@ -1271,7 +1387,7 @@
 
 .dw-band-widgets .dw-phone {
   width: 318px;
-  margin-bottom: -110px;
+  margin-bottom: -108px;
 }
 
 .dw-wallpaper-screen {
@@ -1279,9 +1395,9 @@
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(circle at 20% 20%, rgba(210, 232, 255, 0.92), transparent 55%),
-    radial-gradient(circle at 80% 72%, rgba(28, 86, 128, 0.78), transparent 58%),
-    linear-gradient(180deg, #e7eff7 0%, #c6d8e8 48%, #223548 100%);
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.92), transparent 52%),
+    radial-gradient(circle at 82% 70%, rgba(126, 198, 255, 0.65), transparent 58%),
+    linear-gradient(180deg, #eef6ff 0%, #cfe6fb 54%, #a8d2f6 100%);
   padding: 46px 16px 24px;
   display: flex;
   flex-direction: column;
@@ -1303,12 +1419,13 @@
   justify-content: flex-end;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 28px rgba(46, 92, 146, 0.14);
 }
 
 .dw-wcard.is-cream {
-  background: linear-gradient(180deg, #fff9e6 0%, #f8efd2 100%);
-  color: #161618;
+  background: linear-gradient(180deg, rgba(255, 252, 238, 0.94) 0%, rgba(252, 242, 208, 0.88) 100%);
+  color: #242933;
 }
 
 .dw-wcard.is-cream img {
@@ -1320,9 +1437,10 @@
   object-fit: contain;
 }
 
-.dw-wcard.is-emerald {
-  background: radial-gradient(circle at 80% 15%, #2f8b57 0%, #102019 64%, #0c1010 100%);
-  color: #ffffff;
+.dw-wcard.is-mintglass {
+  background: linear-gradient(145deg, rgba(218, 248, 236, 0.9) 0%, rgba(164, 230, 206, 0.82) 100%);
+  backdrop-filter: blur(16px);
+  color: #144936;
 }
 
 .dw-wcard-stat {
@@ -1334,39 +1452,41 @@
 
 .dw-wcard-stat small {
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   margin-left: 2px;
   opacity: 0.78;
 }
 
 .dw-wcard-lbl {
   font-size: 10px;
-  opacity: 0.65;
+  opacity: 0.72;
   margin-top: 4px;
 }
 
 .dw-widget-wide {
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   padding: 14px;
   display: grid;
-  grid-template-columns: 74px 1fr;
+  grid-template-columns: 72px 1fr;
   gap: 12px;
   align-items: center;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 16px 34px rgba(46, 92, 146, 0.14);
 }
 
 .dw-vinyl-disc {
-  width: 74px;
-  height: 74px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  background: radial-gradient(circle, #2a2c33 24%, #111216 62%, #000000 100%);
+  background: linear-gradient(135deg, #d8ecff, #9ecfff);
+  padding: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-  transition: transform 600ms ease;
+  box-shadow: 0 8px 18px rgba(47, 136, 255, 0.22);
 }
 
 .dw-vinyl-disc.is-spinning {
@@ -1379,10 +1499,11 @@
 }
 
 .dw-vinyl-disc img {
-  width: 42px;
-  height: 42px;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   object-fit: cover;
+  border: 2px solid #ffffff;
 }
 
 .dw-wide-head {
@@ -1395,13 +1516,13 @@
 .dw-wide-head strong {
   display: block;
   font-size: 13px;
-  color: #111113;
+  color: #18202c;
 }
 
 .dw-wide-head span {
   display: block;
   font-size: 10px;
-  color: #8b909b;
+  color: #7c8798;
 }
 
 .dw-wide-play {
@@ -1409,13 +1530,14 @@
   height: 28px;
   border-radius: 50%;
   border: 0;
-  background: #111113;
+  background: #2f88ff;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 10px;
   cursor: pointer;
+  box-shadow: 0 4px 12px rgba(47, 136, 255, 0.32);
 }
 
 .dw-wide-pills {
@@ -1428,34 +1550,34 @@
 .dw-wide-pill {
   height: 24px;
   border-radius: 8px;
-  background: #eff1f5;
+  background: rgba(235, 244, 255, 0.85);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 10px;
-  color: #3a3d45;
+  color: #36506e;
 }
 
 .dw-wide-bar {
-  height: 7px;
+  height: 6px;
   border-radius: 99px;
-  background: #e6e8ee;
+  background: rgba(47, 136, 255, 0.16);
   overflow: hidden;
 }
 
 .dw-wide-bar i {
   display: block;
-  width: 54%;
+  width: 56%;
   height: 100%;
   border-radius: 99px;
-  background: #111113;
+  background: linear-gradient(90deg, #5eb8ff, #2f88ff);
 }
 
 /* --------------------------------------------------------------------------
- * BAND 9: Cool-Gray Blueprint 3D Landmark & Anti-Cheat Console (1:1 02-11..12)
+ * BAND 9: Airy Blueprint Frosted Glass 3D Badge Cabinet (Zero Black!)
  * -------------------------------------------------------------------------- */
 .dw-band-blueprint {
-  background: #cfcfd2;
+  background: linear-gradient(135deg, #e7eef6 0%, #dce7f3 100%);
   padding: clamp(56px, 6.5vw, 92px) clamp(20px, 5vw, 64px);
   display: flex;
   align-items: center;
@@ -1475,10 +1597,14 @@
 .dw-band-blueprint .dw-phone {
   position: relative;
   z-index: 2;
-  width: 286px;
+  width: 288px;
 }
 
-/* Left Dark Console Phone (1:1 TicPods Free Hardware Screen) */
+/* Left Light Glass 3D Badge Cabinet */
+.dw-cabinet-screen {
+  background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 54%, #ffffff 100%);
+}
+
 .dw-console-body {
   padding: 6px 16px 20px;
   display: flex;
@@ -1491,26 +1617,27 @@
   justify-content: space-between;
   align-items: center;
   font-size: 12.5px;
-  font-weight: 600;
-  margin-bottom: 10px;
+  font-weight: 700;
+  color: #18202c;
+  margin-bottom: 8px;
 }
 
 .dw-console-stage {
-  height: 132px;
+  height: 134px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .dw-console-stage::before {
   content: "";
   position: absolute;
-  width: 112px;
-  height: 112px;
+  width: 118px;
+  height: 118px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(27, 110, 243, 0.34), transparent 72%);
+  background: radial-gradient(circle, rgba(96, 182, 255, 0.3), rgba(255, 255, 255, 0.5) 56%, transparent 74%);
 }
 
 .dw-console-stage img {
@@ -1519,15 +1646,14 @@
   width: 118px;
   height: 118px;
   object-fit: contain;
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+  filter: drop-shadow(0 14px 20px rgba(38, 86, 146, 0.2));
 }
 
 .dw-console-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 13px;
 }
 
 .dw-cstat {
@@ -1538,14 +1664,15 @@
 
 .dw-cstat span {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+  color: #465466;
   font-variant-numeric: tabular-nums;
 }
 
 .dw-cstat-bar {
-  height: 3px;
+  height: 4px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(47, 136, 255, 0.14);
   overflow: hidden;
 }
 
@@ -1553,16 +1680,20 @@
   display: block;
   height: 100%;
   border-radius: 99px;
-  background: #35d07f;
+  background: #36c486;
 }
 
-.dw-cstat-bar i.is-amber { background: #f5b942; }
+.dw-cstat-bar i.is-sky { background: #2f88ff; }
+.dw-cstat-bar i.is-amber { background: #f2b43b; }
 
 .dw-console-card {
-  background: #17181d;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(47, 136, 255, 0.12);
   border-radius: 16px;
-  padding: 11px 12px;
+  padding: 10px 12px;
   margin-bottom: 9px;
+  box-shadow: 0 6px 18px -8px rgba(42, 82, 134, 0.12);
 }
 
 .dw-console-card-hd {
@@ -1570,22 +1701,23 @@
   justify-content: space-between;
   align-items: center;
   font-size: 10.5px;
-  color: rgba(255, 255, 255, 0.86);
-  margin-bottom: 9px;
+  font-weight: 600;
+  color: #243040;
+  margin-bottom: 8px;
 }
 
 .dw-scene-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 7px;
+  gap: 6px;
 }
 
 .dw-scene-btn {
-  height: 30px;
+  height: 29px;
   border-radius: 9px;
   border: 0;
-  background: #23252c;
-  color: rgba(255, 255, 255, 0.78);
+  background: #eef3fa;
+  color: #4b5a6e;
   font-size: 10px;
   font-weight: 600;
   cursor: pointer;
@@ -1593,8 +1725,9 @@
 }
 
 .dw-scene-btn.is-active {
-  background: #1b6ef3;
+  background: #2f88ff;
   color: #ffffff;
+  box-shadow: 0 4px 10px rgba(47, 136, 255, 0.28);
 }
 
 .dw-level-row {
@@ -1606,21 +1739,22 @@
 .dw-level-btn {
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.55);
+  color: #7c8798;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  font-size: 9px;
+  font-size: 9.5px;
+  font-weight: 500;
   cursor: pointer;
-  padding: 4px 0;
+  padding: 3px 0;
 }
 
 .dw-level-dot {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #25272f;
+  background: #edf3fa;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1631,15 +1765,16 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
+  background: #9db0c7;
 }
 
 .dw-level-btn.is-active {
-  color: #ffffff;
+  color: #18202c;
+  font-weight: 600;
 }
 
 .dw-level-btn.is-active .dw-level-dot {
-  background: #1b6ef3;
+  background: #2f88ff;
 }
 
 .dw-level-btn.is-active .dw-level-dot::after {
@@ -1650,7 +1785,7 @@
   width: 28px;
   height: 16px;
   border-radius: 99px;
-  background: #ffffff;
+  background: #2f88ff;
   position: relative;
   border: 0;
   cursor: pointer;
@@ -1665,44 +1800,67 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #111113;
+  background: #ffffff;
   transition: transform 180ms ease;
 }
 
 .dw-toggle-pill.is-off {
-  background: rgba(255, 255, 255, 0.22);
+  background: #d2dce8;
 }
 
 .dw-toggle-pill.is-off::after {
   transform: translateX(-12px);
-  background: #ffffff;
 }
 
-/* Right Dark Lockscreen Phone (1:1 Multi-Device Arrival Cards) */
+/* Right Light Atmospheric Lockscreen & Frosted Proximity Cards */
 .dw-lock-screen {
   position: relative;
   width: 100%;
   height: 100%;
   background:
-    linear-gradient(148deg, #1b1d23 0%, #0b0c10 46%, #1f222a 100%);
-  padding: 44px 12px 20px;
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.85), transparent 50%),
+    radial-gradient(circle at 80% 75%, rgba(164, 212, 255, 0.85), transparent 55%),
+    linear-gradient(160deg, #dceeff 0%, #c4e1fb 50%, #d9e8fb 100%);
+  padding: 46px 12px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
+.dw-lock-clock {
+  text-align: center;
+  color: #1c3454;
+  margin-bottom: 14px;
+}
+
+.dw-lock-clock strong {
+  display: block;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.dw-lock-clock span {
+  font-size: 10.5px;
+  color: rgba(28, 52, 84, 0.65);
+}
+
 .dw-lock-cards {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .dw-lock-card {
-  border-radius: 16px;
-  background: rgba(34, 36, 44, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   padding: 11px 12px;
-  color: #ffffff;
+  color: #18202c;
+  box-shadow: 0 10px 24px -8px rgba(42, 82, 134, 0.14);
 }
 
 .dw-lock-card-top {
@@ -1721,12 +1879,13 @@
 .dw-lock-card-top strong {
   display: block;
   font-size: 11px;
+  color: #18202c;
 }
 
 .dw-lock-card-top span {
   display: block;
   font-size: 9px;
-  color: rgba(255, 255, 255, 0.56);
+  color: #6b788a;
 }
 
 .dw-lock-dock {
@@ -1739,8 +1898,9 @@
 .dw-lock-dock i {
   display: block;
   aspect-ratio: 1;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.85);
 }
 
 /* Responsive */
