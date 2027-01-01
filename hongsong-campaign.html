@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./hongsong-campaign.css?v=13" />
+  <link rel="stylesheet" href="./hongsong-campaign.css?v=14" />
 </head>
 <body data-reel="campaign">
   <header class="container case-back-nav">
@@ -16,14 +16,10 @@
     <span class="top-right-label">运营活动视觉</span>
   </header>
   <main id="top">
-    <section class="container hero-reel-wrap" aria-label="七张红松兴趣课堂海报连续展示">
-      <div class="hero-reel-stage" id="heroReelStage">
-        <div class="hero-reel-canvas" id="heroReelCanvas" aria-hidden="true">
-          <div class="reel-layer reel-poster-stage" id="reelPosterStage">
-            <div class="reel-poster-viewport" id="reelPosterViewport"></div>
-          </div>
-        </div>
-      </div>
+    <section class="campaign-motion-banner" aria-label="红松松友盛典奖杯动态主视觉">
+      <video id="campaignBannerVideo" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="./assets/hongsong-campaign/award-trophy.jpg" aria-label="红松好课季奖杯动画">
+        <source src="./assets/hongsong-campaign/motion-trophy-loop.mp4" type="video/mp4" />
+      </video>
     </section>
 
     <section class="container udl-editorial-block">
@@ -161,6 +157,6 @@
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
 
-  <script src="./hongsong-campaign.js?v=13"></script>
+  <script src="./hongsong-campaign.js?v=14"></script>
 </body>
 </html>

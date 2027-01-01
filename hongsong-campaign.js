@@ -359,23 +359,29 @@
     const match = location.hash.match(/^#t=(\d+)$/) || location.search.match(/[?&]t=(\d+)/);
     window.__seekHeroReel(match ? Number(match[1]) : null);
   }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    syncReel();
-  }).observe(canvasEl);
-  new ResizeObserver(syncReel).observe(canvasEl);
-  window.addEventListener('hashchange', syncSeekFromUrl);
-  document.addEventListener('visibilitychange', syncReel);
-  reduced.addEventListener('change', syncReel);
-  syncSeekFromUrl();
+  if (canvasEl) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncReel();
+    }).observe(canvasEl);
+    new ResizeObserver(syncReel).observe(canvasEl);
+    window.addEventListener('hashchange', syncSeekFromUrl);
+    document.addEventListener('visibilitychange', syncReel);
+    reduced.addEventListener('change', syncReel);
+    syncSeekFromUrl();
+
+  }
 
   document.querySelectorAll('video').forEach(video => {
+    const isBanner = video.id === 'campaignBannerVideo';
+    if (isBanner) { video.muted = true; if (reduced.matches) video.pause(); }
     let onScreen = false;
     const update = () => {
       if (onScreen && !document.hidden && !reduced.matches) {
-        video.play().catch(() => { video.controls = true; });
+        video.play().catch(() => { if (!isBanner) video.controls = true; });
       } else video.pause();
-      if (reduced.matches) video.controls = true;
+      if (reduced.matches && !isBanner) video.controls = true;
+      if (isBanner) video.controls = false;
     };
     new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;

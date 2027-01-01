@@ -852,3 +852,20 @@ a { color: inherit; text-decoration: none; }
 @media(prefers-reduced-motion: reduce) {
   .course-poster:hover, .visual-frame:hover { transform: none; }
 }
+
+
+/* Campaign-only full-bleed video banner. Hide the baked-in side matte. */
+.campaign-motion-banner {
+  width: 100%;
+  aspect-ratio: 1216 / 720;
+  background: #f7f7f8;
+  overflow: hidden;
+}
+.campaign-motion-banner video {
+  display: block;
+  width: calc(100% * 1280 / 1216);
+  max-width: none;
+  height: auto;
+  transform: translateX(-2.5%);
+  pointer-events: none;
+}
