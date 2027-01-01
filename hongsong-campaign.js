@@ -125,18 +125,18 @@
     });
   }
 
-  // Phase 6 Uniform-Size Campaign Posters
+  // Phase 6: approved interest-course posters, in the same order as the gallery.
   const cardUrl = src => src.replace('/hongsong-campaign/', '/hongsong-campaign/cards/');
-  const LEARNING_POSTERS = [
-    './assets/hongsong-campaign/corridor-01-vocal.jpg',
-    './assets/hongsong-campaign/corridor-02-calligraphy.jpg',
-    './assets/hongsong-campaign/corridor-03-painting.jpg',
-    './assets/hongsong-campaign/corridor-04-piano.jpg',
-    './assets/hongsong-campaign/corridor-05-tea.jpg',
-    './assets/hongsong-campaign/corridor-06-travel.jpg',
-    './assets/hongsong-campaign/corridor-07-wellness.jpg',
-    './assets/hongsong-campaign/corridor-08-gala.jpg',
+  const CORRIDOR_DATA = [
+    { src: './assets/hongsong-campaign/corridor-01-vocal.jpg', title: '声乐课堂 · 放声高歌', sub: '舞台光影、真实歌唱情绪与手工变形标题' },
+    { src: './assets/hongsong-campaign/corridor-02-calligraphy.jpg', title: '书法课堂 · 一笔一画', sub: '宣纸肌理、笔触细节与书法大字' },
+    { src: './assets/hongsong-campaign/corridor-03-painting.jpg', title: '国画课堂 · 山水入画', sub: '青绿色与国画笔墨互相呼应' },
+    { src: './assets/hongsong-campaign/corridor-09-guzheng.jpg', title: '古筝课堂 · 一弦一韵', sub: '琴弦线条与现代艺术字相呼应' },
+    { src: './assets/hongsong-campaign/corridor-05-tea.jpg', title: '茶艺课堂 · 一盏好茶', sub: '茶汤、器物和暖色光影' },
+    { src: './assets/hongsong-campaign/corridor-06-travel.jpg', title: '摄影课堂 · 带上相机', sub: '山野的纵深与沉浸式旅拍摄影' },
+    { src: './assets/hongsong-campaign/corridor-10-opera.jpg', title: '戏曲课堂 · 粉墨登场', sub: '精细戏曲头饰、舞台光影与飞白笔触' },
   ];
+  const LEARNING_POSTERS = CORRIDOR_DATA.map(item => item.src);
   const CASCADE_POSTERS = [...LEARNING_POSTERS, ...LEARNING_POSTERS];
   const posterNodes = [];
   if (posterViewport) {
@@ -277,55 +277,54 @@
     }
 
     // -----------------------------------------------------------------------
-    // Match the reference rhythm: single card, doubles, four, eight,
-    // then a continuous diagonal strip. A single camera scale keeps every card aligned.
+    // Reference reel: build a diagonal stack, then move one poster per beat.
+    // Each poster has its own centered scale envelope; the logo phases above
+    // are unchanged. The stack position and scale are continuous at handoff.
     const p6Active = t >= 13570;
     if (posterStage) posterStage.style.opacity = p6Active ? '1' : '0';
     if (p6Active && posterViewport) {
-      const knots = [
-        [13570, 1, .273, .75, .128],
-        [14000, 1, .273, .75, .128],
-        [15000, 2, .273, .75, .128],
-        [16000, 4, .208, .78, .227],
-        [17000, 8, .133, .765, .254],
-        [18000, 8, .143, .79, .274],
-        [19000, 8, .196, .855, .292],
-      ];
-      function curve(t) {
-        for (let k = 1; k < knots.length; k++) {
-          if (t <= knots[k][0]) {
-            const a = knots[k-1], b = knots[k];
-            const x = easeInOutCubic((t-a[0])/(b[0]-a[0]));
-            return a.slice(1).map((v,i) => lerp(v,b[i+1],x));
-          }
-        }
-        return knots.at(-1).slice(1);
-      }
-      const [n, ratio, sx, sy] = curve(t);
-      const w = cW * ratio, h = w * 1.5;
-      const dx = w * sx, dy = w * sy;
-      let x0 = (cW - w - (n-1)*dx)/2;
-      let y0 = (cH - h - (n-1)*dy)/2;
-      if (t > 17000) {
-        // As the strip grows, pin its leading edge to the viewport and advance
-        // the same strip in x and y; the next copy follows at identical spacing.
-        const pan = clamp01((t-18000)/1000);
-        const reveal = easeInOutCubic(pan);
-        const drift = Math.max(0, (t-19000)/1000) * .57;
-        x0 = lerp(x0, -dx*.48, reveal) - drift*dx;
-        y0 = lerp(y0, cH*.061-dy*.48, reveal) - drift*dy;
-      }
-      const fade = 1 - clamp01((t-23630)/270);
-      const times = [13570, 14420, 15210, 15540, 16120, 16360, 16600, 16800];
+      const count = LEARNING_POSTERS.length;
+      const starts = [13570, 14420, 15170, 15540, 15990, 16360, 16750];
+      const rollStart = 17600;
+      const smooth = v => { const q = clamp01(v); return q*q*(3-2*q); };
+      const entry = starts.map(start => smooth((t - start + 105) / 310));
+      const n = Math.max(1, entry.reduce((total, value) => total + value, 0));
+      const fit = amount => Math.min(cW * .273, cW * .90 / (1 + (amount-1)*.78),
+        cH * .84 / (1.5 + (amount-1)*.26));
+      const zoom = smooth((t - rollStart) / 780);
+      const w = lerp(fit(n), Math.min(cW * .196, cH * .40), zoom);
+      const h = w * 1.5;
+      const dx = w * lerp(.78, .855, zoom);
+      const dy = w * lerp(.26, .292, zoom);
+
+      const period = 1370;
+      const travel = Math.max(0, t-rollStart) / period;
+      const step = Math.floor(travel);
+      const fraction = travel-step;
+      // Dwell, advance upward-left, dwell; easing leaves zero velocity at
+      // each join instead of cutting to a new location.
+      const roll = step + smooth((fraction-.12)/.72);
+      const focus = t < rollStart ? (n-1)/2 : (count-1)/2 + roll;
+      const emphasis = smooth((t-rollStart)/320);
+      const fade = 1 - smooth((t-23640)/260);
+
       posterNodes.forEach(({el,idx}) => {
-        const enter = idx < 8 ? easeOutCubic((t-times[idx])/300) : 1;
-        const available = idx < 8 || t >= 18000;
-        const op = available ? enter*fade : 0;
-        const x = x0 + (idx + .11*(1-enter))*dx;
-        const y = y0 + (idx + .11*(1-enter))*dy;
+        const firstPass = idx < count;
+        const age = firstPass ? (t-starts[idx])/520 : 1;
+        const p = clamp01(age);
+        const appear = firstPass ? smooth(age*2.1) : smooth((t-rollStart-580)/150);
+        // A local arrival pulse, then a second pulse as a card passes
+        // the center of the moving track. All transforms share one origin.
+        const arrival = firstPass ? lerp(.84,1,easeOutCubic(p)) + .145*Math.pow(Math.sin(Math.PI*p),2) : 1;
+        const distance = Math.abs(idx-focus);
+        const centerPulse = Math.pow(Math.max(0,1-distance/.87),2) * .16 * emphasis;
+        const scale = arrival*(1+centerPulse);
+        const rise = firstPass ? (1-smooth(p))*w*.22 : 0;
+        const x = cW/2 + (idx-focus)*dx - w/2 + rise*.50;
+        const y = cH/2 + (idx-focus)*dy - h/2 + rise;
         el.style.width = w.toFixed(2)+'px';
-        el.style.opacity = op.toFixed(3);
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        el.style.opacity = (appear*fade).toFixed(3);
+        el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${scale.toFixed(4)})`;
       });
     }
 
@@ -485,18 +484,7 @@
   });
   renderFan(fanCenter);
 
-  // 5. 8-Venue 3D Curved Coverflow Gallery
-  const CORRIDOR_DATA = [
-    { src: './assets/hongsong-campaign/corridor-01-vocal.jpg', title: '声乐课堂 · 放声高歌', sub: '舞台光影、真实歌唱情绪与手工变形标题' },
-    { src: './assets/hongsong-campaign/corridor-02-calligraphy.jpg', title: '书法课堂 · 一笔一画', sub: '宣纸肌理、笔触细节与书法大字' },
-    { src: './assets/hongsong-campaign/corridor-03-painting.jpg', title: '国画课堂 · 山水入画', sub: '青绿色与国画笔墨互相呼应' },
-    { src: './assets/hongsong-campaign/corridor-04-piano.jpg', title: '钢琴课堂 · 指尖起舞', sub: '琴键、人物和红色舞台光线的层次' },
-    { src: './assets/hongsong-campaign/corridor-05-tea.jpg', title: '茶艺课堂 · 一盏好茶', sub: '茶汤、器物和暖色光影' },
-    { src: './assets/hongsong-campaign/corridor-06-travel.jpg', title: '摄影课堂 · 带上相机', sub: '山野的纵深与沉浸式旅拍摄影' },
-    { src: './assets/hongsong-campaign/corridor-07-wellness.jpg', title: '八段锦课堂 · 一招一式', sub: '真实习练动作与有力量的文字布局' },
-    { src: './assets/hongsong-campaign/corridor-08-gala.jpg', title: '舞蹈课堂 · 舞出热爱', sub: '舞蹈动作、服装线条与热烈色彩' },
-  ];
-
+  // 5. The same approved course posters in the curved coverflow gallery.
   const corridorViewport = document.getElementById('corridorViewport');
   const corridorTitle = document.getElementById('corridorTitle');
   const corridorSub = document.getElementById('corridorSub');
