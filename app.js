@@ -1,5 +1,6 @@
-import { PORTFOLIO_DATA } from './data/portfolio.js?v=123';
+import { PORTFOLIO_DATA } from './data/portfolio.js?v=124';
 import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=121';
+import { renderDengwoShowcaseHtml, bindDengwoShowcaseInteractions } from './dengwo-showcase.js?v=1';
 
 const UI = {
   zh: {
@@ -2174,6 +2175,9 @@ function openModal(id, pushHistory = true) {
               </div>
             </div>`;
           }
+          if (block.type === 'dengwo-showcase') {
+            return renderDengwoShowcaseHtml();
+          }
           if (block.type === 'stage' && block.stage) {
             return `<div class="udl-media-full">${renderMotionStage(block.stage)}</div>`;
           }
@@ -2208,6 +2212,8 @@ function openModal(id, pushHistory = true) {
       moreBtn.textContent = expanded ? t('modal.less') : t('modal.more');
     });
   }
+
+  bindDengwoShowcaseInteractions(modalBody);
 
   $$('[data-ms-root]').forEach((msRoot) => {
     const btns = Array.from(msRoot.querySelectorAll('[data-ms-idx]'));
