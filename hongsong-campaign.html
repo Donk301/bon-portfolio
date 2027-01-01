@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>运营活动视觉｜Bon.</title>
+  <title>红松松友盛典 · 运营视觉设计｜Bon.</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,system-ui,sans-serif' font-size='28' font-weight='600' letter-spacing='-1'%3EB.%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./hongsong-campaign.css?v=8" />
+  <link rel="preload" as="image" href="./assets/hongsong-campaign/logos/turn-0.jpg?v=10" media="(prefers-reduced-motion: no-preference)" />
+  <link rel="preload" as="image" href="./assets/hongsong-campaign/logos/studio.png" />
+  <link rel="stylesheet" href="./hongsong-campaign.css?v=11" />
 </head>
 <body>
   <!-- 0. Top Utility Bar -->
@@ -21,10 +23,10 @@
     <!-- 1. Opening 6-Phase Autonomous Hero Motion Stage (True 1:1 首屏动画.mov) -->
     <section class="container hero-reel-wrap" aria-label="红松品牌符号与活动视觉自动循环演绎">
       <div class="hero-reel-stage" id="heroReelStage">
-        <div class="hero-reel-canvas" id="heroReelCanvas">
+        <div class="hero-reel-canvas" id="heroReelCanvas" aria-hidden="true">
           <!-- Phase 1: Architectural CAD Blueprint Drawing Exact 1:1 Pixel-Locked Hongsong Logo -->
           <div class="reel-layer reel-blueprint" id="reelBlueprint">
-            <svg id="reelBlueprintSvg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+            <svg id="reelBlueprintSvg" viewBox="-13.7 -4.25 1600 900" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <marker id="bpArrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
                   <path d="M0,1 L6,3 L0,5 Z" fill="rgba(202, 74, 74, 0.75)" />
@@ -74,17 +76,18 @@
             </svg>
           </div>
 
-          <!-- Phase 2 & 3: Exact Same-Scale Centered 3D Logo (Pure C4D 360° Rotate -> Same-Scale Material Swaps) -->
+          <!-- Phase 2 & 3: Exact Same-Scale Centered 3D Logo (Rendered turntable -> Same-Scale Material Swaps) -->
           <div class="reel-layer reel-solo-stage" id="reelSoloStage">
             <div class="reel-solo-card" id="reelSoloCard">
-              <img id="reelSoloImg" src="./assets/hongsong-campaign/logos/mat-09.jpg?v=8" alt="红松立体材质符号" />
+              <canvas id="reelTurntable" width="672" height="420" hidden></canvas>
+              <div id="reelStudio"></div>
             </div>
           </div>
 
           <!-- Phase 4 & 5: 3-in-a-Row -> 3x3 -> 4x4 -> Scrolling Multi-Material Matrix -> Shrink Out -->
           <div class="reel-layer reel-grid-stage" id="reelGridStage"></div>
 
-          <!-- Phase 6: Uniform-Size Campaign Posters (3 Appear Together -> Step Out One-by-One Along Fixed Diagonal) -->
+          <!-- Phase 6: Single Poster -> Double -> Four -> Eight -> Continuous Diagonal Strip -->
           <div class="reel-layer reel-poster-stage" id="reelPosterStage">
             <div class="reel-poster-viewport" id="reelPosterViewport"></div>
           </div>
@@ -96,24 +99,24 @@
     <section class="container udl-editorial-block">
       <div>
         <h1 class="udl-ed-title">
-          红松松友盛典<br />多材质 3D 全域运营视觉战役
+          红松松友盛典<br />年度活动视觉设计
         </h1>
         <div class="udl-meta-stack" data-udl-extra-meta style="display:none;">
           <div>
             <span class="udl-meta-label">核心交付</span>
-            <span class="udl-meta-val">品牌符号 3D 材质延展 / 八大差异化风格分会场 / 预热至收官全链路物料 / 动态视觉与交互工程</span>
+            <span class="udl-meta-val">品牌标志三维设计、会场主视觉、活动物料、动效与交互</span>
           </div>
           <div>
-            <span class="udl-meta-label">业务结果</span>
-            <span class="udl-meta-val">覆盖 1,180W 银龄用户 · 1 主会场 + 8 风格分会场完整闭环 · 25 项静动态商业级交付</span>
+            <span class="udl-meta-label">项目规模</span>
+            <span class="udl-meta-val">覆盖 1,180 万 银龄用户 · 1 主会场 + 8 风格分会场完整闭环 · 25 项静动态商业级交付</span>
           </div>
         </div>
       </div>
 
       <div class="udl-ed-prose">
-        <p>面向 1,180 万银龄用户打造年度核心运营战役「红松松友盛典」。我们主动打破传统中老年活动“千篇一律的大红大字模板”，以红松官方四瓣松针符号为原点，向下延展出覆盖预热、主会场、八大分会场、全域投放与荣誉收官的完整视觉闭环。</p>
-        <p data-udl-extra style="display:none;">为了匹配不同兴趣垂类的精神气质，我们为每个分会场定制专属的高规格 C4D / Blender 材质宇宙——毛绒剧场金钟、国潮粗陶青瓷、乐高积木夜宴、微缩暖灯茶馆、蓝粉毛绒声乐、羊羔绒软陶旅拍——并以可爱的白发卡通银龄形象替代刻板写实人脸，让长辈真正感受到被尊重的当代一线审美。</p>
-        <button type="button" class="udl-more-toggle" data-udl-more>更多+</button>
+        <p>声乐、书画和茶道，怎样让不同兴趣的松友一眼认出自己的会场，又看得出他们参加的是同一场盛典？我们保留红松标志的四瓣轮廓，用材质、灯光和场景区分八个分会场。</p>
+        <p data-udl-extra style="display:none;">红松面向 1,180 万银龄用户。声乐舞台铺上蓝粉色毛绒，书画会场用粗陶和青瓷搭出一方案头。到了年度盛典，白发松友们从各自的兴趣场景走上同一个红丝绒舞台。</p>
+        <button type="button" class="udl-more-toggle" data-udl-more aria-expanded="false">更多+</button>
       </div>
     </section>
 
@@ -121,9 +124,9 @@
     <nav class="sticky-chapter-nav" aria-label="活动流程章节导航">
       <div class="container sticky-chapter-inner">
         <a class="chapter-link active" href="#sec-preheat">01 预热造势</a>
-        <a class="chapter-link" href="#sec-venue">02 爆发主会场</a>
-        <a class="chapter-link" href="#sec-corridor">03 多风格分会场走廊</a>
-        <a class="chapter-link" href="#sec-touchpoints">04 全域投放闭环</a>
+        <a class="chapter-link" href="#sec-venue">02 主会场</a>
+        <a class="chapter-link" href="#sec-corridor">03 分会场</a>
+        <a class="chapter-link" href="#sec-touchpoints">04 活动投放</a>
         <a class="chapter-link" href="#sec-closing">05 荣誉收官</a>
       </div>
     </nav>
@@ -133,15 +136,15 @@
       <div class="sec-head">
         <div>
           <div class="sec-num">01 / 预热造势期 · T-7 天</div>
-          <h2 class="sec-title">悬念倒计时与开屏矩阵</h2>
+          <h2 class="sec-title">倒计时与开屏海报</h2>
         </div>
-        <p class="sec-desc">在盛典开启前 7 天启动节奏蓄水：以手捏软陶、青瓷与鎏金 3D 巨型数字串联 3/2/1 倒计时，最终汇聚至盛典官宣开屏，在 App 启动第一眼建立年度大事件的期待感。</p>
+        <p class="sec-desc">预热从开幕前一周开始。最后三天，海报每天揭晓一个数字，直到盛典当天，剧场全景出现在 App 开屏上。</p>
       </div>
 
       <div class="preheat-grid">
         <figure class="poster-card" data-zoom="./assets/hongsong-campaign/preheat-d3.jpg">
           <img src="./assets/hongsong-campaign/preheat-d3.jpg" alt="盛典倒计时 3 天" loading="lazy" />
-          <figcaption class="poster-cap"><strong>倒计时 3 天</strong><span>声乐蓄水</span></figcaption>
+          <figcaption class="poster-cap"><strong>倒计时 3 天</strong><span>声乐主题</span></figcaption>
         </figure>
         <figure class="poster-card" data-zoom="./assets/hongsong-campaign/preheat-d2.jpg">
           <img src="./assets/hongsong-campaign/preheat-d2.jpg" alt="盛典倒计时 2 天" loading="lazy" />
@@ -153,23 +156,23 @@
         </figure>
         <figure class="poster-card" data-zoom="./assets/hongsong-campaign/preheat-splash.jpg">
           <img src="./assets/hongsong-campaign/preheat-splash.jpg" alt="红松松友盛典官宣开屏" loading="lazy" />
-          <figcaption class="poster-cap"><strong>盛典开屏</strong><span>全量触达</span></figcaption>
+          <figcaption class="poster-cap"><strong>盛典开屏</strong><span>活动上线</span></figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Phase 02: Main Venue + 3-Card Spring Fan Deck + Mobile H5 Flow -->
+    <!-- Phase 02: Main Venue + 3-Card Spring Fan Deck -->
     <section id="sec-venue" class="container case-section">
       <div class="sec-head">
         <div>
-          <div class="sec-num">02 / 爆发主会场 · T0 核心期</div>
+          <div class="sec-num">02 / 主会场 · 盛典当天</div>
           <h2 class="sec-title">剧场启幕与三大节点战役</h2>
         </div>
-        <p class="sec-desc">以「毛绒剧场拉响金钟」拉开盛典大幕；核心大促节奏通过 3 卡扇形交互呈现新春、暑期、重阳三大王牌节点。</p>
+        <p class="sec-desc">金钟在毛绒剧场中央响起，舞台灯光随之亮起。沿用这个舞台的构图，新春换上积木灯楼，暑期点亮微缩夜景，重阳则以青瓷和陶器为主角。</p>
       </div>
 
       <div class="hero-kv-frame">
-        <video autoplay loop muted playsinline poster="./assets/hongsong-campaign/main-kv-16x9.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
+        <video preload="none" loop muted playsinline poster="./assets/hongsong-campaign/main-kv-16x9.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
           <source src="./assets/hongsong-campaign/motion-bell-opener.mp4" type="video/mp4" />
         </video>
       </div>
@@ -177,26 +180,26 @@
       <!-- 3-Card Spring Fan Deck -->
       <div class="fan-stage-box">
         <div class="fan-stage-head">
-          <h3 class="fan-stage-title">年度三大王牌战役 · 交互卡组</h3>
-          <span class="fan-stage-hint">悬停或点击任意卡片置顶浏览</span>
+          <h3 class="fan-stage-title">新春、暑期与重阳</h3>
+          <span class="fan-stage-hint">点击两侧切换，点击中间放大</span>
         </div>
 
         <div class="fan-deck" id="fanDeck">
-          <div class="fan-card" data-fan-idx="0" data-pos="left">
-            <img src="./assets/hongsong-campaign/fan-01-spring.jpg" alt="新春松友春晚 · 积木夜宴风" loading="lazy" />
-          </div>
-          <div class="fan-card" data-fan-idx="1" data-pos="center">
-            <img src="./assets/hongsong-campaign/fan-02-summer.jpg" alt="暑期好课狂欢 · 微缩夜景毛绒风" loading="lazy" />
-          </div>
-          <div class="fan-card" data-fan-idx="2" data-pos="right">
-            <img src="./assets/hongsong-campaign/fan-03-autumn.jpg" alt="重阳热爱盛典 · 国潮粗陶青瓷风" loading="lazy" />
-          </div>
+          <button type="button" class="fan-card" data-fan-idx="0" data-pos="left" data-original="./assets/hongsong-campaign/fan-01-spring.jpg">
+            <img src="./assets/hongsong-campaign/cards/fan-01-spring.jpg" alt="新春松友春晚 · 积木夜宴风" loading="lazy" />
+          </button>
+          <button type="button" class="fan-card" data-fan-idx="1" data-pos="center" data-original="./assets/hongsong-campaign/fan-02-summer.jpg">
+            <img src="./assets/hongsong-campaign/cards/fan-02-summer.jpg" alt="暑期好课狂欢 · 微缩夜景毛绒风" loading="lazy" />
+          </button>
+          <button type="button" class="fan-card" data-fan-idx="2" data-pos="right" data-original="./assets/hongsong-campaign/fan-03-autumn.jpg">
+            <img src="./assets/hongsong-campaign/cards/fan-03-autumn.jpg" alt="重阳热爱盛典 · 国潮粗陶青瓷风" loading="lazy" />
+          </button>
         </div>
 
         <div class="fan-meta-bar" id="fanPills">
-          <button type="button" class="fan-pill" data-fan-pick="0">新春松友春晚 · 积木夜宴</button>
-          <button type="button" class="fan-pill is-active" data-fan-pick="1">暑期好课狂欢 · 微缩夜游</button>
-          <button type="button" class="fan-pill" data-fan-pick="2">重阳热爱盛典 · 国潮陶韵</button>
+          <button type="button" class="fan-pill" data-fan-pick="0">新春松友春晚</button>
+          <button type="button" class="fan-pill is-active" data-fan-pick="1">暑期好课狂欢</button>
+          <button type="button" class="fan-pill" data-fan-pick="2">重阳热爱盛典</button>
         </div>
       </div>
 
@@ -206,10 +209,10 @@
     <section id="sec-corridor" class="container case-section">
       <div class="sec-head">
         <div>
-          <div class="sec-num">03 / 多风格分会场矩阵 · 八大兴趣宇宙</div>
-          <h2 class="sec-title">一会场一材质：3D 弧形视觉走廊</h2>
+          <div class="sec-num">03 / 分会场</div>
+          <h2 class="sec-title">八个会场，八种材质</h2>
         </div>
-        <p class="sec-desc">拒绝单一模板套用。我们依据八大兴趣品类的文化语境，分别打造蓝粉毛绒、国潮粗陶、宋代青瓷、乐高积木、微缩暖灯茶馆、羊羔绒软陶、晨光玉石与鎏金剧场八种专属 3D 视觉风格。</p>
+        <p class="sec-desc">琴键搭成积木牌楼，茶壶成了茶馆里最大的摆件。每张海报都从松友熟悉的物件出发，把平日里的兴趣搬上舞台。</p>
       </div>
 
       <div class="corridor-stage" id="corridorStage">
@@ -217,7 +220,7 @@
         <div class="corridor-footer">
           <div>
             <div class="corridor-caption-title" id="corridorTitle">声乐分会场 · 蓝粉毛绒剧场风</div>
-            <div class="corridor-caption-sub" id="corridorSub">暖光毛绒微缩舞台与撞色手写艺术字 · 点击居中海报可放大鉴赏 2K 原图</div>
+            <div class="corridor-caption-sub" id="corridorSub">毛绒舞台上，两位松友同台合唱。</div>
           </div>
           <div class="corridor-nav-btns">
             <button type="button" class="corridor-btn" id="corridorPrev" aria-label="上一个分会场">←</button>
@@ -231,26 +234,26 @@
     <section id="sec-touchpoints" class="container case-section">
       <div class="sec-head">
         <div>
-          <div class="sec-num">04 / 全域投放与裂变转化</div>
-          <h2 class="sec-title">站内站外多触点视觉闭环</h2>
+          <div class="sec-num">04 / 活动投放</div>
+          <h2 class="sec-title">从首页横幅到微信邀请函</h2>
         </div>
-        <p class="sec-desc">同一套 3D 软陶与节日视觉资产无缝延展至 App 首页通栏、强提醒领券弹窗与微信社群双人裂变海报，确保用户从公域种草到私域转化的视觉一致性。</p>
+        <p class="sec-desc">首页横幅先让人看见盛典，弹窗把领券入口放到眼前，微信海报则给两位松友留出一起参加的位置。三种画幅沿用同一组人物和节日配色。</p>
       </div>
 
       <div class="touch-bento">
         <div class="touch-left-col">
           <figure class="touch-card is-banner" data-zoom="./assets/hongsong-campaign/touch-banner.jpg">
             <img src="./assets/hongsong-campaign/touch-banner.jpg" alt="App 首页横版通栏" loading="lazy" />
-            <figcaption class="poster-cap"><strong>App 首页横版通栏</strong><span>核心资源位 · 引流主会场</span></figcaption>
+            <figcaption class="poster-cap"><strong>App 首页横版通栏</strong><span>进入主会场</span></figcaption>
           </figure>
           <figure class="touch-card is-popup" data-zoom="./assets/hongsong-campaign/touch-popup.jpg">
             <img src="./assets/hongsong-campaign/touch-popup.jpg" alt="App 盛典领券弹窗" loading="lazy" />
-            <figcaption class="poster-cap"><strong>App 强提醒福利弹窗</strong><span>冷启动拦截 · 3 节名师课直领</span></figcaption>
+            <figcaption class="poster-cap"><strong>App 福利弹窗</strong><span>免费领取 3 节名师课</span></figcaption>
           </figure>
         </div>
         <figure class="touch-card is-share" data-zoom="./assets/hongsong-campaign/touch-share.jpg">
           <img src="./assets/hongsong-campaign/touch-share.jpg" alt="微信社群双人裂变海报" loading="lazy" />
-          <figcaption class="poster-cap"><strong>微信社群裂变海报</strong><span>老带新双人礼 · 私域社交传播</span></figcaption>
+          <figcaption class="poster-cap"><strong>微信邀请海报</strong><span>好友双人礼</span></figcaption>
         </figure>
       </div>
     </section>
@@ -259,31 +262,31 @@
     <section id="sec-closing" class="container case-section">
       <div class="sec-head">
         <div>
-          <div class="sec-num">05 / 荣誉收官与情感留存 · T+7 复盘期</div>
-          <h2 class="sec-title">动态荣誉奖杯、四大勋章与热爱年鉴</h2>
+          <div class="sec-num">05 / 荣誉收官 · T+7 天</div>
+          <h2 class="sec-title">奖杯、勋章与热爱年鉴</h2>
         </div>
-        <p class="sec-desc">一场高水准的运营活动不止于大促收口，更在于情绪价值的沉淀。通过 2D-on-3D 动态呼吸奖杯、四大分会场专属珐琅鎏金勋章与个人热爱年鉴，将短期热度转化为长期品牌归属感。</p>
+        <p class="sec-desc">舞台上的奖杯属于整场盛典。回到个人页面，每位松友都能在年鉴里看到自己这一年的学习天数、结识的伙伴和获得的勋章。</p>
       </div>
 
       <div class="closing-grid">
         <figure class="trophy-video-card">
-          <video autoplay loop muted playsinline poster="./assets/hongsong-campaign/award-trophy.jpg">
+          <video preload="none" loop muted playsinline poster="./assets/hongsong-campaign/award-trophy.jpg">
             <source src="./assets/hongsong-campaign/motion-trophy-loop.mp4" type="video/mp4" />
           </video>
-          <figcaption class="poster-cap"><strong>动态 2D-on-3D 荣誉奖杯</strong><span>循环微动主视觉 · 荣誉收官象征</span></figcaption>
+          <figcaption class="poster-cap"><strong>盛典荣誉奖杯</strong><span>循环动效</span></figcaption>
         </figure>
 
         <div class="closing-right-col">
           <figure class="medals-card" data-zoom="./assets/hongsong-campaign/award-medals.jpg">
             <img src="./assets/hongsong-campaign/award-medals.jpg" alt="四大分会场珐琅鎏金荣誉勋章" loading="lazy" />
-            <figcaption class="poster-cap"><strong>四大分会场专属勋章套组</strong><span>声乐 · 书画 · 茶道 · 旅拍</span></figcaption>
+            <figcaption class="poster-cap"><strong>分会场勋章</strong><span>声乐 · 书画 · 茶道 · 旅拍</span></figcaption>
           </figure>
 
           <div class="report-card" data-zoom="./assets/hongsong-campaign/award-report.jpg">
             <img src="./assets/hongsong-campaign/award-report.jpg" alt="我的红松热爱年鉴战报" loading="lazy" />
             <div class="report-copy">
               <h4>学员年度热爱年鉴</h4>
-              <p>结营自动生成专属 3D 荣誉证书，汇总学习天数、解锁勋章与同频松友数，激发长辈主动分享朋友圈，完成整场盛典的口碑自传播闭环。</p>
+              <p>把学习天数、获得的勋章和结识的松友汇成一张长图，方便保存和分享。</p>
             </div>
           </div>
         </div>
@@ -307,10 +310,10 @@
   </footer>
 
   <!-- Full-Screen 2K Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <dialog class="lightbox" id="lightbox" inert aria-hidden="true" aria-label="查看大图">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭大图">×</button>
     <img id="lightboxImg" alt="" />
-  </div>
+  </dialog>
 
   <!-- 8-Layer Progressive Bottom Optical Blur Curtain -->
   <div class="gradual-blur-overlay" aria-hidden="true">
@@ -318,6 +321,6 @@
   </div>
 
   <script src="./assets/hongsong-campaign/logos/logo3d-data.js?v=8"></script>
-  <script src="./hongsong-campaign.js?v=8"></script>
+  <script src="./hongsong-campaign.js?v=11"></script>
 </body>
 </html>
