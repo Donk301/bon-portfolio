@@ -1,5 +1,7 @@
 (() => {
-  // Opening sequence: drawing, turntable, material swaps, grid, scroll and posters.
+  // The approved original sequence is split between two independently scoped pages.
+  const reelMode = document.querySelector('body')?.dataset?.reel || 'full';
+  const reelOffset = reelMode === 'campaign' ? 13570 : 0;
   const canvasEl = document.getElementById('heroReelCanvas');
   const bpLayer = document.getElementById('reelBlueprint');
   const bpGuideGroup = document.getElementById('bpGuideGroup');
@@ -38,7 +40,7 @@
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const turn = document.getElementById('reelTurntable');
-  const ctx = turn.getContext('2d', { alpha: false });
+  const ctx = turn?.getContext('2d', { alpha: false });
   const columns = 2, rows = 5, sheetCount = 8;
   const framesPerSheet = columns * rows;
   let sheets, loading, useTurn = false, lastFrame = -1;
@@ -79,7 +81,7 @@
   );
   const MATTE_URL = './assets/hongsong-campaign/logos/studio.png';
   const SOLO_SWAP_SEQ = [9, 2, 1, 6, 10, 14, 0];
-  const materials = SOLO_SWAP_SEQ.map((m, i) => {
+  const materials = studio ? SOLO_SWAP_SEQ.map((m, i) => {
     const layer = document.createElement('img');
     layer.alt = '';
     layer.fetchPriority = 'high';
@@ -87,11 +89,13 @@
     layer.style.opacity = i === 0 ? '1' : '0';
     studio.appendChild(layer);
     return layer;
-  });
-  const matte = document.createElement('img');
-  matte.alt = '';
-  matte.src = MATTE_URL;
-  studio.appendChild(matte);
+  }) : [];
+  if (studio) {
+    const matte = document.createElement('img');
+    matte.alt = '';
+    matte.src = MATTE_URL;
+    studio.appendChild(matte);
+  }
   // The previous opaque layer stays underneath until its replacement is fully visible.
   function mixSurface(t) {
     const spacing = 2500 / SOLO_SWAP_SEQ.length;
@@ -164,7 +168,7 @@
     return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
   };
 
-  const CYCLE_MS = 23900;
+  const CYCLE_MS = reelMode === 'campaign' ? 23900 - reelOffset : reelMode === 'brand' ? 13920 : 23900;
   const HANDOFF_MS = 7370;
   let manualSeekMs = null;
   let elapsed = 0, lastTick = null, request = 0, visible = true;
@@ -193,9 +197,9 @@
     // -----------------------------------------------------------------------
     // Use one source throughout a turn even when decoding finishes mid-spin.
     const solo = t >= 2160 && t < HANDOFF_MS;
-    soloStage.style.opacity = solo ? clamp01((t - 2160) / 300).toFixed(3) : '0';
+    if (soloStage) soloStage.style.opacity = solo ? clamp01((t - 2160) / 300).toFixed(3) : '0';
     if (t <= 2560 || manualSeekMs !== null) useTurn = !!sheets;
-    if (solo) {
+    if (solo && soloStage && studio && turn) {
       const spinning = useTurn && t >= 2560 && t <= 4160;
       if (spinning) paintTurn(t);
       turn.hidden = !spinning;
@@ -333,21 +337,22 @@
   function tick(now) {
     if (lastTick !== null) elapsed = (elapsed + now - lastTick) % CYCLE_MS;
     lastTick = now;
-    renderReel(elapsed);
+    renderReel(reelOffset + elapsed);
     request = requestAnimationFrame(tick);
   }
   function syncReel() {
     cancelAnimationFrame(request);
     lastTick = null;
     if (manualSeekMs !== null || reduced.matches) {
-      renderReel(manualSeekMs ?? 9100);
+      renderReel(manualSeekMs !== null ? reelOffset + manualSeekMs : reelMode === 'campaign' ? 17250 : 9100);
     } else if (visible && !document.hidden) {
       request = requestAnimationFrame(tick);
     }
     loadTurn();
   }
   window.__seekHeroReel = ms => {
-    manualSeekMs = Number.isFinite(ms) ? ((ms % CYCLE_MS) + CYCLE_MS) % CYCLE_MS : null;
+    const local = reelMode === 'campaign' && ms >= reelOffset && ms < 23900 ? ms - reelOffset : ms;
+    manualSeekMs = Number.isFinite(ms) ? ((local % CYCLE_MS) + CYCLE_MS) % CYCLE_MS : null;
     syncReel();
   };
   function syncSeekFromUrl() {
@@ -413,6 +418,7 @@
       else link.removeAttribute('aria-current');
     });
     const current = navLinks[index];
+    if (!current || !rail) return;
     rail.scrollTo({ left: current.offsetLeft + (current.offsetWidth - rail.clientWidth) / 2,
       behavior: reduced.matches ? 'instant' : 'smooth' });
   }
@@ -421,6 +427,7 @@
   updateNav();
 
   function onSwipe(el, change) {
+    if (!el) return;
     let start;
     el.addEventListener('touchstart', e => {
       start = e.touches.length === 1 ? e.touches[0] : null;
@@ -437,6 +444,7 @@
     }, { passive: false });
   }
   function onArrow(el, change) {
+    if (!el) return;
     el.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
@@ -484,7 +492,16 @@
   });
   renderFan(fanCenter);
 
-  // 5. The same approved course posters in the curved coverflow gallery.
+  // 5. Static, complete course poster gallery. The animated reel remains above.
+  const courseGallery = document.getElementById('coursePosterGallery');
+  if (courseGallery) {
+    courseGallery.innerHTML = CORRIDOR_DATA.map(item =>
+      `<figure class="course-poster" data-zoom="${item.src}" data-original="${item.src}"><img src="${cardUrl(item.src)}" alt="${item.title}" width="566" height="850" loading="lazy" decoding="async" /></figure>`
+    ).join('');
+  }
+
+  // Legacy curved coverflow support for earlier previews.
+
   const corridorViewport = document.getElementById('corridorViewport');
   const corridorTitle = document.getElementById('corridorTitle');
   const corridorSub = document.getElementById('corridorSub');

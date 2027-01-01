@@ -3,91 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>红松松友盛典 · 运营视觉设计｜Bon.</title>
+  <title>红松 · 运营活动视觉｜Bon.</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,system-ui,sans-serif' font-size='28' font-weight='600' letter-spacing='-1'%3EB.%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="preload" as="image" href="./assets/hongsong-campaign/logos/turn-0.jpg?v=10" media="(prefers-reduced-motion: no-preference)" />
-  <link rel="preload" as="image" href="./assets/hongsong-campaign/logos/studio.png" />
-  <link rel="stylesheet" href="./hongsong-campaign.css?v=12" />
+  <link rel="stylesheet" href="./hongsong-campaign.css?v=13" />
 </head>
-<body>
-  <!-- 0. Top Utility Bar -->
+<body data-reel="campaign">
   <header class="container case-back-nav">
     <a class="back-link" href="./index.html#works">← 作品集</a>
-    <span class="top-right-label">红松年度品牌战役</span>
+    <span class="top-right-label">运营活动视觉</span>
   </header>
-
   <main id="top">
-    <!-- 1. Opening 6-Phase Autonomous Hero Motion Stage (True 1:1 首屏动画.mov) -->
-    <section class="container hero-reel-wrap" aria-label="红松品牌符号与活动视觉自动循环演绎">
+    <section class="container hero-reel-wrap" aria-label="七张红松兴趣课堂海报连续展示">
       <div class="hero-reel-stage" id="heroReelStage">
         <div class="hero-reel-canvas" id="heroReelCanvas" aria-hidden="true">
-          <!-- Phase 1: Architectural CAD Blueprint Drawing Exact 1:1 Pixel-Locked Hongsong Logo -->
-          <div class="reel-layer reel-blueprint" id="reelBlueprint">
-            <svg id="reelBlueprintSvg" viewBox="-13.7 -4.25 1600 900" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <marker id="bpArrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                  <path d="M0,1 L6,3 L0,5 Z" fill="rgba(202, 74, 74, 0.75)" />
-                </marker>
-              </defs>
-              <!-- Faint architectural construction grid -->
-              <g class="bp-grid-group">
-                <line class="bp-grid-line" x1="220" y1="292" x2="1380" y2="292" />
-                <line class="bp-grid-line" x1="220" y1="304" x2="1380" y2="304" />
-                <line class="bp-grid-line" x1="220" y1="418" x2="1380" y2="418" />
-                <line class="bp-grid-line" x1="220" y1="500" x2="1380" y2="500" />
-                <line class="bp-grid-line" x1="220" y1="587" x2="1380" y2="587" />
-                <line class="bp-grid-line" x1="452" y1="90" x2="452" y2="810" />
-                <line class="bp-grid-line" x1="789" y1="90" x2="789" y2="810" />
-                <line class="bp-grid-line" x1="1038" y1="90" x2="1038" y2="810" />
-                <line class="bp-grid-line" x1="485" y1="95" x2="1065" y2="805" />
-              </g>
-
-              <!-- Dashed coral-red tangent construction circles & arrowed dimension callouts (1:1 s_02.jpg) -->
-              <g class="bp-guide-group" id="bpGuideGroup">
-                <circle class="bp-arc" pathLength="1000" cx="628" cy="500" r="87" />
-                <circle class="bp-arc" pathLength="1000" cx="727" cy="392" r="88" />
-                <circle class="bp-arc" pathLength="1000" cx="851" cy="392" r="88" />
-                <circle class="bp-arc" pathLength="1000" cx="950" cy="500" r="87" />
-                <circle class="bp-arc" pathLength="1000" cx="789" cy="604" r="86" />
-                <circle class="bp-arc" pathLength="1000" cx="452" cy="542" r="45" />
-                <circle class="bp-ref-dot" cx="452" cy="298" r="6" />
-
-                <!-- Diameter measurement lines -->
-                <line class="bp-dim-line" x1="452" y1="498" x2="452" y2="586" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
-                <line class="bp-dim-line" x1="628" y1="414" x2="628" y2="586" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
-                <line class="bp-dim-line" x1="851" y1="305" x2="851" y2="479" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
-                <line class="bp-dim-line" x1="950" y1="414" x2="950" y2="586" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
-
-                <!-- Precision architectural labels -->
-                <text class="bp-label" x="452" y="280" text-anchor="middle">16.45% x</text>
-                <text class="bp-label bp-label-red" x="452" y="546" text-anchor="middle">x</text>
-                <text class="bp-label" x="618" y="496" text-anchor="end">307.23% x  <tspan class="bp-sym">b</tspan></text>
-                <text class="bp-label" x="860" y="395" text-anchor="start"><tspan class="bp-sym">c</tspan>  318.50% x</text>
-                <text class="bp-label" x="959" y="496" text-anchor="start"><tspan class="bp-sym">a</tspan>  298.19% x</text>
-                <text class="bp-label bp-deg" x="892" y="616">38.5°</text>
-              </g>
-
-              <!-- Exact pixel-traced outer contour & 4 oval cutouts populated from logo3d-data.js -->
-              <path class="bp-logo-path" id="bpOuterPath" pathLength="1000" d="" />
-              <g id="bpCutoutGroup"></g>
-            </svg>
-          </div>
-
-          <!-- Phase 2 & 3: Exact Same-Scale Centered 3D Logo (Rendered turntable -> Same-Scale Material Swaps) -->
-          <div class="reel-layer reel-solo-stage" id="reelSoloStage">
-            <div class="reel-solo-card" id="reelSoloCard">
-              <canvas id="reelTurntable" width="672" height="420" hidden></canvas>
-              <div id="reelStudio"></div>
-            </div>
-          </div>
-
-          <!-- Phase 4 & 5: 3-in-a-Row -> 3x3 -> 4x4 -> Scrolling Multi-Material Matrix -> Shrink Out -->
-          <div class="reel-layer reel-grid-stage" id="reelGridStage"></div>
-
-          <!-- Phase 6: Single Poster -> Double -> Four -> Eight -> Continuous Diagonal Strip -->
           <div class="reel-layer reel-poster-stage" id="reelPosterStage">
             <div class="reel-poster-viewport" id="reelPosterViewport"></div>
           </div>
@@ -95,89 +26,25 @@
       </div>
     </section>
 
-    <!-- 2. Editorial Case Intro -->
     <section class="container udl-editorial-block">
-      <div>
-        <h1 class="udl-ed-title">
-          红松松友盛典<br />年度活动视觉设计
-        </h1>
-        <div class="udl-meta-stack" data-udl-extra-meta style="display:none;">
-          <div>
-            <span class="udl-meta-label">核心交付</span>
-            <span class="udl-meta-val">品牌标志三维设计、会场主视觉、活动物料、动效与交互</span>
-          </div>
-          <div>
-            <span class="udl-meta-label">项目规模</span>
-            <span class="udl-meta-val">覆盖 1,180 万 银龄用户 · 1 主会场 + 7 风格分会场完整闭环 · 25 项静动态商业级交付</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="udl-ed-prose">
-        <p>声乐、书画和茶道，怎样让不同兴趣的松友一眼认出自己的会场，又看得出他们参加的是同一场盛典？我们保留红松标志的四瓣轮廓，用材质、灯光和场景区分七个分会场。</p>
-        <p data-udl-extra style="display:none;">红松面向 1,180 万银龄用户。声乐舞台铺上蓝粉色毛绒，书画会场用粗陶和青瓷搭出一方案头。到了年度盛典，白发松友们从各自的兴趣场景走上同一个红丝绒舞台。</p>
-        <button type="button" class="udl-more-toggle" data-udl-more aria-expanded="false">更多+</button>
-      </div>
+      <div><h1 class="udl-ed-title">红松<br />运营活动视觉</h1></div>
+      <div class="udl-ed-prose"><p>兴趣课程、节日活动、年度盛典及多端运营物料作品汇总。</p></div>
     </section>
-
-    <!-- Sticky Chapter Navigation -->
-    <nav class="sticky-chapter-nav" aria-label="活动流程章节导航">
+    <nav class="sticky-chapter-nav" aria-label="运营活动视觉分类">
       <div class="container sticky-chapter-inner">
-        <a class="chapter-link active" href="#sec-preheat">01 预热造势</a>
-        <a class="chapter-link" href="#sec-venue">02 主会场</a>
-        <a class="chapter-link" href="#sec-corridor">03 分会场</a>
-        <a class="chapter-link" href="#sec-touchpoints">04 活动投放</a>
-        <a class="chapter-link" href="#sec-closing">05 荣誉收官</a>
+        <a class="chapter-link active" href="#sec-corridor">兴趣课堂</a>
+        <a class="chapter-link" href="#sec-venue">节日活动</a>
+        <a class="chapter-link" href="#sec-preheat">年度盛典</a>
+        <a class="chapter-link" href="#sec-touchpoints">投放物料</a>
+        <a class="chapter-link" href="#sec-closing">荣誉视觉</a>
       </div>
     </nav>
-
-    <!-- Phase 01: Preheat Countdown & Splash -->
-    <section id="sec-preheat" class="container case-section">
-      <div class="sec-head">
-        <div>
-          <div class="sec-num">01 / 预热造势期 · T-7 天</div>
-          <h2 class="sec-title">倒计时与开屏海报</h2>
-        </div>
-        <p class="sec-desc">预热从开幕前一周开始。最后三天，海报每天揭晓一个数字，直到盛典当天，剧场全景出现在 App 开屏上。</p>
-      </div>
-
-      <div class="preheat-grid">
-        <figure class="poster-card" data-zoom="./assets/hongsong-campaign/preheat-d3.jpg">
-          <img src="./assets/hongsong-campaign/preheat-d3.jpg" alt="盛典倒计时 3 天" loading="lazy" />
-          <figcaption class="poster-cap"><strong>倒计时 3 天</strong><span>声乐主题</span></figcaption>
-        </figure>
-        <figure class="poster-card" data-zoom="./assets/hongsong-campaign/preheat-d2.jpg">
-          <img src="./assets/hongsong-campaign/preheat-d2.jpg" alt="盛典倒计时 2 天" loading="lazy" />
-          <figcaption class="poster-cap"><strong>倒计时 2 天</strong><span>书画茶道</span></figcaption>
-        </figure>
-        <figure class="poster-card" data-zoom="./assets/hongsong-campaign/preheat-d1.jpg">
-          <img src="./assets/hongsong-campaign/preheat-d1.jpg" alt="盛典倒计时 1 天" loading="lazy" />
-          <figcaption class="poster-cap"><strong>倒计时 1 天</strong><span>明日启幕</span></figcaption>
-        </figure>
-        <figure class="poster-card" data-zoom="./assets/hongsong-campaign/preheat-splash.jpg">
-          <img src="./assets/hongsong-campaign/preheat-splash.jpg" alt="红松松友盛典官宣开屏" loading="lazy" />
-          <figcaption class="poster-cap"><strong>盛典开屏</strong><span>活动上线</span></figcaption>
-        </figure>
-      </div>
+    <section id="sec-corridor" class="container case-section">
+      <div class="sec-head visual-section-head"><h2 class="sec-title">兴趣课堂系列海报</h2></div>
+      <div class="course-poster-grid" id="coursePosterGallery" aria-label="七张兴趣课堂海报"></div>
     </section>
-
-    <!-- Phase 02: Main Venue + 3-Card Spring Fan Deck -->
     <section id="sec-venue" class="container case-section">
-      <div class="sec-head">
-        <div>
-          <div class="sec-num">02 / 主会场 · 盛典当天</div>
-          <h2 class="sec-title">剧场启幕与三大节点战役</h2>
-        </div>
-        <p class="sec-desc">金钟在毛绒剧场中央响起，舞台灯光随之亮起。沿用这个舞台的构图，新春换上积木灯楼，暑期点亮微缩夜景，重阳则以青瓷和陶器为主角。</p>
-      </div>
-
-      <div class="hero-kv-frame">
-        <video preload="none" loop muted playsinline poster="./assets/hongsong-campaign/main-kv-16x9.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
-          <source src="./assets/hongsong-campaign/motion-bell-opener.mp4" type="video/mp4" />
-        </video>
-      </div>
-
-      <!-- 3-Card Spring Fan Deck -->
+      <div class="sec-head visual-section-head"><h2 class="sec-title">节日活动视觉</h2></div>
       <div class="fan-stage-box">
         <div class="fan-stage-head">
           <h3 class="fan-stage-title">新春、暑期与重阳</h3>
@@ -202,44 +69,35 @@
           <button type="button" class="fan-pill" data-fan-pick="2">重阳热爱盛典</button>
         </div>
       </div>
-
     </section>
-
-    <!-- Phase 03: 7 Multi-Craft Sub-Venues 3D Curved Coverflow Gallery -->
-    <section id="sec-corridor" class="container case-section">
-      <div class="sec-head">
-        <div>
-          <div class="sec-num">03 / 分会场</div>
-          <h2 class="sec-title">七个会场，七种热爱</h2>
-        </div>
-        <p class="sec-desc">声乐、书法、国画、古筝、茶艺、摄影、戏曲，七种兴趣，七种视觉表达。</p>
+    <section id="sec-preheat" class="container case-section">
+      <div class="sec-head visual-section-head"><h2 class="sec-title">年度盛典视觉</h2></div>
+      <div class="hero-kv-frame">
+        <video preload="none" loop muted playsinline poster="./assets/hongsong-campaign/main-kv-16x9.jpg" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
+          <source src="./assets/hongsong-campaign/motion-bell-opener.mp4" type="video/mp4" />
+        </video>
       </div>
-
-      <div class="corridor-stage" id="corridorStage">
-        <div class="corridor-viewport" id="corridorViewport"></div>
-        <div class="corridor-footer">
-          <div>
-            <div class="corridor-caption-title" id="corridorTitle">声乐课堂 · 放声高歌</div>
-            <div class="corridor-caption-sub" id="corridorSub">舞台光影、真实歌唱情绪与手工变形标题</div>
-          </div>
-          <div class="corridor-nav-btns">
-            <button type="button" class="corridor-btn" id="corridorPrev" aria-label="上一个分会场">←</button>
-            <button type="button" class="corridor-btn" id="corridorNext" aria-label="下一个分会场">→</button>
-          </div>
-        </div>
+      <div class="preheat-grid">
+        <figure class="poster-card" data-zoom="./assets/hongsong-campaign/preheat-d3.jpg">
+          <img src="./assets/hongsong-campaign/preheat-d3.jpg" alt="盛典倒计时 3 天" loading="lazy" />
+          <figcaption class="poster-cap"><strong>倒计时 3 天</strong><span>声乐主题</span></figcaption>
+        </figure>
+        <figure class="poster-card" data-zoom="./assets/hongsong-campaign/preheat-d2.jpg">
+          <img src="./assets/hongsong-campaign/preheat-d2.jpg" alt="盛典倒计时 2 天" loading="lazy" />
+          <figcaption class="poster-cap"><strong>倒计时 2 天</strong><span>书画茶道</span></figcaption>
+        </figure>
+        <figure class="poster-card" data-zoom="./assets/hongsong-campaign/preheat-d1.jpg">
+          <img src="./assets/hongsong-campaign/preheat-d1.jpg" alt="盛典倒计时 1 天" loading="lazy" />
+          <figcaption class="poster-cap"><strong>倒计时 1 天</strong><span>明日启幕</span></figcaption>
+        </figure>
+        <figure class="poster-card" data-zoom="./assets/hongsong-campaign/preheat-splash.jpg">
+          <img src="./assets/hongsong-campaign/preheat-splash.jpg" alt="红松松友盛典官宣开屏" loading="lazy" />
+          <figcaption class="poster-cap"><strong>盛典开屏</strong><span>活动上线</span></figcaption>
+        </figure>
       </div>
     </section>
-
-    <!-- Phase 04: Multi-Touchpoint Marketing Materials -->
     <section id="sec-touchpoints" class="container case-section">
-      <div class="sec-head">
-        <div>
-          <div class="sec-num">04 / 活动投放</div>
-          <h2 class="sec-title">从首页横幅到微信邀请函</h2>
-        </div>
-        <p class="sec-desc">首页横幅先让人看见盛典，弹窗把领券入口放到眼前，微信海报则给两位松友留出一起参加的位置。三种画幅沿用同一组人物和节日配色。</p>
-      </div>
-
+      <div class="sec-head visual-section-head"><h2 class="sec-title">全渠道投放物料</h2></div>
       <div class="touch-bento">
         <div class="touch-left-col">
           <figure class="touch-card is-banner" data-zoom="./assets/hongsong-campaign/touch-banner.jpg">
@@ -257,17 +115,8 @@
         </figure>
       </div>
     </section>
-
-    <!-- Phase 05: Closing Honors (Alive 3D Video + Medals + Annual Report) -->
     <section id="sec-closing" class="container case-section">
-      <div class="sec-head">
-        <div>
-          <div class="sec-num">05 / 荣誉收官 · T+7 天</div>
-          <h2 class="sec-title">奖杯、勋章与热爱年鉴</h2>
-        </div>
-        <p class="sec-desc">舞台上的奖杯属于整场盛典。回到个人页面，每位松友都能在年鉴里看到自己这一年的学习天数、结识的伙伴和获得的勋章。</p>
-      </div>
-
+      <div class="sec-head visual-section-head"><h2 class="sec-title">荣誉与分享视觉</h2></div>
       <div class="closing-grid">
         <figure class="trophy-video-card">
           <video preload="none" loop muted playsinline poster="./assets/hongsong-campaign/award-trophy.jpg">
@@ -286,29 +135,21 @@
             <img src="./assets/hongsong-campaign/award-report.jpg" alt="我的红松热爱年鉴战报" loading="lazy" />
             <div class="report-copy">
               <h4>学员年度热爱年鉴</h4>
-              <p>把学习天数、获得的勋章和结识的松友汇成一张长图，方便保存和分享。</p>
+
             </div>
           </div>
         </div>
       </div>
     </section>
-  </main>
 
-  <!-- Unified Minimal Case Footer (Matches All Secondary Pages 1:1) -->
+  </main>
   <footer class="container case-footer">
     <div class="case-bottom-actions">
-      <button type="button" class="case-bottom-action" id="caseScrollTopBtn">
-        <span>返回顶部</span>
-        <span class="case-bottom-arrow arrow-up" aria-hidden="true">↑</span>
-      </button>
+      <button type="button" class="case-bottom-action" id="caseScrollTopBtn"><span>返回顶部</span><span class="case-bottom-arrow arrow-up" aria-hidden="true">↑</span></button>
       <span class="case-bottom-divider" aria-hidden="true"></span>
-      <a class="case-bottom-action" href="./v1.html?from=v2#work/blade-of-blood" title="下个作品：3A视觉">
-        <span>下个作品</span>
-        <span class="case-bottom-arrow arrow-right" aria-hidden="true">→</span>
-      </a>
+      <a class="case-bottom-action" href="./hongsong-brand.html" title="下个作品：品牌视觉"><span>品牌视觉</span><span class="case-bottom-arrow arrow-right" aria-hidden="true">→</span></a>
     </div>
   </footer>
-
   <!-- Full-Screen 2K Lightbox -->
   <dialog class="lightbox" id="lightbox" inert aria-hidden="true" aria-label="查看大图">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭大图">×</button>
@@ -320,7 +161,6 @@
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
 
-  <script src="./assets/hongsong-campaign/logos/logo3d-data.js?v=8"></script>
-  <script src="./hongsong-campaign.js?v=12"></script>
+  <script src="./hongsong-campaign.js?v=13"></script>
 </body>
 </html>

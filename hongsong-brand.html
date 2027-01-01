@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>红松 · 品牌视觉｜Bon.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111111'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,system-ui,sans-serif' font-size='28' font-weight='600' letter-spacing='-1'%3EB.%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="preload" as="image" href="./assets/hongsong-campaign/logos/turn-0.jpg?v=10" media="(prefers-reduced-motion: no-preference)" />
+  <link rel="preload" as="image" href="./assets/hongsong-campaign/logos/studio.png" />
+  <link rel="stylesheet" href="./hongsong-campaign.css?v=13" />
+</head>
+<body data-reel="brand">
+  <header class="container case-back-nav">
+    <a class="back-link" href="./index.html#works">← 作品集</a>
+    <span class="top-right-label">品牌视觉</span>
+  </header>
+  <main id="top">
+    <!-- 1. Brand motion — approved logo, turntable, material swaps and matrix -->
+    <section class="container hero-reel-wrap" aria-label="红松品牌符号与三维材质自动循环演绎">
+      <div class="hero-reel-stage" id="heroReelStage">
+        <div class="hero-reel-canvas" id="heroReelCanvas" aria-hidden="true">
+          <!-- Phase 1: Architectural CAD Blueprint Drawing Exact 1:1 Pixel-Locked Hongsong Logo -->
+          <div class="reel-layer reel-blueprint" id="reelBlueprint">
+            <svg id="reelBlueprintSvg" viewBox="-13.7 -4.25 1600 900" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <marker id="bpArrow" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0,1 L6,3 L0,5 Z" fill="rgba(202, 74, 74, 0.75)" />
+                </marker>
+              </defs>
+              <!-- Faint architectural construction grid -->
+              <g class="bp-grid-group">
+                <line class="bp-grid-line" x1="220" y1="292" x2="1380" y2="292" />
+                <line class="bp-grid-line" x1="220" y1="304" x2="1380" y2="304" />
+                <line class="bp-grid-line" x1="220" y1="418" x2="1380" y2="418" />
+                <line class="bp-grid-line" x1="220" y1="500" x2="1380" y2="500" />
+                <line class="bp-grid-line" x1="220" y1="587" x2="1380" y2="587" />
+                <line class="bp-grid-line" x1="452" y1="90" x2="452" y2="810" />
+                <line class="bp-grid-line" x1="789" y1="90" x2="789" y2="810" />
+                <line class="bp-grid-line" x1="1038" y1="90" x2="1038" y2="810" />
+                <line class="bp-grid-line" x1="485" y1="95" x2="1065" y2="805" />
+              </g>
+
+              <!-- Dashed coral-red tangent construction circles & arrowed dimension callouts (1:1 s_02.jpg) -->
+              <g class="bp-guide-group" id="bpGuideGroup">
+                <circle class="bp-arc" pathLength="1000" cx="628" cy="500" r="87" />
+                <circle class="bp-arc" pathLength="1000" cx="727" cy="392" r="88" />
+                <circle class="bp-arc" pathLength="1000" cx="851" cy="392" r="88" />
+                <circle class="bp-arc" pathLength="1000" cx="950" cy="500" r="87" />
+                <circle class="bp-arc" pathLength="1000" cx="789" cy="604" r="86" />
+                <circle class="bp-arc" pathLength="1000" cx="452" cy="542" r="45" />
+                <circle class="bp-ref-dot" cx="452" cy="298" r="6" />
+
+                <!-- Diameter measurement lines -->
+                <line class="bp-dim-line" x1="452" y1="498" x2="452" y2="586" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
+                <line class="bp-dim-line" x1="628" y1="414" x2="628" y2="586" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
+                <line class="bp-dim-line" x1="851" y1="305" x2="851" y2="479" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
+                <line class="bp-dim-line" x1="950" y1="414" x2="950" y2="586" marker-start="url(#bpArrow)" marker-end="url(#bpArrow)" />
+
+                <!-- Precision architectural labels -->
+                <text class="bp-label" x="452" y="280" text-anchor="middle">16.45% x</text>
+                <text class="bp-label bp-label-red" x="452" y="546" text-anchor="middle">x</text>
+                <text class="bp-label" x="618" y="496" text-anchor="end">307.23% x  <tspan class="bp-sym">b</tspan></text>
+                <text class="bp-label" x="860" y="395" text-anchor="start"><tspan class="bp-sym">c</tspan>  318.50% x</text>
+                <text class="bp-label" x="959" y="496" text-anchor="start"><tspan class="bp-sym">a</tspan>  298.19% x</text>
+                <text class="bp-label bp-deg" x="892" y="616">38.5°</text>
+              </g>
+
+              <!-- Exact pixel-traced outer contour & 4 oval cutouts populated from logo3d-data.js -->
+              <path class="bp-logo-path" id="bpOuterPath" pathLength="1000" d="" />
+              <g id="bpCutoutGroup"></g>
+            </svg>
+          </div>
+
+          <!-- Phase 2 & 3: Exact Same-Scale Centered 3D Logo (Rendered turntable -> Same-Scale Material Swaps) -->
+          <div class="reel-layer reel-solo-stage" id="reelSoloStage">
+            <div class="reel-solo-card" id="reelSoloCard">
+              <canvas id="reelTurntable" width="672" height="420" hidden></canvas>
+              <div id="reelStudio"></div>
+            </div>
+          </div>
+
+          <!-- Phase 4 & 5: 3-in-a-Row -> 3x3 -> 4x4 -> Scrolling Multi-Material Matrix -> Shrink Out -->
+          <div class="reel-layer reel-grid-stage" id="reelGridStage"></div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <section class="container udl-editorial-block">
+      <div><h1 class="udl-ed-title">红松<br />品牌视觉</h1></div>
+      <div class="udl-ed-prose"><p>品牌识别、三维标志延展、传播海报与品牌演示视觉。</p></div>
+    </section>
+    <nav class="sticky-chapter-nav" aria-label="品牌视觉分类">
+      <div class="container sticky-chapter-inner">
+        <a class="chapter-link active" href="#sec-material">品牌符号</a>
+        <a class="chapter-link" href="#sec-brand-kv">品牌传播</a>
+        <a class="chapter-link" href="#sec-editorial">品牌影像</a>
+        <a class="chapter-link" href="#sec-keynote">品牌演示</a>
+      </div>
+    </nav>
+    <section id="sec-material" class="container case-section">
+      <div class="sec-head visual-section-head"><h2 class="sec-title">品牌符号与材质延展</h2></div>
+      <div class="brand-material-grid"><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-09.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-02.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-01.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-06.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-10.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-14.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-00.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-03.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-05.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-08.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-12.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure><figure class="brand-material"><img src="./assets/hongsong-campaign/logos/surface-17.jpg" alt="红松标志材质延展" loading="lazy" /><img src="./assets/hongsong-campaign/logos/studio.png" alt="" loading="lazy" /></figure></div>
+    </section>
+    <section id="sec-brand-kv" class="container case-section">
+      <div class="sec-head visual-section-head"><h2 class="sec-title">品牌传播视觉</h2></div>
+      <figure class="visual-frame full-visual" data-zoom="./assets/hongsong-posters/01-kv-hongsong-red.png" data-original="./assets/hongsong-posters/01-kv-hongsong-red.png"><img src="./assets/hongsong-posters/01-kv-hongsong-red.png" alt="热爱无界 · 红松品牌主视觉" width="2200" height="1237" loading="lazy" decoding="async" /></figure>
+<div class="brand-two-up portrait-pair"><figure class="visual-frame" data-zoom="./assets/hongsong-posters/02-poster-vertical-a.png" data-original="./assets/hongsong-posters/02-poster-vertical-a.png"><img src="./assets/hongsong-posters/02-poster-vertical-a.png" alt="见热爱 · 品牌海报" width="1650" height="2200" loading="lazy" decoding="async" /></figure><figure class="visual-frame" data-zoom="./assets/hongsong-posters/03-poster-vertical-b.png" data-original="./assets/hongsong-posters/03-poster-vertical-b.png"><img src="./assets/hongsong-posters/03-poster-vertical-b.png" alt="岁月从容 自在发光 · 品牌海报" width="1650" height="2200" loading="lazy" decoding="async" /></figure></div>
+<figure class="visual-frame full-visual" data-zoom="./assets/hongsong-posters/06-poster-calligraphy-exhibition.png" data-original="./assets/hongsong-posters/06-poster-calligraphy-exhibition.png"><img src="./assets/hongsong-posters/06-poster-calligraphy-exhibition.png" alt="一纸墨香 · 品牌展览视觉" width="2200" height="1237" loading="lazy" decoding="async" /></figure>
+    </section>
+    <section id="sec-editorial" class="container case-section">
+      <div class="sec-head visual-section-head"><h2 class="sec-title">品牌影像</h2></div>
+      <figure class="visual-frame full-visual" data-zoom="./assets/hongsong-cinema/01-cinema-wide-spring.jpg" data-original="./assets/hongsong-cinema/01-cinema-wide-spring.jpg"><img src="./assets/hongsong-cinema/01-cinema-wide-spring.jpg" alt="去见面吧 春天 · 品牌影像" width="2200" height="1237" loading="lazy" decoding="async" /></figure>
+<div class="brand-two-up"><figure class="visual-frame" data-zoom="./assets/hongsong-cinema/07-cinema-wide-ink.jpg" data-original="./assets/hongsong-cinema/07-cinema-wide-ink.jpg"><img src="./assets/hongsong-cinema/07-cinema-wide-ink.jpg" alt="一笔一划都是日子 · 书法生活影像" width="2200" height="1237" loading="lazy" decoding="async" /></figure><figure class="visual-frame" data-zoom="./assets/hongsong-cinema/06-cinema-wide-horizon.jpg" data-original="./assets/hongsong-cinema/06-cinema-wide-horizon.jpg"><img src="./assets/hongsong-cinema/06-cinema-wide-horizon.jpg" alt="山河慢游 · 户外生活影像" width="2200" height="1237" loading="lazy" decoding="async" /></figure></div>
+<figure class="visual-frame full-visual" data-zoom="./assets/hongsong-cinema/10-cinema-wide-finale.jpg" data-original="./assets/hongsong-cinema/10-cinema-wide-finale.jpg"><img src="./assets/hongsong-cinema/10-cinema-wide-finale.jpg" alt="岁月长新 · 银龄生活视觉" width="2200" height="1237" loading="lazy" decoding="async" /></figure>
+    </section>
+    <section id="sec-keynote" class="container case-section">
+      <div class="sec-head visual-section-head"><h2 class="sec-title">品牌演示视觉</h2></div>
+      <figure class="visual-frame full-visual" data-zoom="./assets/hongsong-posters/07-ppt-cover-keynote.png" data-original="./assets/hongsong-posters/07-ppt-cover-keynote.png"><img src="./assets/hongsong-posters/07-ppt-cover-keynote.png" alt="银龄美好生活 · 品牌演示封面" width="2200" height="1237" loading="lazy" decoding="async" /></figure>
+<div class="brand-two-up"><figure class="visual-frame" data-zoom="./assets/hongsong-posters/09-ppt-product-matrix.png" data-original="./assets/hongsong-posters/09-ppt-product-matrix.png"><img src="./assets/hongsong-posters/09-ppt-product-matrix.png" alt="品牌演示 · 产品矩阵" width="2200" height="1237" loading="lazy" decoding="async" /></figure><figure class="visual-frame" data-zoom="./assets/hongsong-posters/10-ppt-public-value.png" data-original="./assets/hongsong-posters/10-ppt-public-value.png"><img src="./assets/hongsong-posters/10-ppt-public-value.png" alt="品牌演示 · 公共文化价值" width="1920" height="1080" loading="lazy" decoding="async" /></figure></div>
+<figure class="visual-frame full-visual" data-zoom="./assets/hongsong-posters/11-ppt-editorial-quote.png" data-original="./assets/hongsong-posters/11-ppt-editorial-quote.png"><img src="./assets/hongsong-posters/11-ppt-editorial-quote.png" alt="品牌演示 · 价值表达" width="2200" height="1237" loading="lazy" decoding="async" /></figure>
+    </section>
+
+  </main>
+  <footer class="container case-footer">
+    <div class="case-bottom-actions">
+      <button type="button" class="case-bottom-action" id="caseScrollTopBtn"><span>返回顶部</span><span class="case-bottom-arrow arrow-up" aria-hidden="true">↑</span></button>
+      <span class="case-bottom-divider" aria-hidden="true"></span>
+      <a class="case-bottom-action" href="./v1.html?from=v2#work/blade-of-blood" title="下个作品：3A视觉"><span>下个作品</span><span class="case-bottom-arrow arrow-right" aria-hidden="true">→</span></a>
+    </div>
+  </footer>
+  <!-- Full-Screen 2K Lightbox -->
+  <dialog class="lightbox" id="lightbox" inert aria-hidden="true" aria-label="查看大图">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭大图">×</button>
+    <img id="lightboxImg" alt="" />
+  </dialog>
+
+  <!-- 8-Layer Progressive Bottom Optical Blur Curtain -->
+  <div class="gradual-blur-overlay" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <script src="./assets/hongsong-campaign/logos/logo3d-data.js?v=8"></script>
+  <script src="./hongsong-campaign.js?v=13"></script>
+</body>
+</html>

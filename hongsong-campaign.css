@@ -790,3 +790,65 @@ a { color: inherit; text-decoration: none; }
   *, *::before, *::after { transition: opacity 150ms ease !important; }
   .poster-card:hover, .case-bottom-action:hover .case-bottom-arrow { transform: none; }
 }
+
+
+/* Two distinct portfolios: a browsable poster collection and a brand gallery. */
+.visual-section-head { grid-template-columns: 1fr; gap: 8px; }
+.course-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 28px);
+}
+.course-poster, .visual-frame {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform .32s var(--ease), box-shadow .32s var(--ease);
+}
+.course-poster img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.course-poster:hover, .visual-frame:hover { transform: translateY(-3px); box-shadow: 0 15px 34px -22px rgba(22,22,24,.23); }
+.course-poster:focus-visible, .visual-frame:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.brand-material-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 18px);
+}
+.brand-material {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.brand-material img {
+  position: absolute;
+  width: 88%; height: 73.3333%; left: 6%; top: 13.3333%;
+  object-fit: fill;
+}
+.brand-material img:last-child { z-index: 1; }
+.visual-frame img { width: 100%; height: auto; display: block; }
+.full-visual { margin-block: clamp(12px, 1.8vw, 26px); }
+.brand-two-up {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  gap: clamp(12px, 1.8vw, 26px);
+  margin-block: clamp(12px, 1.8vw, 26px);
+}
+.portrait-pair { max-width: 1040px; margin-inline: auto; }
+@media (max-width: 900px) {
+  .course-poster-grid, .brand-material-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .course-poster-grid, .brand-material-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .brand-two-up:not(.portrait-pair) { grid-template-columns: 1fr; }
+  .visual-frame, .course-poster, .brand-material { border-radius: 5px; }
+  .visual-section-head { margin-bottom: 18px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .course-poster:hover, .visual-frame:hover { transform: none; }
+}
