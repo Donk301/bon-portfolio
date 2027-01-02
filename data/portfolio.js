@@ -86,12 +86,6 @@ export const PORTFOLIO_DATA = {
           poster: 'assets/hongsong-xuetang/shiguang-feed-poster.jpg',
           alt: '拾光公园 · 沉浸视频流上滑切换与实时交互动效',
         },
-        {
-          type: 'video',
-          src: 'assets/hongsong-xuetang/shiguang-core-loop.mp4?v=2',
-          poster: 'assets/hongsong-xuetang/shiguang-core-poster.jpg?v=2',
-          alt: '拾光公园 · 课程播放、学习报告与适老设置双机交互动效',
-        },
         { type: 'dengwo-showcase' },
       ],
     },
