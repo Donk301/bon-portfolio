@@ -1,4 +1,4 @@
-import { PORTFOLIO_DATA } from './data/portfolio.js?v=129';
+import { PORTFOLIO_DATA } from './data/portfolio.js?v=130';
 import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=121';
 import { renderDengwoShowcaseHtml, bindDengwoShowcaseInteractions } from './dengwo-showcase.js?v=23';
 
