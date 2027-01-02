@@ -89,7 +89,7 @@
       color: var(--ink);
     }
 
-    /* 1. Hero with Bon's Unchanged 3D Bayer-Dithered Tool Cluster */
+    /* 1. Hero with Bon's 3D Bayer-Dithered Tool Cluster */
     .about-hero {
       display: flex;
       flex-direction: column;
@@ -123,6 +123,7 @@
       display: inline-block;
     }
 
+    .hero-text .name > span { display:inline-block; transform-origin:50% 83%; }
     .name-dot {
       color: var(--accent);
       margin-left: 1px;
@@ -708,7 +709,7 @@
         <canvas class="hero-art-canvas" id="kalanHeroCanvas" aria-label="Bon 3D Dithered Tool Cluster"></canvas>
       </div>
       <div class="hero-text">
-        <h1 class="name">Bon<span class="name-dot">.</span></h1>
+        <h1 class="name" aria-label="Bon."><span>B</span><span>o</span><span>n</span><span class="name-dot">.</span></h1>
         <p class="hero-intro">千万级产品设计负责人，专注体验与 AI 设计工程</p>
       </div>
     </section>
@@ -739,6 +740,427 @@
         </div>
       </div>
     </section>
+
+  <script>
+      /* Bon's 3D Bayer-Dithered Tool Cluster (Hero) */
+      (function initBonHeroDither() {
+        const canvas = document.getElementById('kalanHeroCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const off = document.createElement('canvas');
+        const octx = off.getContext('2d', { willReadFrequently: true });
+        if (!ctx || !octx) return;
+
+        const BAYER4 = [
+          0.5 / 16, 8.5 / 16, 2.5 / 16, 10.5 / 16,
+          12.5 / 16, 4.5 / 16, 14.5 / 16, 6.5 / 16,
+          3.5 / 16, 11.5 / 16, 1.5 / 16, 9.5 / 16,
+          15.5 / 16, 7.5 / 16, 13.5 / 16, 5.5 / 16,
+        ];
+
+        const TOOLS = [
+          { id: 'ps', label: 'Photoshop', x: -2.35, y: 0.14, z: 0.15, size: 1.05, tilt: -0.1, labelPos: 'top', accent: false },
+          { id: 'blender', label: 'Blender', x: -1.4, y: -0.38, z: -0.05, size: 1.0, tilt: 0.08, labelPos: 'top', accent: false },
+          { id: 'ai', label: 'Illustrator', x: -0.4, y: -0.48, z: 0.22, size: 1.02, tilt: -0.05, labelPos: 'top', accent: false },
+          { id: 'skill', label: 'AI Skill', x: 0.08, y: 0.42, z: 0.42, size: 1.12, tilt: 0.06, labelPos: 'bottom', accent: true },
+          { id: 'ae', label: 'After Effects', x: 1.06, y: -0.34, z: 0.12, size: 1.02, tilt: 0.1, labelPos: 'top', accent: false },
+          { id: 'figma', label: 'Figma', x: 2.08, y: 0.16, z: 0.2, size: 1.05, tilt: -0.08, labelPos: 'bottom', accent: false },
+        ];
+
+        let w = 0, h = 0, dpr = 1, cell = 4, cols = 0, rows = 0;
+        let ox = new Float32Array(0), oy = new Float32Array(0);
+        let vx = new Float32Array(0), vy = new Float32Array(0);
+        let seeds = new Float32Array(0), activeFlags = new Uint8Array(0);
+        let mouseX = -9999, mouseY = -9999, pointerIn = false;
+        let smoothRx = 0, smoothRy = 0, targetRx = 0, targetRy = 0, pointerStrength = 0;
+
+        const hash2 = (x, y) => {
+          const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+          return n - Math.floor(n);
+        };
+
+        const resize = () => {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const rect = canvas.getBoundingClientRect();
+          w = Math.max(1, Math.round(rect.width));
+          h = Math.max(1, Math.round(rect.height));
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          cell = w < 640 ? 3.5 : 4;
+          cols = Math.ceil(w / cell);
+          rows = Math.ceil(h / cell);
+          off.width = cols;
+          off.height = rows;
+          const total = cols * rows;
+          ox = new Float32Array(total);
+          oy = new Float32Array(total);
+          vx = new Float32Array(total);
+          vy = new Float32Array(total);
+          seeds = new Float32Array(total);
+          activeFlags = new Uint8Array(total);
+          for (let i = 0; i < total; i++) seeds[i] = hash2(i % cols, (i / cols) | 0);
+        };
+
+        window.addEventListener('resize', resize, { passive: true });
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            if (e.pointerType !== 'mouse' || reduced.matches) return;
+            const rect = canvas.getBoundingClientRect();
+            mouseX = e.clientX - rect.left;
+            mouseY = e.clientY - rect.top;
+            pointerIn = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+            if (pointerIn && w > 0 && h > 0) {
+              targetRx = (mouseX / w - 0.5) * 2;
+              targetRy = (mouseY / h - 0.5) * 2;
+            }
+          },
+          { passive: true }
+        );
+
+        const roundRectPath = (c, x, y, rw, rh, r) => {
+          const rr = Math.min(r, rw * 0.5, rh * 0.5);
+          c.beginPath();
+          c.moveTo(x + rr, y);
+          c.arcTo(x + rw, y, x + rw, y + rh, rr);
+          c.arcTo(x + rw, y + rh, x, y + rh, rr);
+          c.arcTo(x, y + rh, x, y, rr);
+          c.arcTo(x, y, x + rw, y, rr);
+          c.closePath();
+        };
+
+        const drawToolShape = (c, id, r, shade, isFront, isAccent) => {
+          const lum = Math.max(12, Math.min(242, Math.round(shade * 255)));
+          const accentCh = isAccent ? 220 : 0;
+          c.fillStyle = `rgb(${lum},${accentCh},0)`;
+          c.strokeStyle = `rgb(${lum},${accentCh},0)`;
+
+          if (id === 'ps' || id === 'ai' || id === 'ae') {
+            roundRectPath(c, -r, -r, r * 2, r * 2, r * 0.34);
+            c.fill();
+            if (isFront) {
+              const glyph = id === 'ps' ? 'Ps' : id === 'ai' ? 'Ai' : 'Ae';
+              c.fillStyle = `rgb(255,${accentCh},0)`;
+              c.font = `800 ${Math.round(r * 1.18)}px Inter, -apple-system, sans-serif`;
+              c.textAlign = 'center';
+              c.textBaseline = 'middle';
+              c.fillText(glyph, 0, r * 0.05);
+            }
+            return;
+          }
+          if (id === 'figma') {
+            const s = r * 0.62, gap = s * 0.08;
+            [
+              [-s - gap * 0.5, -s * 1.5 - gap, s, s],
+              [gap * 0.5, -s * 1.5 - gap, s, s],
+              [-s - gap * 0.5, -s * 0.5, s, s],
+              [-s - gap * 0.5, s * 0.5 + gap, s, s],
+            ].forEach(([sx, sy, sw, sh], idx) => {
+              const pieceLum = isFront ? Math.min(130, lum + idx * 14) : lum;
+              c.fillStyle = `rgb(${pieceLum},${accentCh},0)`;
+              roundRectPath(c, sx, sy, sw, sh, s * 0.48);
+              c.fill();
+            });
+            c.fillStyle = `rgb(${isFront ? Math.min(120, lum + 22) : lum},${accentCh},0)`;
+            c.beginPath();
+            c.arc(s * 0.5 + gap * 0.5, 0, s * 0.48, 0, Math.PI * 2);
+            c.fill();
+            return;
+          }
+          if (id === 'blender') {
+            c.lineWidth = r * 0.3;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.arc(r * 0.16, r * 0.08, r * 0.64, 0, Math.PI * 2);
+            c.stroke();
+            [
+              [-r * 0.92, -r * 0.46, -r * 0.14, -r * 0.44],
+              [-r * 1.0, 0.02 * r, -r * 0.24, -r * 0.12],
+              [-r * 0.66, r * 0.62, -r * 0.2, r * 0.24],
+            ].forEach(([x1, y1, x2, y2]) => {
+              c.beginPath();
+              c.moveTo(x1, y1);
+              c.lineTo(x2, y2);
+              c.stroke();
+            });
+            if (isFront) {
+              c.fillStyle = `rgb(255,${accentCh},0)`;
+              c.beginPath();
+              c.arc(r * 0.16, r * 0.08, r * 0.34, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = `rgb(${Math.max(8, lum - 20)},${accentCh},0)`;
+              c.beginPath();
+              c.arc(r * 0.16, r * 0.08, r * 0.18, 0, Math.PI * 2);
+              c.fill();
+            }
+            return;
+          }
+          c.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const ang = (k * Math.PI) / 4 + Math.PI / 8;
+            const px = Math.cos(ang) * r * 1.04;
+            const py = Math.sin(ang) * r * 1.04;
+            if (k === 0) c.moveTo(px, py);
+            else c.lineTo(px, py);
+          }
+          c.closePath();
+          c.fill();
+          if (isFront) {
+            c.fillStyle = `rgb(255,${accentCh},0)`;
+            c.beginPath();
+            c.moveTo(0, -r * 0.68);
+            c.quadraticCurveTo(r * 0.12, -r * 0.12, r * 0.68, 0);
+            c.quadraticCurveTo(r * 0.12, r * 0.12, 0, r * 0.68);
+            c.quadraticCurveTo(-r * 0.12, r * 0.12, -r * 0.68, 0);
+            c.quadraticCurveTo(-r * 0.12, -r * 0.12, 0, -r * 0.68);
+            c.closePath();
+            c.fill();
+          }
+        };
+
+        const drawCallout = (x, y, anchorX, anchorY, text, alpha, isAccent) => {
+          ctx.save();
+          ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace';
+          const tw = ctx.measureText(text).width;
+          const bw = tw + 16, bh = 20;
+          const bx = Math.round(x - bw * 0.5) + 0.5;
+          const by = Math.round(y - bh * 0.5) + 0.5;
+          const rgb = isAccent ? '160, 201, 21' : '24, 26, 30';
+          const midY = Math.round((anchorY + y) * 0.5) + 0.5;
+          const sx = Math.round(anchorX) + 0.5, sy = Math.round(anchorY) + 0.5;
+          const ex = Math.round(x) + 0.5, ey = y < anchorY ? by + bh + 2 : by - 2;
+          if (Math.hypot(ex - sx, ey - sy) > 5) {
+            ctx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.65).toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.lineTo(sx, midY);
+            ctx.lineTo(ex, ey);
+            ctx.stroke();
+            ctx.fillStyle = `rgba(${rgb}, ${(alpha * 0.9).toFixed(3)})`;
+            ctx.fillRect(sx - 1.5, sy - 1.5, 3, 3);
+          }
+          const n = 4;
+          ctx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.85).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(bx, by + n); ctx.lineTo(bx, by); ctx.lineTo(bx + n, by);
+          ctx.moveTo(bx + bw - n, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by + n);
+          ctx.moveTo(bx + bw, by + bh - n); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw - n, by + bh);
+          ctx.moveTo(bx + n, by + bh); ctx.lineTo(bx, by + bh); ctx.lineTo(bx, by + bh - n);
+          ctx.stroke();
+          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, bx + bw * 0.5, by + bh * 0.5 + 0.5);
+          ctx.restore();
+        };
+
+        resize();
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        let intro = !reduced.matches && !location.hash && !window.scrollY && !document.hidden;
+        try {
+          intro = intro && !sessionStorage.getItem('bon-home-intro');
+          sessionStorage.setItem('bon-home-intro', '1');
+        } catch { intro = false; }
+
+        const animations = [];
+        const clamp = value => Math.max(0, Math.min(1, value));
+        const dot = document.querySelector('.name-dot');
+        const startTime = document.timeline.currentTime ?? performance.now();
+        if (intro && Element.prototype.animate) {
+          const play = (el, frames, delay, duration) => {
+            const animation = el.animate(frames, {delay, duration, fill:'backwards'});
+            animation.startTime = startTime;
+            animations.push(animation);
+          };
+          document.querySelectorAll('.name > span:not(.name-dot)').forEach((letter, i) => {
+            play(letter, [
+              {opacity:0, transform:'translateY(.48em) scale(.89)', easing:'cubic-bezier(.19,.7,.32,1)'},
+              {opacity:1, transform:'translateY(-.052em) scale(1.025)', offset:.64, easing:'ease-in-out'},
+              {transform:'translateY(.012em)',offset:.86},
+              {transform:'none'}
+            ], 370+i*72, 385);
+          });
+          play(dot, [
+            {opacity:0, transform:'translateY(-.86em) scale(.55)', easing:'cubic-bezier(.48,0,.78,.55)'},
+            {opacity:1, transform:'scale(1.24,.72)',offset:.5,easing:'ease-out'},
+            {transform:'translateY(-.12em) scale(.95,1.08)',offset:.7,easing:'ease-in'},
+            {transform:'scale(1.08,.92)',offset:.88},
+            {transform:'none'}
+          ], 680, 360);
+          document.querySelectorAll('.hero-intro, .exp-row').forEach((row,i) => {
+            play(row, [
+              {opacity:0, transform:'translateY(12px)', easing:'cubic-bezier(.2,.7,.3,1)'},
+              {opacity:1, transform:'none'}
+            ], 825+i*48, 230);
+          });
+          const finish = () => {
+            intro = false;
+            animations.forEach(a => a.cancel());
+          };
+          reduced.addEventListener('change', finish, {once:true});
+          window.addEventListener('pagehide', finish, {once:true});
+          window.addEventListener('scroll', finish, {once:true, passive:true});
+        }
+        let lastNow = startTime;
+
+        const render = (now) => {
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
+          lastNow = now;
+          if (!reduced.matches && (document.hidden || window.scrollY > h + 260)) {
+            requestAnimationFrame(render);
+            return;
+          }
+          const t = reduced.matches ? 0 : Math.max(0, (now - startTime) * .001);
+          if (t >= 1.21 || reduced.matches) intro = false;
+          const scatter = intro ? (1 - clamp((t - .14) / .59)) ** 3 : 0;
+          // The dot hits its baseline at 680 + 360/2 ms.
+          const pulse = intro && t > .86 ? (t - .86) / .34 : 0;
+          let originX, originY;
+          if (pulse) {
+            const bounds = canvas.getBoundingClientRect();
+            const mark = dot.getBoundingClientRect();
+            originX = mark.left + mark.width / 2 - bounds.left;
+            originY = mark.bottom - bounds.top;
+          }
+          ctx.globalAlpha = intro ? clamp(t / .32) : 1;
+          smoothRx += (targetRx - smoothRx) * 0.055;
+          smoothRy += (targetRy - smoothRy) * 0.055;
+          pointerStrength += ((pointerIn ? 1 : 0) - pointerStrength) * (1 - Math.exp(-5 * dt));
+
+          const isCompact = w < 640;
+          const centerX = w * 0.5;
+          const centerY = h * 0.52;
+          const unit = isCompact ? Math.min(w * 0.16, 78) : Math.min(w * 0.155, h * 0.34, 134);
+
+          octx.clearRect(0, 0, cols, rows);
+          const groupRotX = 0.05 + Math.sin(t * 0.24) * 0.03 + smoothRy * 0.045;
+          const groupRotY = -0.06 + Math.sin(t * 0.18) * 0.06 + smoothRx * 0.12;
+          const groupBobY = Math.sin(t * 0.3) * 0.04;
+          const anchors = [];
+
+          TOOLS.map((tool, idx) => {
+            const p = idx * 1.43;
+            const sx = centerX + (tool.x + Math.sin(0.44 * t + p) * 0.05 + groupRotY * (0.45 + tool.z)) * unit;
+            const sy = centerY + (tool.y + Math.sin(0.76 * t + p) * 0.08 + groupBobY + groupRotX * (0.45 + tool.z)) * unit;
+            const rad = tool.size * unit * 0.46;
+            const rot = tool.tilt + Math.sin(0.44 * t + p) * 0.05 + smoothRx * 0.06;
+            return { tool, sx, sy, rad, rot, z: tool.z + Math.sin(0.57 * t + p) * 0.08 };
+          })
+            .sort((a, b) => a.z - b.z)
+            .forEach(({ tool, sx, sy, rad, rot }) => {
+              const oxC = sx / cell, oyC = sy / cell, rC = rad / cell;
+              const ex = (-0.28 + smoothRx * 0.24) * rC;
+              const ey = (-0.24 + smoothRy * 0.22) * rC;
+              for (let l = 6; l >= 0; l--) {
+                const frac = l / 6;
+                octx.save();
+                octx.translate(oxC + ex * frac, oyC + ey * frac);
+                octx.rotate(rot);
+                drawToolShape(octx, tool.id, rC, l === 0 ? 0.08 : 0.38 + frac * 0.36, l === 0, tool.accent);
+                octx.restore();
+              }
+              anchors.push({ tool, sx, sy, rad });
+            });
+
+          const imgData = octx.getImageData(0, 0, cols, rows).data;
+          ctx.clearRect(0, 0, w, h);
+          const dispR = Math.max(76, Math.min(130, h * 0.28));
+          const dispRSq = dispR * dispR;
+          const dotBase = cell * 0.78;
+          const subDt = dt / 2;
+          const mainRects = [], accentRects = [];
+
+          for (let gy = 0; gy < rows; gy++) {
+            const bRow = (gy & 3) * 4;
+            const homeY = gy * cell + cell * 0.5;
+            for (let gx = 0; gx < cols; gx++) {
+              const idx = gy * cols + gx;
+              const p4 = idx * 4;
+              const alpha = imgData[p4 + 3];
+              const isAct = activeFlags[idx] === 1;
+              if (alpha < 110 && !isAct) continue;
+              const inked = alpha >= 110 && imgData[p4] / 255 < BAYER4[bRow + (gx & 3)];
+              if (!inked && !isAct) continue;
+              const homeX = gx * cell + cell * 0.5;
+              let tx = 0, ty = 0;
+              if (!reduced.matches && pointerIn && inked) {
+                const dx = homeX - mouseX, dy = homeY - mouseY;
+                const dSq = dx * dx + dy * dy;
+                if (dSq < dispRSq) {
+                  const d = Math.sqrt(dSq) || 0.001;
+                  const f = 1 - d / dispR;
+                  const sd = seeds[idx];
+                  const ang = Math.atan2(dy, dx) + (sd - 0.5) * 1.35;
+                  const dist = f * dispR * (0.36 + 0.36 * sd);
+                  tx = Math.cos(ang) * dist + Math.sin(t * 2.7 + sd * 41) * f * 5;
+                  ty = Math.sin(ang) * dist + Math.cos(t * 2.3 + sd * 31) * f * 5;
+                  activeFlags[idx] = 1;
+                }
+              }
+              if (activeFlags[idx] === 1) {
+                let cOx = ox[idx], cOy = oy[idx], cVx = vx[idx], cVy = vy[idx];
+                for (let s = 0; s < 2; s++) {
+                  cVx += ((tx - cOx) * 64 - cVx * 12) * subDt;
+                  cVy += ((ty - cOy) * 64 - cVy * 12) * subDt;
+                  cOx += cVx * subDt;
+                  cOy += cVy * subDt;
+                }
+                if (tx === 0 && ty === 0 && Math.abs(cOx) < 0.05 && Math.abs(cOy) < 0.05 && Math.abs(cVx) < 0.15 && Math.abs(cVy) < 0.15) {
+                  cOx = cOy = cVx = cVy = 0;
+                  activeFlags[idx] = 0;
+                }
+                ox[idx] = cOx; oy[idx] = cOy; vx[idx] = cVx; vy[idx] = cVy;
+              }
+              if (!inked) continue;
+              let drawX = homeX + ox[idx], drawY = homeY + oy[idx];
+              if (scatter) {
+                const angle = seeds[idx] * Math.PI * 2;
+                const radius = scatter * (32 + 95 * seeds[(idx + 7) % seeds.length]);
+                drawX += Math.cos(angle) * radius;
+                drawY += Math.sin(angle) * radius;
+              }
+              if (pulse) {
+                const dx = homeX - originX, dy = homeY - originY;
+                const dist = Math.hypot(dx, dy) || 1;
+                const phase = clamp((pulse - (dist - originY + h) / (w + h)) * 2.2);
+                const bump = 11 * Math.sin(phase * Math.PI) * (1 - clamp(pulse) ** 4);
+                drawX += dx / dist * bump;
+                drawY += dy / dist * bump;
+              }
+              const bucket = imgData[p4 + 1] > 120 ? accentRects : mainRects;
+              bucket.push(drawX - dotBase * 0.5, drawY - dotBase * 0.5, dotBase, dotBase);
+            }
+          }
+
+          ctx.fillStyle = 'rgba(26, 26, 26, 0.095)';
+          for (let i = 0; i < mainRects.length; i += 4) ctx.fillRect(mainRects[i], mainRects[i + 1], mainRects[i + 2], mainRects[i + 3]);
+          ctx.fillStyle = 'rgba(160, 201, 21, 0.22)';
+          for (let i = 0; i < accentRects.length; i += 4) ctx.fillRect(accentRects[i], accentRects[i + 1], accentRects[i + 2], accentRects[i + 3]);
+
+          if (!isCompact) {
+            ctx.globalAlpha = intro ? clamp((t - .51) / .26) : 1;
+            anchors.forEach(({ tool, sx, sy, rad }) => {
+              const isTop = tool.labelPos === 'top';
+              const ay = isTop ? sy - rad * 1.1 : sy + rad * 1.1;
+              const ly = isTop ? sy - rad * 1.65 : sy + rad * 1.65;
+              let boost = 0;
+              if (pointerIn) {
+                const d = Math.hypot(sx - mouseX, sy - mouseY);
+                if (d < 160) boost = (1 - d / 160) * 0.28;
+              }
+              drawCallout(sx, ly, sx, ay, tool.label, Math.min(0.46, 0.18 + boost), tool.accent);
+            });
+          }
+
+          if (!reduced.matches) requestAnimationFrame(render);
+        };
+        reduced.addEventListener('change', () => { if (!reduced.matches) requestAnimationFrame(render); });
+        window.addEventListener('resize', () => { if (reduced.matches) requestAnimationFrame(render); });
+        requestAnimationFrame(render);
+      })();
+  </script>
 
     <!-- 3. Life & Interactive ImageTrail -->
     <section class="section-block" aria-label="生活志">
@@ -1073,350 +1495,7 @@
         });
       })();
 
-      /* 5. Bon's Exact Unchanged 3D Bayer-Dithered Tool Cluster (Hero) */
-      (function initBonHeroDither() {
-        const canvas = document.getElementById('kalanHeroCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const off = document.createElement('canvas');
-        const octx = off.getContext('2d', { willReadFrequently: true });
-        if (!ctx || !octx) return;
 
-        const BAYER4 = [
-          0.5 / 16, 8.5 / 16, 2.5 / 16, 10.5 / 16,
-          12.5 / 16, 4.5 / 16, 14.5 / 16, 6.5 / 16,
-          3.5 / 16, 11.5 / 16, 1.5 / 16, 9.5 / 16,
-          15.5 / 16, 7.5 / 16, 13.5 / 16, 5.5 / 16,
-        ];
-
-        const TOOLS = [
-          { id: 'ps', label: 'Photoshop', x: -2.35, y: 0.14, z: 0.15, size: 1.05, tilt: -0.1, labelPos: 'top', accent: false },
-          { id: 'blender', label: 'Blender', x: -1.4, y: -0.38, z: -0.05, size: 1.0, tilt: 0.08, labelPos: 'top', accent: false },
-          { id: 'ai', label: 'Illustrator', x: -0.4, y: -0.48, z: 0.22, size: 1.02, tilt: -0.05, labelPos: 'top', accent: false },
-          { id: 'skill', label: 'AI Skill', x: 0.08, y: 0.42, z: 0.42, size: 1.12, tilt: 0.06, labelPos: 'bottom', accent: true },
-          { id: 'ae', label: 'After Effects', x: 1.06, y: -0.34, z: 0.12, size: 1.02, tilt: 0.1, labelPos: 'top', accent: false },
-          { id: 'figma', label: 'Figma', x: 2.08, y: 0.16, z: 0.2, size: 1.05, tilt: -0.08, labelPos: 'bottom', accent: false },
-        ];
-
-        let w = 0, h = 0, dpr = 1, cell = 4, cols = 0, rows = 0;
-        let ox = new Float32Array(0), oy = new Float32Array(0);
-        let vx = new Float32Array(0), vy = new Float32Array(0);
-        let seeds = new Float32Array(0), activeFlags = new Uint8Array(0);
-        let mouseX = -9999, mouseY = -9999, pointerIn = false;
-        let smoothRx = 0, smoothRy = 0, targetRx = 0, targetRy = 0, pointerStrength = 0;
-
-        const hash2 = (x, y) => {
-          const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
-          return n - Math.floor(n);
-        };
-
-        const resize = () => {
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const rect = canvas.getBoundingClientRect();
-          w = Math.max(1, Math.round(rect.width));
-          h = Math.max(1, Math.round(rect.height));
-          canvas.width = Math.round(w * dpr);
-          canvas.height = Math.round(h * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          cell = w < 640 ? 3.5 : 4;
-          cols = Math.ceil(w / cell);
-          rows = Math.ceil(h / cell);
-          off.width = cols;
-          off.height = rows;
-          const total = cols * rows;
-          ox = new Float32Array(total);
-          oy = new Float32Array(total);
-          vx = new Float32Array(total);
-          vy = new Float32Array(total);
-          seeds = new Float32Array(total);
-          activeFlags = new Uint8Array(total);
-          for (let i = 0; i < total; i++) seeds[i] = hash2(i % cols, (i / cols) | 0);
-        };
-
-        window.addEventListener('resize', resize, { passive: true });
-        window.addEventListener(
-          'pointermove',
-          (e) => {
-            if (e.pointerType !== 'mouse') return;
-            const rect = canvas.getBoundingClientRect();
-            mouseX = e.clientX - rect.left;
-            mouseY = e.clientY - rect.top;
-            pointerIn = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
-            if (pointerIn && w > 0 && h > 0) {
-              targetRx = (mouseX / w - 0.5) * 2;
-              targetRy = (mouseY / h - 0.5) * 2;
-            }
-          },
-          { passive: true }
-        );
-
-        const roundRectPath = (c, x, y, rw, rh, r) => {
-          const rr = Math.min(r, rw * 0.5, rh * 0.5);
-          c.beginPath();
-          c.moveTo(x + rr, y);
-          c.arcTo(x + rw, y, x + rw, y + rh, rr);
-          c.arcTo(x + rw, y + rh, x, y + rh, rr);
-          c.arcTo(x, y + rh, x, y, rr);
-          c.arcTo(x, y, x + rw, y, rr);
-          c.closePath();
-        };
-
-        const drawToolShape = (c, id, r, shade, isFront, isAccent) => {
-          const lum = Math.max(12, Math.min(242, Math.round(shade * 255)));
-          const accentCh = isAccent ? 220 : 0;
-          c.fillStyle = `rgb(${lum},${accentCh},0)`;
-          c.strokeStyle = `rgb(${lum},${accentCh},0)`;
-
-          if (id === 'ps' || id === 'ai' || id === 'ae') {
-            roundRectPath(c, -r, -r, r * 2, r * 2, r * 0.34);
-            c.fill();
-            if (isFront) {
-              const glyph = id === 'ps' ? 'Ps' : id === 'ai' ? 'Ai' : 'Ae';
-              c.fillStyle = `rgb(255,${accentCh},0)`;
-              c.font = `800 ${Math.round(r * 1.18)}px Inter, -apple-system, sans-serif`;
-              c.textAlign = 'center';
-              c.textBaseline = 'middle';
-              c.fillText(glyph, 0, r * 0.05);
-            }
-            return;
-          }
-          if (id === 'figma') {
-            const s = r * 0.62, gap = s * 0.08;
-            [
-              [-s - gap * 0.5, -s * 1.5 - gap, s, s],
-              [gap * 0.5, -s * 1.5 - gap, s, s],
-              [-s - gap * 0.5, -s * 0.5, s, s],
-              [-s - gap * 0.5, s * 0.5 + gap, s, s],
-            ].forEach(([sx, sy, sw, sh], idx) => {
-              const pieceLum = isFront ? Math.min(130, lum + idx * 14) : lum;
-              c.fillStyle = `rgb(${pieceLum},${accentCh},0)`;
-              roundRectPath(c, sx, sy, sw, sh, s * 0.48);
-              c.fill();
-            });
-            c.fillStyle = `rgb(${isFront ? Math.min(120, lum + 22) : lum},${accentCh},0)`;
-            c.beginPath();
-            c.arc(s * 0.5 + gap * 0.5, 0, s * 0.48, 0, Math.PI * 2);
-            c.fill();
-            return;
-          }
-          if (id === 'blender') {
-            c.lineWidth = r * 0.3;
-            c.lineCap = 'round';
-            c.beginPath();
-            c.arc(r * 0.16, r * 0.08, r * 0.64, 0, Math.PI * 2);
-            c.stroke();
-            [
-              [-r * 0.92, -r * 0.46, -r * 0.14, -r * 0.44],
-              [-r * 1.0, 0.02 * r, -r * 0.24, -r * 0.12],
-              [-r * 0.66, r * 0.62, -r * 0.2, r * 0.24],
-            ].forEach(([x1, y1, x2, y2]) => {
-              c.beginPath();
-              c.moveTo(x1, y1);
-              c.lineTo(x2, y2);
-              c.stroke();
-            });
-            if (isFront) {
-              c.fillStyle = `rgb(255,${accentCh},0)`;
-              c.beginPath();
-              c.arc(r * 0.16, r * 0.08, r * 0.34, 0, Math.PI * 2);
-              c.fill();
-              c.fillStyle = `rgb(${Math.max(8, lum - 20)},${accentCh},0)`;
-              c.beginPath();
-              c.arc(r * 0.16, r * 0.08, r * 0.18, 0, Math.PI * 2);
-              c.fill();
-            }
-            return;
-          }
-          c.beginPath();
-          for (let k = 0; k < 8; k++) {
-            const ang = (k * Math.PI) / 4 + Math.PI / 8;
-            const px = Math.cos(ang) * r * 1.04;
-            const py = Math.sin(ang) * r * 1.04;
-            if (k === 0) c.moveTo(px, py);
-            else c.lineTo(px, py);
-          }
-          c.closePath();
-          c.fill();
-          if (isFront) {
-            c.fillStyle = `rgb(255,${accentCh},0)`;
-            c.beginPath();
-            c.moveTo(0, -r * 0.68);
-            c.quadraticCurveTo(r * 0.12, -r * 0.12, r * 0.68, 0);
-            c.quadraticCurveTo(r * 0.12, r * 0.12, 0, r * 0.68);
-            c.quadraticCurveTo(-r * 0.12, r * 0.12, -r * 0.68, 0);
-            c.quadraticCurveTo(-r * 0.12, -r * 0.12, 0, -r * 0.68);
-            c.closePath();
-            c.fill();
-          }
-        };
-
-        const drawCallout = (x, y, anchorX, anchorY, text, alpha, isAccent) => {
-          ctx.save();
-          ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace';
-          const tw = ctx.measureText(text).width;
-          const bw = tw + 16, bh = 20;
-          const bx = Math.round(x - bw * 0.5) + 0.5;
-          const by = Math.round(y - bh * 0.5) + 0.5;
-          const rgb = isAccent ? '160, 201, 21' : '24, 26, 30';
-          const midY = Math.round((anchorY + y) * 0.5) + 0.5;
-          const sx = Math.round(anchorX) + 0.5, sy = Math.round(anchorY) + 0.5;
-          const ex = Math.round(x) + 0.5, ey = y < anchorY ? by + bh + 2 : by - 2;
-          if (Math.hypot(ex - sx, ey - sy) > 5) {
-            ctx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.65).toFixed(3)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(sx, sy);
-            ctx.lineTo(sx, midY);
-            ctx.lineTo(ex, ey);
-            ctx.stroke();
-            ctx.fillStyle = `rgba(${rgb}, ${(alpha * 0.9).toFixed(3)})`;
-            ctx.fillRect(sx - 1.5, sy - 1.5, 3, 3);
-          }
-          const n = 4;
-          ctx.strokeStyle = `rgba(${rgb}, ${(alpha * 0.85).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(bx, by + n); ctx.lineTo(bx, by); ctx.lineTo(bx + n, by);
-          ctx.moveTo(bx + bw - n, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by + n);
-          ctx.moveTo(bx + bw, by + bh - n); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw - n, by + bh);
-          ctx.moveTo(bx + n, by + bh); ctx.lineTo(bx, by + bh); ctx.lineTo(bx, by + bh - n);
-          ctx.stroke();
-          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(text, bx + bw * 0.5, by + bh * 0.5 + 0.5);
-          ctx.restore();
-        };
-
-        resize();
-        const startTime = performance.now();
-        let lastNow = startTime;
-
-        const render = (now) => {
-          const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
-          lastNow = now;
-          if (document.hidden || window.scrollY > h + 260) {
-            requestAnimationFrame(render);
-            return;
-          }
-          const t = (now - startTime) * 0.001;
-          smoothRx += (targetRx - smoothRx) * 0.055;
-          smoothRy += (targetRy - smoothRy) * 0.055;
-          pointerStrength += ((pointerIn ? 1 : 0) - pointerStrength) * (1 - Math.exp(-5 * dt));
-
-          const isCompact = w < 640;
-          const centerX = w * 0.5;
-          const centerY = h * 0.52;
-          const unit = isCompact ? Math.min(w * 0.16, 78) : Math.min(w * 0.155, h * 0.34, 134);
-
-          octx.clearRect(0, 0, cols, rows);
-          const groupRotX = 0.05 + Math.sin(t * 0.24) * 0.03 + smoothRy * 0.045;
-          const groupRotY = -0.06 + Math.sin(t * 0.18) * 0.06 + smoothRx * 0.12;
-          const groupBobY = Math.sin(t * 0.3) * 0.04;
-          const anchors = [];
-
-          TOOLS.map((tool, idx) => {
-            const p = idx * 1.43;
-            const sx = centerX + (tool.x + Math.sin(0.44 * t + p) * 0.05 + groupRotY * (0.45 + tool.z)) * unit;
-            const sy = centerY + (tool.y + Math.sin(0.76 * t + p) * 0.08 + groupBobY + groupRotX * (0.45 + tool.z)) * unit;
-            const rad = tool.size * unit * 0.46;
-            const rot = tool.tilt + Math.sin(0.44 * t + p) * 0.05 + smoothRx * 0.06;
-            return { tool, sx, sy, rad, rot, z: tool.z + Math.sin(0.57 * t + p) * 0.08 };
-          })
-            .sort((a, b) => a.z - b.z)
-            .forEach(({ tool, sx, sy, rad, rot }) => {
-              const oxC = sx / cell, oyC = sy / cell, rC = rad / cell;
-              const ex = (-0.28 + smoothRx * 0.24) * rC;
-              const ey = (-0.24 + smoothRy * 0.22) * rC;
-              for (let l = 6; l >= 0; l--) {
-                const frac = l / 6;
-                octx.save();
-                octx.translate(oxC + ex * frac, oyC + ey * frac);
-                octx.rotate(rot);
-                drawToolShape(octx, tool.id, rC, l === 0 ? 0.08 : 0.38 + frac * 0.36, l === 0, tool.accent);
-                octx.restore();
-              }
-              anchors.push({ tool, sx, sy, rad });
-            });
-
-          const imgData = octx.getImageData(0, 0, cols, rows).data;
-          ctx.clearRect(0, 0, w, h);
-          const dispR = Math.max(76, Math.min(130, h * 0.28));
-          const dispRSq = dispR * dispR;
-          const dotBase = cell * 0.78;
-          const subDt = dt / 2;
-          const mainRects = [], accentRects = [];
-
-          for (let gy = 0; gy < rows; gy++) {
-            const bRow = (gy & 3) * 4;
-            const homeY = gy * cell + cell * 0.5;
-            for (let gx = 0; gx < cols; gx++) {
-              const idx = gy * cols + gx;
-              const p4 = idx * 4;
-              const alpha = imgData[p4 + 3];
-              const isAct = activeFlags[idx] === 1;
-              if (alpha < 110 && !isAct) continue;
-              const inked = alpha >= 110 && imgData[p4] / 255 < BAYER4[bRow + (gx & 3)];
-              if (!inked && !isAct) continue;
-              const homeX = gx * cell + cell * 0.5;
-              let tx = 0, ty = 0;
-              if (pointerIn && inked) {
-                const dx = homeX - mouseX, dy = homeY - mouseY;
-                const dSq = dx * dx + dy * dy;
-                if (dSq < dispRSq) {
-                  const d = Math.sqrt(dSq) || 0.001;
-                  const f = 1 - d / dispR;
-                  const sd = seeds[idx];
-                  const ang = Math.atan2(dy, dx) + (sd - 0.5) * 1.35;
-                  const dist = f * dispR * (0.36 + 0.36 * sd);
-                  tx = Math.cos(ang) * dist + Math.sin(t * 2.7 + sd * 41) * f * 5;
-                  ty = Math.sin(ang) * dist + Math.cos(t * 2.3 + sd * 31) * f * 5;
-                  activeFlags[idx] = 1;
-                }
-              }
-              if (activeFlags[idx] === 1) {
-                let cOx = ox[idx], cOy = oy[idx], cVx = vx[idx], cVy = vy[idx];
-                for (let s = 0; s < 2; s++) {
-                  cVx += ((tx - cOx) * 64 - cVx * 12) * subDt;
-                  cVy += ((ty - cOy) * 64 - cVy * 12) * subDt;
-                  cOx += cVx * subDt;
-                  cOy += cVy * subDt;
-                }
-                if (tx === 0 && ty === 0 && Math.abs(cOx) < 0.05 && Math.abs(cOy) < 0.05 && Math.abs(cVx) < 0.15 && Math.abs(cVy) < 0.15) {
-                  cOx = cOy = cVx = cVy = 0;
-                  activeFlags[idx] = 0;
-                }
-                ox[idx] = cOx; oy[idx] = cOy; vx[idx] = cVx; vy[idx] = cVy;
-              }
-              if (!inked) continue;
-              const drawX = homeX + ox[idx], drawY = homeY + oy[idx];
-              const bucket = imgData[p4 + 1] > 120 ? accentRects : mainRects;
-              bucket.push(drawX - dotBase * 0.5, drawY - dotBase * 0.5, dotBase, dotBase);
-            }
-          }
-
-          ctx.fillStyle = 'rgba(26, 26, 26, 0.095)';
-          for (let i = 0; i < mainRects.length; i += 4) ctx.fillRect(mainRects[i], mainRects[i + 1], mainRects[i + 2], mainRects[i + 3]);
-          ctx.fillStyle = 'rgba(160, 201, 21, 0.22)';
-          for (let i = 0; i < accentRects.length; i += 4) ctx.fillRect(accentRects[i], accentRects[i + 1], accentRects[i + 2], accentRects[i + 3]);
-
-          if (!isCompact) {
-            anchors.forEach(({ tool, sx, sy, rad }) => {
-              const isTop = tool.labelPos === 'top';
-              const ay = isTop ? sy - rad * 1.1 : sy + rad * 1.1;
-              const ly = isTop ? sy - rad * 1.65 : sy + rad * 1.65;
-              let boost = 0;
-              if (pointerIn) {
-                const d = Math.hypot(sx - mouseX, sy - mouseY);
-                if (d < 160) boost = (1 - d / 160) * 0.28;
-              }
-              drawCallout(sx, ly, sx, ay, tool.label, Math.min(0.46, 0.18 + boost), tool.accent);
-            });
-          }
-
-          requestAnimationFrame(render);
-        };
-        requestAnimationFrame(render);
-      })();
     })();
   </script>
 </body>
