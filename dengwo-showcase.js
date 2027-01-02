@@ -75,7 +75,7 @@ export function renderDengwoShowcaseHtml() {
 
   return `
     <section class="dw-showcase" data-dw-showcase aria-label="等我小程序 UI 设计展示">
-      <h2 class="dw-part">Part2</h2>
+      <h2 class="dw-part">Part II</h2>
 
       <div class="dw-stack">
         <figure class="dw-plate dw-plate--hero">
