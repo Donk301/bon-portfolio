@@ -1,13 +1,13 @@
 (() => {
   const orbitAssets = [
-    { id: "autumn", src: "./assets/hongsong-ad/t_autumn.png", name: "重阳雅集" },
-    { id: "vocal", src: "./assets/hongsong-ad/t_vocal.png", name: "声乐好课" },
-    { id: "spring", src: "./assets/hongsong-ad/t_spring.png", name: "立春踏青" },
-    { id: "dragonboat", src: "./assets/hongsong-ad/t_dragonboat.png", name: "端午安康" },
-    { id: "midautumn", src: "./assets/hongsong-ad/t_midautumn.png", name: "中秋团圆" },
-    { id: "winter", src: "./assets/hongsong-ad/t_winter.png", name: "冬至暖冬" },
-    { id: "calligraphy", src: "./assets/hongsong-ad/t_calligraphy.png", name: "书法雅集" },
-    { id: "travel", src: "./assets/hongsong-ad/t_travel.png", name: "银发旅拍" },
+    { id: "autumn", src: "assets/fast/2c5a604e15204e.webp", name: "重阳雅集" },
+    { id: "vocal", src: "assets/fast/8b9c25043ea799.webp", name: "声乐好课" },
+    { id: "spring", src: "assets/fast/d0817eb10972b7.webp", name: "立春踏青" },
+    { id: "dragonboat", src: "assets/fast/c1f46cacffb073.webp", name: "端午安康" },
+    { id: "midautumn", src: "assets/fast/5ca346f5010f67.webp", name: "中秋团圆" },
+    { id: "winter", src: "assets/fast/544b9bd86ae51b.webp", name: "冬至暖冬" },
+    { id: "calligraphy", src: "assets/fast/80419a6f7789ee.webp", name: "书法雅集" },
+    { id: "travel", src: "assets/fast/db7532a44a3868.webp", name: "银发旅拍" },
   ];
 
   // =========================================================================
@@ -21,29 +21,29 @@
   const heroSuites = [
     {
       heroIdx: 0,
-      img: "./assets/hongsong-ad/t_autumn.png",
-      bannerImg: "./assets/hongsong-ad/banner_autumn.png?v=4",
-      desktopImg: "./assets/hongsong-ad/popup_pc_autumn.png?v=4",
-      mobileImg: "./assets/hongsong-ad/popup_mb_autumn.png?v=4",
-      stripImg: "./assets/hongsong-ad/strip_autumn.png?v=4",
+      img: "assets/fast/2c5a604e15204e.webp",
+      bannerImg: "assets/fast/b509ad4a2991e7.webp",
+      desktopImg: "assets/fast/776493dc09aace.webp",
+      mobileImg: "assets/fast/a087249570f077.webp",
+      stripImg: "assets/fast/75d5a1fddbab74.webp",
       title: "金秋重阳雅集节",
     },
     {
       heroIdx: 8,
-      img: "./assets/hongsong-ad/t_vocal.png",
-      bannerImg: "./assets/hongsong-ad/banner_vocal.png?v=2",
-      desktopImg: "./assets/hongsong-ad/popup_pc_vocal.png?v=3",
-      mobileImg: "./assets/hongsong-ad/popup_mb_vocal.png",
-      stripImg: "./assets/hongsong-ad/strip_vocal.png?v=4",
+      img: "assets/fast/8b9c25043ea799.webp",
+      bannerImg: "assets/fast/c99dccd1702e9f.webp",
+      desktopImg: "assets/fast/697b3760841b07.webp",
+      mobileImg: "assets/fast/83fd89ce44faca.webp",
+      stripImg: "assets/fast/4e109b42a81853.webp",
       title: "声乐暑期大促",
     },
     {
       heroIdx: 4,
-      img: "./assets/hongsong-ad/t_spring.png",
-      bannerImg: "./assets/hongsong-ad/banner_spring.png?v=2",
-      desktopImg: "./assets/hongsong-ad/popup_pc_spring.png?v=3",
-      mobileImg: "./assets/hongsong-ad/popup_mb_spring.png?v=4",
-      stripImg: "./assets/hongsong-ad/strip_spring.png?v=4",
+      img: "assets/fast/d0817eb10972b7.webp",
+      bannerImg: "assets/fast/badb8911266270.webp",
+      desktopImg: "assets/fast/9e84a4ccc8c4a4.webp",
+      mobileImg: "assets/fast/7f99f6d6d6aa35.webp",
+      stripImg: "assets/fast/700c2d114ed940.webp",
       title: "春日赏花旅拍季",
     },
   ];
@@ -440,7 +440,7 @@
     previewArt.dataset.theme = currentTheme;
     previewArt.dataset.size = currentSize;
     if (themeChanged) {
-      previewVisual.src = "./assets/hongsong-ad/t_" + currentTheme + ".png";
+      previewVisual.src = orbitAssets.find(item => item.id === currentTheme)?.src || "./assets/hongsong-ad/t_" + currentTheme + ".png";
       previewVisual.alt = t.name + " C4D 视觉";
     }
     previewTitle.textContent = title;
@@ -486,7 +486,7 @@
   // =========================================================================
   const h5Pages = {
     solar: {
-      poster: "./assets/hongsong-ad/lp_solar.png",
+      poster: "assets/fast/c4dad0907c63d4.webp",
       clips: [
         "inset(0% 0% 73% 0%)",
         "inset(27% 0% 56% 0%)",
@@ -504,7 +504,7 @@
       ],
     },
     course: {
-      poster: "./assets/hongsong-ad/lp_course.png",
+      poster: "assets/fast/716d03834c7ef0.webp",
       clips: [
         "inset(0% 0% 71% 0%)",
         "inset(29% 0% 62% 0%)",
@@ -522,7 +522,7 @@
       ],
     },
     travel: {
-      poster: "./assets/hongsong-ad/lp_travel.png",
+      poster: "assets/fast/5486a22643f22f.webp",
       clips: [
         "inset(0% 0% 72% 0%)",
         "inset(28% 0% 61% 0%)",
@@ -629,10 +629,10 @@
 
   const demoSteps = [
     { label: "01 / 05 · 小红松对话确认需求", prompt: "帮我做一套「重阳雅集」节气活动物料，推广声乐和书法免费体验课", bubbles: [{ role: "user", text: "下周重阳节，需要一套红松「重阳雅集」节气广告，覆盖 App Banner、弹窗和专题页。" }, { role: "agent", text: "收到！已识别为【节气大促 + 兴趣名师课】场景，自动匹配柔和杏橘金与天青蓝双色板，开始生成透明底 C4D..." }], preview: `<div style="text-align:center;color:#9ba1b0;font-size:13px;"><div style="font-size:28px;margin-bottom:8px;">✦</div>正在解析红松节气标签与适老化版式参数...</div>` },
-    { label: "02 / 05 · 自动生成透明底 C4D 节气主视觉", prompt: "调用 Nano Banana 3 生成透明底重阳凉亭 + 茶壶 + 折扇 + 金色松果徽章", bubbles: [{ role: "agent", text: "已按 04 号校准规范生成透明底 C4D 软陶主视觉：无底板、光影柔和、边缘清晰。" }], preview: `<img class="c4d-cutout" src="./assets/hongsong-ad/t_autumn.png" alt="透明底 C4D" style="max-height:250px;" />` },
-    { label: "03 / 05 · 自动适配 4 套广告资源位", prompt: "一键延展至 1029×270 / 1240×800 / 840×1110 / 2636×192", bubbles: [{ role: "agent", text: "已将透明底 C4D 主视觉自动排入 4 个高频广告位，并完成适老化大字号与安全边距校验。" }], preview: `<div style="width:100%;display:flex;flex-direction:column;gap:10px;"><img src="./assets/hongsong-ad/banner_autumn.png?v=4" alt="重阳 Banner" style="width:100%;border-radius:10px;" /><div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:10px;align-items:center;"><img src="./assets/hongsong-ad/popup_pc_autumn.png?v=4" alt="重阳 PC 弹窗" style="width:100%;border-radius:10px;" /><img src="./assets/hongsong-ad/popup_mb_autumn.png?v=4" alt="重阳手机弹窗" style="width:100%;border-radius:10px;" /></div></div>` },
-    { label: "04 / 05 · 组装活动专题一页纸", prompt: "按标签调用「节气头图 + 福利券 + 精选课程 + 吸底报名」组件", bubbles: [{ role: "agent", text: "已按「节气大促专题页」规则自动组装 5 个核心模块，支持运营直接微调课程列表。" }], preview: `<img src="./assets/hongsong-ad/lp_solar.png" alt="自动组装专题长页" style="height:310px;border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,0.35);" />` },
-    { label: "05 / 05 · 导出高清素材交付上线", prompt: "全部校验通过 · 已打包 4 套资源位 + 专题页交付包", bubbles: [{ role: "agent", text: "全部物料已生成并打包完成！包含 4 尺寸高清 PNG 资源位、透明底 C4D 资产与专题页结构，可直接投放上线。" }], preview: `<div style="text-align:center;"><img class="c4d-cutout" src="./assets/hongsong-ad/t_autumn.png" alt="交付总览" style="width:170px;height:170px;margin:0 auto 12px;" /><span class="pill-badge">✓ 全套物料已就绪 · 提效 70%+</span></div>` },
+    { label: "02 / 05 · 自动生成透明底 C4D 节气主视觉", prompt: "调用 Nano Banana 3 生成透明底重阳凉亭 + 茶壶 + 折扇 + 金色松果徽章", bubbles: [{ role: "agent", text: "已按 04 号校准规范生成透明底 C4D 软陶主视觉：无底板、光影柔和、边缘清晰。" }], preview: `<img class="c4d-cutout" src="assets/fast/2c5a604e15204e.webp" alt="透明底 C4D" style="max-height:250px;" />` },
+    { label: "03 / 05 · 自动适配 4 套广告资源位", prompt: "一键延展至 1029×270 / 1240×800 / 840×1110 / 2636×192", bubbles: [{ role: "agent", text: "已将透明底 C4D 主视觉自动排入 4 个高频广告位，并完成适老化大字号与安全边距校验。" }], preview: `<div style="width:100%;display:flex;flex-direction:column;gap:10px;"><img src="assets/fast/b509ad4a2991e7.webp" alt="重阳 Banner" style="width:100%;border-radius:10px;" /><div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:10px;align-items:center;"><img src="assets/fast/776493dc09aace.webp" alt="重阳 PC 弹窗" style="width:100%;border-radius:10px;" /><img src="assets/fast/a087249570f077.webp" alt="重阳手机弹窗" style="width:100%;border-radius:10px;" /></div></div>` },
+    { label: "04 / 05 · 组装活动专题一页纸", prompt: "按标签调用「节气头图 + 福利券 + 精选课程 + 吸底报名」组件", bubbles: [{ role: "agent", text: "已按「节气大促专题页」规则自动组装 5 个核心模块，支持运营直接微调课程列表。" }], preview: `<img src="assets/fast/c4dad0907c63d4.webp" alt="自动组装专题长页" style="height:310px;border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,0.35);" />` },
+    { label: "05 / 05 · 导出高清素材交付上线", prompt: "全部校验通过 · 已打包 4 套资源位 + 专题页交付包", bubbles: [{ role: "agent", text: "全部物料已生成并打包完成！包含 4 尺寸高清 PNG 资源位、透明底 C4D 资产与专题页结构，可直接投放上线。" }], preview: `<div style="text-align:center;"><img class="c4d-cutout" src="assets/fast/2c5a604e15204e.webp" alt="交付总览" style="width:170px;height:170px;margin:0 auto 12px;" /><span class="pill-badge">✓ 全套物料已就绪 · 提效 70%+</span></div>` },
   ];
 
   let demoIdx = 0;

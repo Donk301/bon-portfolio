@@ -602,10 +602,10 @@ export function renderHongsongSoiaCase(footerHtml) {
       <!-- HERO FULL-BLEED · Space Black MacBook Pro 影棚真机直接开场（UDL 规范） -->
       <div class="udl-bleed-stage" style="background:#ece9e3;">
         <img
-          src="./assets/ai-design-system/studio-macbook-front.png"
+          data-fast sizes="(max-width: 700px) min(96vw, 410px), 94vw" srcset="assets/fast/20bc3e8e0ba8ab.webp 828w, assets/fast/8d4c7534abba86.webp 1376w" src="./assets/ai-design-system/studio-macbook-front.png" decoding="async"
           alt="Space Black MacBook Pro 影棚真机样机"
           style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; pointer-events: none;"
-          loading="eager"
+          loading="lazy"
         />
         <div style="position: absolute; left: 30.8%; top: 28.0%; width: 38.4%; height: 43.1%; border-radius: 2px; overflow: hidden; background: #f5f5f7;">
           <iframe
@@ -613,7 +613,7 @@ export function renderHongsongSoiaCase(footerHtml) {
             src="./motion-reel.html?v=11"
             title="红松 Design Skill 60fps 导演剪辑总片"
             style="display: block; width: 100%; height: 100%; border: 0;"
-            loading="eager"
+            loading="lazy"
           ></iframe>
         </div>
       </div>
@@ -696,7 +696,7 @@ export function renderHongsongSoiaCase(footerHtml) {
         <!-- Editorial Plate 01: Kinfolk-grade silver-age human photography -->
         <div class="udl-bleed-stage" style="background:#e9e4db;">
           <img
-            src="./assets/ai-design-system/editorial-silver-craft.png"
+            data-fast sizes="(max-width: 700px) min(96vw, 410px), 94vw" srcset="assets/fast/2f74a3352b338a.webp 828w, assets/fast/b140e33a00c0fc.webp 1376w" src="./assets/ai-design-system/editorial-silver-craft.png" decoding="async"
             alt="红松银龄用户在自然晨光下使用自然钛金属手机"
             style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;"
             loading="lazy"
@@ -711,7 +711,7 @@ export function renderHongsongSoiaCase(footerHtml) {
         <!-- Hardware Stage 03: Light Travertine iPad Pro Flat-Lay -->
         <div class="udl-bleed-stage" id="hsAct1" style="background:#e5e1d8;">
           <img
-            src="./assets/ai-design-system/studio-ipad-front.png"
+            data-fast sizes="(max-width: 700px) min(96vw, 410px), 94vw" srcset="assets/fast/46d641a5b74237.webp 828w, assets/fast/874f53e3f01639.webp 1376w" src="./assets/ai-design-system/studio-ipad-front.png" decoding="async"
             alt="iPad Pro 俯拍洞石影棚样机"
             style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; pointer-events: none;"
             loading="lazy"
@@ -724,7 +724,7 @@ export function renderHongsongSoiaCase(footerHtml) {
         <!-- Hardware Stage 04: Dark Basalt Studio Display (High-Contrast Architectural Rhythm) -->
         <div class="udl-bleed-stage" style="background:#242426;">
           <img
-            src="./assets/ai-design-system/studio-display-dark.png"
+            data-fast sizes="(max-width: 700px) min(96vw, 410px), 94vw" srcset="assets/fast/f0c25c9c5f202f.webp 828w, assets/fast/972d53a56f5e68.webp 1376w" src="./assets/ai-design-system/studio-display-dark.png" decoding="async"
             alt="深岩台面 Studio Display 影棚样机"
             style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; pointer-events: none;"
             loading="lazy"
@@ -737,7 +737,7 @@ export function renderHongsongSoiaCase(footerHtml) {
         <!-- Editorial Plate 02: Design Director Desk Still-Life with PANTONE #DD1615 Swatch -->
         <div class="udl-bleed-stage" style="background:#e7e4de;">
           <img
-            src="./assets/ai-design-system/editorial-design-desk.png"
+            data-fast sizes="(max-width: 700px) min(96vw, 410px), 94vw" srcset="assets/fast/f2a8e7d6d62667.webp 828w, assets/fast/1a1000fb266a72.webp 1376w" src="./assets/ai-design-system/editorial-design-desk.png" decoding="async"
             alt="设计总监桌面静物与红松品牌红 #DD1615 色卡"
             style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;"
             loading="lazy"

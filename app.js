@@ -1,6 +1,7 @@
+import { mediaAttrs, mediaPoster } from './image-sources.js?v=1';
 import { PORTFOLIO_DATA } from './data/portfolio.js?v=143';
-import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=121';
-import { renderDengwoShowcaseHtml, bindDengwoShowcaseInteractions } from './dengwo-showcase.js?v=26';
+import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=122';
+import { renderDengwoShowcaseHtml, bindDengwoShowcaseInteractions } from './dengwo-showcase.js?v=27';
 
 const UI = {
   zh: {
@@ -868,32 +869,6 @@ function renderAppDesignAnimatedHero() {
           background: linear-gradient(90deg, rgba(16,19,24,0) 0%, rgba(16,19,24,0.62) 50%, rgba(16,19,24,0) 100%);
           animation: appHeroGlint 6.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) 1.6s infinite;
         }
-        .app-hero-meta-row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-          font-size: clamp(9px, 0.85vw, 12px);
-          letter-spacing: 0.1em;
-          color: #555D68;
-          opacity: 0;
-          transform: translateY(8px);
-          animation: appHeroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
-        }
-        .app-hero-chapters {
-          display: inline-flex;
-          align-items: center;
-          gap: clamp(14px, 2vw, 28px);
-        }
-        .app-hero-ch {
-          display: inline-flex;
-          align-items: center;
-          gap: 7px;
-        }
-        .app-hero-ch b {
-          color: #101318;
-          font-weight: 600;
-        }
         @keyframes appHeroDialIn {
           from { opacity: 0; transform: translateY(-50%) scale(0.95); }
           to   { opacity: 1; transform: translateY(-50%) scale(1); }
@@ -967,13 +942,6 @@ function renderAppDesignAnimatedHero() {
         </div>
         <div class="app-hero-foot">
           <div class="app-hero-rule-wrap"><div class="app-hero-rule-glint"></div></div>
-          <div class="app-hero-meta-row">
-            <div class="app-hero-chapters">
-              <span class="app-hero-ch"><b>01</b> 拾光公园 · 0→10M+</span>
-              <span class="app-hero-ch"><b>02</b> 等我 · 城市地标</span>
-            </div>
-            <span>SELECTED WORKS</span>
-          </div>
         </div>
       </div>
     </div>`;
@@ -985,7 +953,7 @@ function renderWorkPlate(p, isBanner = false) {
   }
   const imgSrc = isBanner && p.banner ? p.banner : p.cover;
   if (imgSrc) {
-    return `<img src="${imgSrc}" alt="${loc(p.title)}" loading="${isBanner ? 'eager' : 'lazy'}" decoding="async" />`;
+    return `<img ${mediaAttrs(imgSrc)} alt="${loc(p.title)}" loading="${isBanner ? 'eager' : 'lazy'}" decoding="async" />`;
   }
   const bg = p.placeholderTone || '#EAE6DF';
   const fg = p.placeholderInk || '#1A1918';
@@ -1124,7 +1092,7 @@ function renderWorks() {
             return `
               <article class="works-gallery-card" data-open-work="${p.id}" tabindex="0" role="button" aria-label="${loc(p.title)}">
                 <div class="works-gallery-cover">
-                  <img src="${p.cover}" alt="${loc(p.title)}" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" />
+                  <img ${mediaAttrs(p.cover)} alt="${loc(p.title)}" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" />
                 </div>
                 <div class="works-gallery-copy">
                   <div class="works-gallery-meta mono">
@@ -2187,13 +2155,13 @@ function renderMotionStage(stageId) {
 
 function renderMediaItem(item, title) {
   if (typeof item === 'string') {
-    return `<div class="udl-media-full"><img src="${item}" alt="${title}" loading="lazy" decoding="async" /></div>`;
+    return `<div class="udl-media-full"><img ${mediaAttrs(item)} alt="${title}" loading="lazy" decoding="async" /></div>`;
   }
   if (item && item.stage) {
     return `<div class="udl-media-full">${renderMotionStage(item.stage)}</div>`;
   }
   if (item && item.src) {
-    return `<div class="udl-media-full"><img src="${item.src}" alt="${title}" loading="lazy" decoding="async" /></div>`;
+    return `<div class="udl-media-full"><img ${mediaAttrs(item.src)} alt="${title}" loading="lazy" decoding="async" /></div>`;
   }
   return '';
 }
@@ -2415,18 +2383,21 @@ function openModal(id, pushHistory = true) {
             return `
             <div class="udl-media-offset is-${block.type}">
               <div class="udl-media-offset-frame">
-                <img src="${block.src}" alt="${loc(p.title)}" loading="lazy" decoding="async" />
+                <img ${mediaAttrs(block.src)} alt="${loc(p.title)}" loading="lazy" decoding="async" />
               </div>
             </div>`;
           }
           if (block.type === 'video' && block.src) {
             return `
             <div class="udl-media-full" data-dw-motion>
-              <video muted loop playsinline preload="metadata" width="1920" height="1080"
+              <video muted loop playsinline preload="none" width="1920" height="1080"
                 style="display:block;width:100%;height:auto;aspect-ratio:16/9"
                 aria-label="${block.alt || loc(p.title)}"
-                poster="${block.poster || ''}"
-                src="${block.src}"></video>
+                poster="${block.poster ? mediaPoster(block.poster) : ''}"
+                >
+                ${block.src.endsWith('/shiguang-feed-loop.mp4') ? '<source media="(max-width: 700px)" src="./assets/fast/shiguang-feed-loop-854.mp4" type="video/mp4">' : ''}
+                <source src="${block.src}" type="video/mp4">
+              </video>
             </div>`;
           }
           if (block.type === 'dengwo-showcase') {
@@ -2447,7 +2418,7 @@ function openModal(id, pushHistory = true) {
           }
           return `
           <div class="udl-media-full">
-            <img src="${block.src}" alt="${block.caption ? loc(block.caption) : loc(p.title)}" loading="lazy" decoding="async" />
+            <img ${mediaAttrs(block.src)} alt="${block.caption ? loc(block.caption) : loc(p.title)}" loading="lazy" decoding="async" />
             ${block.caption ? `<div class="udl-media-caption mono">${loc(block.caption)}</div>` : ''}
           </div>`;
         })
@@ -3723,7 +3694,7 @@ function runIntroCurtain() {
   requestAnimationFrame(() => wordEl?.classList.add('is-in'));
 
   // Track REAL asset readiness: document.fonts + homepage project cover images
-  const coverUrls = PORTFOLIO_DATA.projects.map((p) => p.cover).filter(Boolean);
+  const coverUrls = PORTFOLIO_DATA.projects.slice(0, 2).map(p => mediaPoster(p.cover)).filter(Boolean);
   const totalTasks = coverUrls.length + 1;
   let completedTasks = 0;
 

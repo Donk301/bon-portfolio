@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Noto+Sans+SC:wght@100;200;300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
+    rel="stylesheet" media="print" onload="this.media='all'"
   />
   <style>
     :root {
@@ -950,19 +950,28 @@
         const hint = document.getElementById('imageTrailHint');
         if (!wrap) return;
         const images = [
-          './assets/life/life-01.jpg',
-          './assets/life/life-02.jpg',
-          './assets/life/life-03.jpg',
-          './assets/life/life-04.jpg',
-          './assets/life/life-05.jpg',
-          './assets/life/life-06.jpg',
-          './assets/life/life-07.jpg',
-          './assets/life/life-08.jpg',
+          'assets/fast/275bea7a21de43.webp',
+          'assets/fast/d5d251c0392a03.webp',
+          'assets/fast/e502182762e359.webp',
+          'assets/fast/10c3027d1a8140.webp',
+          'assets/fast/08a0969c738d14.webp',
+          'assets/fast/848ab8ebca036f.webp',
+          'assets/fast/7927e5456eb051.webp',
+          'assets/fast/b35618072f5974.webp',
         ];
-        images.forEach((src) => {
+        const warmPhotos = () => images.forEach(src => {
           const im = new Image();
+          im.fetchPriority = 'low';
           im.src = src;
         });
+        if ('IntersectionObserver' in window) {
+          const nearby = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            nearby.disconnect();
+            warmPhotos();
+          }, { rootMargin: '600px' });
+          nearby.observe(wrap.parentElement);
+        } else warmPhotos();
 
         const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 

@@ -3,6 +3,7 @@
    Light, airy frosted-glass & 3D studio showcase spliced below 拾光公园
    ============================================================================ */
 
+import { mediaAttrs } from './image-sources.js?v=1';
 const PLATES = [
   {
     id: 'hero',
@@ -40,34 +41,34 @@ const PLATES = [
 export function renderDengwoShowcaseHtml() {
   const mapReel = `
     <figure class="dw-plate" data-dw-motion>
-      <video muted loop playsinline preload="metadata" width="1920" height="1080"
+      <video muted loop playsinline preload="none" width="1920" height="1080"
         style="display:block;width:100%;height:auto;aspect-ratio:16/9"
         aria-label="等我 · 地图探索与 3D 地标点亮动效"
-        poster="./assets/dengwo-ui/map-poster.jpg?v=4"
-        src="./assets/dengwo-ui/map-loop.mp4?v=4"></video>
+        poster="assets/fast/c18b2046d8ebf8.webp"
+        ><source media="(max-width: 700px)" src="./assets/fast/map-loop-854.mp4" type="video/mp4" /><source src="./assets/dengwo-ui/map-loop.mp4?v=4" type="video/mp4"></video>
     </figure>`;
   const footprintsDuoReel = `
     <figure class="dw-plate" data-dw-motion>
-      <video muted loop playsinline preload="metadata" width="1920" height="1080"
+      <video muted loop playsinline preload="none" width="1920" height="1080"
         style="display:block;width:100%;height:auto;aspect-ratio:16/9"
         aria-label="35 枚足迹与星海湾广场现场留声 · 双机联动动效"
-        poster="./assets/dengwo-ui/footprints-poster.jpg?v=3"
-        src="./assets/dengwo-ui/footprints-loop.mp4?v=3"></video>
+        poster="assets/fast/2742c1cf116a90.webp"
+        ><source media="(max-width: 700px)" src="./assets/fast/footprints-loop-854.mp4" type="video/mp4" /><source src="./assets/dengwo-ui/footprints-loop.mp4?v=3" type="video/mp4"></video>
     </figure>`;
   const motionReels = `
     <figure class="dw-plate" data-dw-motion>
-      <video muted loop playsinline preload="metadata" width="1920" height="1080"
+      <video muted loop playsinline preload="none" width="1920" height="1080"
         style="display:block;width:100%;height:auto;aspect-ratio:16/9"
         aria-label="漫游印记 · 卡片交互动效"
-        poster="./assets/dengwo-ui/memory-poster.jpg"
-        src="./assets/dengwo-ui/memory-loop.mp4"></video>
+        poster="assets/fast/3292c40bab33ca.webp"
+        ><source media="(max-width: 700px)" src="./assets/fast/memory-loop-854.mp4" type="video/mp4" /><source src="./assets/dengwo-ui/memory-loop.mp4" type="video/mp4"></video>
     </figure>
     <figure class="dw-plate" data-dw-motion>
-      <video muted loop playsinline preload="metadata" width="1920" height="1080"
+      <video muted loop playsinline preload="none" width="1920" height="1080"
         style="display:block;width:100%;height:auto;aspect-ratio:16/9"
         aria-label="周末海风漫游 · 卡片与徽章交互动效"
-        poster="./assets/dengwo-ui/weekend-poster.jpg?v=2"
-        src="./assets/dengwo-ui/weekend-loop.mp4?v=2"></video>
+        poster="assets/fast/d0ac230c116da4.webp"
+        ><source media="(max-width: 700px)" src="./assets/fast/weekend-loop-854.mp4" type="video/mp4" /><source src="./assets/dengwo-ui/weekend-loop.mp4?v=2" type="video/mp4"></video>
     </figure>`;
   const heroPlate = PLATES[0];
   const restPlates = PLATES.slice(1);
@@ -225,7 +226,7 @@ export function renderDengwoShowcaseHtml() {
 
       <div class="dw-stack">
         <figure class="dw-plate dw-plate--hero">
-          <img src="${heroPlate.src}" alt="${heroPlate.alt}" width="1920" height="1080" style="aspect-ratio:16/9" loading="eager" decoding="async" />
+          <img ${mediaAttrs(heroPlate.src)} alt="${heroPlate.alt}"  loading="lazy" decoding="async" />
         </figure>
 
         <div class="dw-intro" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 84% 96% at 76% 18%,#1d232d 0%,#12161d 52%,#0c0e13 100%);padding:clamp(64px,7vw,108px) clamp(32px,6vw,96px) clamp(76px,8vw,118px);border-top:none;border-bottom:1px solid rgba(255,255,255,0.06);">
@@ -256,7 +257,7 @@ export function renderDengwoShowcaseHtml() {
                   ? footprintsDuoReel
                   : `
         <figure class="dw-plate" data-dw-plate="${plate.id}">
-          <img src="${plate.src}" alt="${plate.alt}" width="1920" height="1080" style="aspect-ratio:16/9" loading="lazy" decoding="async" />
+          <img ${mediaAttrs(plate.src)} alt="${plate.alt}"  loading="lazy" decoding="async" />
         </figure>
         ${plate.id === 'glass-dashboard' ? motionReels : ''}`
           )

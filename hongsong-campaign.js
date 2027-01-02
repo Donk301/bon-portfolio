@@ -646,10 +646,10 @@
   function openLightbox(el) {
     opener = el;
     const img = el.querySelector('img');
-    lbImg.src = img.src;
-    if (el.dataset.original) {
+    lbImg.src = img.currentSrc || img.src;
+    if (el.dataset.original || img.srcset) {
       const full = new Image();
-      full.src = el.dataset.original;
+      full.src = el.dataset.original || img.src;
       full.decode().then(() => {
         if (lb.open && opener === el) lbImg.src = full.src;
       }).catch(() => {}); // Retain the card if the full-size file is unavailable.
