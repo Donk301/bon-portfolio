@@ -74,16 +74,26 @@ export function renderDengwoShowcaseHtml() {
 
   return `
     <section class="dw-showcase" data-dw-showcase aria-label="等我小程序 UI 设计展示">
-      <header class="dw-header">
-        <div class="dw-header-left">
-          <span class="dw-eyebrow">DENGWO · 等我 1.0</span>
-          <h2 class="dw-title">等我 · 城市地标点亮与留声小程序</h2>
+      <div aria-hidden="true" style="display:flex;align-items:center;justify-content:center;gap:22px;padding:clamp(64px,7vw,96px) clamp(24px,5vw,64px);background:#ffffff;">
+        <span style="flex:1;max-width:220px;height:1px;background:linear-gradient(90deg,rgba(20,24,31,0) 0%,rgba(20,24,31,0.14) 100%);"></span>
+        <div style="display:inline-flex;align-items:center;gap:14px;padding:10px 20px;border-radius:999px;background:#fafbfd;border:1px solid rgba(20,24,31,0.08);box-shadow:0 6px 20px rgba(20,24,31,0.04);">
+          <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.12em;color:#8a94a6;">01</span>
+          <svg width="86" height="22" viewBox="0 0 86 22" fill="none" style="display:block;">
+            <!-- Case 01: 拾光公园 mint 4-point star -->
+            <path d="M11 3.5L12.9 9.1L18.5 11L12.9 12.9L11 18.5L9.1 12.9L3.5 11L9.1 9.1L11 3.5Z" fill="#3EE09B"/>
+            <!-- Editorial double-slash chapter bridge -->
+            <path d="M37 16.5L43 5.5" stroke="#14181F" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M44 16.5L50 5.5" stroke="#14181F" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Subtle arc linking 01 -> 02 -->
+            <path d="M21 11C28 4 58 4 65 11" stroke="rgba(46,110,230,0.22)" stroke-width="1.2" stroke-dasharray="2.5 3" stroke-linecap="round"/>
+            <!-- Case 02: 等我 cobalt scalloped badge dot -->
+            <path d="M75 4.2C76.2 4.2 77 5.2 78 5.6C79 6 80.2 5.7 81 6.5C81.8 7.3 81.5 8.5 81.9 9.5C82.3 10.5 83.2 11.2 83.2 12.4C83.2 13.6 82.3 14.3 81.9 15.3C81.5 16.3 81.8 17.5 81 18.3C80.2 19.1 79 18.8 78 19.2C77 19.6 76.2 20.6 75 20.6C73.8 20.6 73 19.6 72 19.2C71 18.8 69.8 19.1 69 18.3C68.2 17.5 68.5 16.3 68.1 15.3C67.7 14.3 66.8 13.6 66.8 12.4C66.8 11.2 67.7 10.5 68.1 9.5C68.5 8.5 68.2 7.3 69 6.5C69.8 5.7 71 6 72 5.6C73 5.2 73.8 4.2 75 4.2Z" transform="translate(0 -1.4)" fill="#2E6EE6"/>
+            <circle cx="77.2" cy="8.5" r="1.4" fill="#FFD633"/>
+          </svg>
+          <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.12em;color:#2E6EE6;font-weight:600;">02</span>
         </div>
-        <div class="dw-header-right">
-          <span class="dw-meta-pill">微信小程序</span>
-          <span class="dw-meta-pill">UI / 3D 徽章 / 玻璃质感</span>
-        </div>
-      </header>
+        <span style="flex:1;max-width:220px;height:1px;background:linear-gradient(90deg,rgba(20,24,31,0.14) 0%,rgba(20,24,31,0) 100%);"></span>
+      </div>
 
       <div class="dw-stack">
         <figure class="dw-plate dw-plate--hero">
