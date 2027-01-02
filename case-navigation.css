@@ -78,10 +78,11 @@ body[data-reel="brand"] .case-bottom-actions { flex-wrap: wrap; justify-content:
 /* One footer, aligned consistently beneath each project's content. */
 .work-case-footer {
   box-sizing: border-box;
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
   align-items: center;
-  gap: clamp(24px, 6vw, 64px);
+  gap: clamp(28px, 3vw, 48px);
   width: 100%;
   max-width: none;
   margin: clamp(48px, 6vw, 80px) 0 0;
@@ -104,16 +105,17 @@ body[data-reel="brand"] .case-bottom-actions { flex-wrap: wrap; justify-content:
   color: inherit;
   font: inherit;
   cursor: pointer;
+  white-space: nowrap;
   transition: color .18s ease;
 }
-.work-footer-next { justify-self: end; text-align: right; }
-.work-case-footer .work-footer-top { justify-self: start; white-space: nowrap; color: #69696c; padding: 0; }
+.work-footer-next { text-align: right; }
+.work-case-footer .work-footer-top { color: #69696c; padding: 0; }
 .work-case-footer :is(a,button):hover { color: #777; }
 .work-case-footer :is(a,button):focus-visible { outline: 2px solid #222; outline-offset: 3px; border-radius: 2px; }
 @media (max-width: 640px) {
   .work-detail-page .udl-case-banner { margin: 0; width: 100%; border-radius: 0; }
-  .work-case-footer { gap: 24px; padding: 32px 24px 96px; font-size: 13px; }
-  .work-case-footer .work-footer-link { gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+  .work-case-footer { gap: 32px; padding: 32px 24px 96px; font-size: 14px; }
+  .work-case-footer .work-footer-link, .work-case-footer .work-footer-top { gap: 6px; flex-shrink: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .work-case-footer :is(a,button) { transition: none; }

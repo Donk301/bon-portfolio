@@ -82,7 +82,7 @@
     nextLink.className = 'work-footer-link work-footer-next';
     nextLink.href = next ? next.href : home;
     const label = document.createElement('span');
-    label.textContent = next ? next.title : '作品集';
+    label.textContent = '下一个';
     const arrow = document.createElement('span');
     arrow.setAttribute('aria-hidden', 'true');
     arrow.textContent = '→';
@@ -91,7 +91,13 @@
     const top = document.createElement('button');
     top.className = 'work-footer-top';
     top.type = 'button';
-    top.textContent = '返回顶部 ↑';
+    top.setAttribute('aria-label', '返回顶部');
+    const topLabel = document.createElement('span');
+    topLabel.textContent = '顶部';
+    const upArrow = document.createElement('span');
+    upArrow.setAttribute('aria-hidden', 'true');
+    upArrow.textContent = '↑';
+    top.append(topLabel, upArrow);
     top.addEventListener('click', () => scrollTarget?.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
     footer.replaceChildren(top, nextLink);
   }
