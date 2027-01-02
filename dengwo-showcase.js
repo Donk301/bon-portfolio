@@ -31,6 +31,11 @@ const PLATES = [
     alt: '等我 — 我的城市探索看板与 3D 武康大楼地标详情',
   },
   {
+    id: 'memory-trace',
+    src: 'assets/dengwo-ui/plates/plate-07-memory-trace.jpg?v=5',
+    alt: '等我 — 漫游印记与周末海风纪念手账界面',
+  },
+  {
     id: 'collection-4phones',
     src: 'assets/dengwo-ui/plates/plate-06-collection-4phones.jpg?v=4',
     alt: '等我 — 隐藏彩蛋、老电车专线、邀请同行与全城收集四屏展示',
