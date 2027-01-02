@@ -1,4 +1,4 @@
-import { PORTFOLIO_DATA } from './data/portfolio.js?v=126';
+import { PORTFOLIO_DATA } from './data/portfolio.js?v=127';
 import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=121';
 import { renderDengwoShowcaseHtml, bindDengwoShowcaseInteractions } from './dengwo-showcase.js?v=5';
 
@@ -2001,7 +2001,7 @@ function openModal(id, pushHistory = true) {
         <div class="udl-collapse">
           <div class="udl-editorial-body udl-editorial-more">
             <p>${loc(p.narrative.challenge)}</p>
-            <p>${loc(p.narrative.outcome)}</p>
+            ${p.narrative.closing ? `<p>${loc(p.narrative.closing)}</p>` : p.metrics?.length ? `<p>${loc(p.narrative.outcome)}</p>` : ''}
           </div>
         </div>
 

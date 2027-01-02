@@ -70,8 +70,12 @@ export const PORTFOLIO_DATA = {
           en: 'Across distinct audiences—from 10M+ user senior lifestyle apps to youth-oriented, trend-forward mobile products—I reject clichés, distilling complexity into effortless hierarchy and refined visual craft.',
         },
         outcome: {
-          zh: '覆盖从 0 到千万级用户的核心产品线，沉淀高辨识度移动端视觉体系与体验标杆。',
+          zh: '覆盖 0→千万级核心产品线，沉淀高辨识度移动端视觉体系与体验标杆。',
           en: 'Delivered flagship mobile visual systems and benchmark user experiences scaling from 0 to 10M+ users.',
+        },
+        closing: {
+          zh: '最终，好的移动端设计从不需要解释自己——它让用户忘记界面的存在，只记住使用时的从容与愉悦。',
+          en: 'Ultimately, great mobile design never needs to explain itself—it lets the interface recede, leaving only ease and delight.',
         },
       },
       media: [
