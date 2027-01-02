@@ -88,8 +88,8 @@ export const PORTFOLIO_DATA = {
         },
         {
           type: 'video',
-          src: 'assets/hongsong-xuetang/shiguang-core-loop.mp4',
-          poster: 'assets/hongsong-xuetang/shiguang-core-poster.jpg',
+          src: 'assets/hongsong-xuetang/shiguang-core-loop.mp4?v=2',
+          poster: 'assets/hongsong-xuetang/shiguang-core-poster.jpg?v=2',
           alt: '拾光公园 · 课程播放、学习报告与适老设置双机交互动效',
         },
         { type: 'dengwo-showcase' },
