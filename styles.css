@@ -1666,20 +1666,20 @@ button {
 
 .udl-case-title {
   margin: 0;
-  font-size: clamp(26px, 2.35vw, 34px);
-  font-weight: 400;
-  line-height: 1.38;
-  letter-spacing: -0.02em;
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
   color: var(--ink);
 }
 
 .udl-case-subtitle {
-  margin: 0;
-  font-size: clamp(26px, 2.35vw, 34px);
+  margin: 10px 0 0;
+  font-size: clamp(17px, 1.45vw, 21px);
   font-weight: 400;
-  line-height: 1.38;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: #6e747e;
 }
 
 .udl-editorial-body {
@@ -2238,9 +2238,13 @@ button {
     padding-block: 28px;
   }
 
-  .udl-case-title,
+  .udl-case-title {
+    font-size: 28px;
+  }
+
   .udl-case-subtitle {
-    font-size: 22px;
+    font-size: 16px;
+    margin-top: 6px;
   }
 
   .udl-editorial-body p {
