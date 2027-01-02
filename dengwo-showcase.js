@@ -6,33 +6,33 @@
 const PLATES = [
   {
     id: 'hero',
-    src: 'assets/dengwo-ui/plates/plate-01-hero.jpg?v=3',
+    src: 'assets/dengwo-ui/plates/plate-01-hero.jpg?v=4',
     alt: '等我 — 城市足迹与留声 3D 玻璃视觉主屏',
     afterIntro: true,
   },
   {
     id: 'diy-3d',
-    src: 'assets/dengwo-ui/plates/plate-02-diy-3d.jpg?v=3',
+    src: 'assets/dengwo-ui/plates/plate-02-diy-3d.jpg?v=4',
     alt: '等我 — 3D 地标点亮与现场印象卡片界面',
   },
   {
     id: 'map',
-    src: 'assets/dengwo-ui/plates/plate-03-map.jpg?v=3',
+    src: 'assets/dengwo-ui/plates/plate-03-map.jpg?v=4',
     alt: '等我 — 附近探索与城市街区地图界面',
   },
   {
     id: 'tickets-glass',
-    src: 'assets/dengwo-ui/plates/plate-04-tickets-glass.jpg?v=3',
+    src: 'assets/dengwo-ui/plates/plate-04-tickets-glass.jpg?v=4',
     alt: '等我 — 35 枚足迹票根与冰蓝玻璃态现场留声界面',
   },
   {
     id: 'glass-dashboard',
-    src: 'assets/dengwo-ui/plates/plate-05-glass-dashboard.jpg?v=3',
+    src: 'assets/dengwo-ui/plates/plate-05-glass-dashboard.jpg?v=4',
     alt: '等我 — 我的城市探索看板与 3D 武康大楼地标详情',
   },
   {
     id: 'collection-4phones',
-    src: 'assets/dengwo-ui/plates/plate-06-collection-4phones.jpg?v=3',
+    src: 'assets/dengwo-ui/plates/plate-06-collection-4phones.jpg?v=4',
     alt: '等我 — 隐藏彩蛋、老电车专线、邀请同行与全城收集四屏展示',
   },
 ];
