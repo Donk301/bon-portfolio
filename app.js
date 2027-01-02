@@ -1,6 +1,6 @@
 import { mediaAttrs, mediaPoster } from './image-sources.js?v=1';
 import { PORTFOLIO_DATA } from './data/portfolio.js?v=143';
-import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=122';
+import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=123';
 import { renderDengwoShowcaseHtml, bindDengwoShowcaseInteractions } from './dengwo-showcase.js?v=27';
 
 const UI = {
