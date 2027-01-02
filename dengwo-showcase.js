@@ -59,6 +59,13 @@ export function renderDengwoShowcaseHtml() {
         aria-label="35 枚足迹与星海湾广场现场留声 · 双机联动动效"
         poster="./assets/dengwo-ui/footprints-poster.jpg?v=3"
         src="./assets/dengwo-ui/footprints-loop.mp4?v=3"></video>
+    </figure>
+    <figure class="dw-plate" data-dw-motion>
+      <video muted loop playsinline preload="none" width="1920" height="1080"
+        style="display:block;width:100%;height:auto"
+        aria-label="等我 · 地图探索与 3D 地标点亮动效"
+        poster="./assets/dengwo-ui/map-poster.jpg"
+        src="./assets/dengwo-ui/map-loop.mp4"></video>
     </figure>`;
   const heroPlate = PLATES[0];
   const restPlates = PLATES.slice(1);
