@@ -691,7 +691,7 @@ function renderI18n() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.title =
     lang === 'zh'
-      ? 'Bon — 何建邦 | 设计师'
+      ? 'Bon — 设计师'
       : 'Bon — Product, Brand & AI Designer';
   $('#langToggle').textContent = lang === 'zh' ? 'EN' : '中';
   $$('[data-i18n]').forEach((el) => {
