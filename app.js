@@ -1,4 +1,4 @@
-import { PORTFOLIO_DATA } from './data/portfolio.js?v=133';
+import { PORTFOLIO_DATA } from './data/portfolio.js?v=134';
 import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=121';
 import { renderDengwoShowcaseHtml, bindDengwoShowcaseInteractions } from './dengwo-showcase.js?v=23';
 
@@ -2423,6 +2423,16 @@ function openModal(id, pushHistory = true) {
               <div class="udl-media-offset-frame">
                 <img src="${block.src}" alt="${loc(p.title)}" loading="lazy" decoding="async" />
               </div>
+            </div>`;
+          }
+          if (block.type === 'video' && block.src) {
+            return `
+            <div class="udl-media-full" data-dw-motion>
+              <video muted loop playsinline preload="metadata" width="1920" height="1080"
+                style="display:block;width:100%;height:auto;aspect-ratio:16/9"
+                aria-label="${block.alt || loc(p.title)}"
+                poster="${block.poster || ''}"
+                src="${block.src}"></video>
             </div>`;
           }
           if (block.type === 'dengwo-showcase') {
