@@ -6,7 +6,7 @@
 const PLATES = [
   {
     id: 'hero',
-    src: 'assets/dengwo-ui/hero-cover.jpg?v=2',
+    src: 'assets/dengwo-ui/hero-cover.jpg?v=3',
     alt: '等我 — 城市足迹与现场留声小程序主视觉',
     afterIntro: true,
   },
