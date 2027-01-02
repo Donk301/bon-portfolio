@@ -100,23 +100,31 @@ export function renderDengwoShowcaseHtml() {
           <img src="${heroPlate.src}" alt="${heroPlate.alt}" width="1920" height="1080" style="aspect-ratio:16/9" loading="eager" decoding="async" />
         </figure>
 
-        <div class="dw-intro" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 84% 96% at 76% 18%,#1d232d 0%,#12161d 52%,#0c0e13 100%);padding:clamp(44px,5.2vw,76px) clamp(28px,5.5vw,76px) clamp(52px,5.8vw,88px);border-top:none;border-bottom:1px solid rgba(255,255,255,0.06);">
-          <svg aria-hidden="true" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice"
+        <div class="dw-intro" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 84% 96% at 76% 18%,#1d232d 0%,#12161d 52%,#0c0e13 100%);padding:clamp(64px,7vw,108px) clamp(32px,6vw,96px) clamp(76px,8vw,118px);border-top:none;border-bottom:1px solid rgba(255,255,255,0.06);">
+          <svg aria-hidden="true" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice"
             style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
-            <g fill="none" stroke="rgba(68, 174, 236, 0.36)" stroke-width="1.4">
-              <circle cx="430" cy="700" r="455" />
-              <circle cx="845" cy="-55" r="430" />
-              <circle cx="1185" cy="545" r="340" />
+            <g fill="none" stroke="rgba(78, 184, 242, 0.28)" stroke-width="1.1">
+              <circle cx="430" cy="820" r="520" />
+              <circle cx="855" cy="-40" r="470" />
+              <circle cx="1185" cy="640" r="390" />
             </g>
           </svg>
           <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;opacity:0.04;mix-blend-mode:overlay;background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 240 240%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');background-size:240px 240px;"></div>
-          <div style="position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(260px,28vw,390px);">
-            <div>
-              <span style="display:inline-flex;align-items:center;padding:8px 22px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.04);font-size:14px;font-weight:500;color:rgba(245,248,252,0.92);letter-spacing:0.06em;">视觉与体验</span>
+          <div style="position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(420px,44vw,620px);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+              <span style="display:inline-flex;align-items:center;padding:8px 22px;border-radius:999px;border:1px solid rgba(255,255,255,0.20);background:rgba(255,255,255,0.04);font-size:13.5px;font-weight:500;color:rgba(245,248,252,0.92);letter-spacing:0.08em;">DENGWO · 视觉与体验</span>
+              <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:0.16em;color:rgba(218,228,242,0.34);">CASE 02</span>
             </div>
-            <div style="max-width:820px;margin-top:clamp(72px,11vw,148px);">
-              <h3 style="margin:0 0 18px;font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:-0.015em;line-height:1.35;color:#f5f8fc;">等我 · 城市地标点亮与留声小程序</h3>
-              <p style="margin:0;font-size:clamp(14px,1.25vw,16px);font-weight:400;line-height:1.85;color:rgba(218,228,242,0.68);">在产品设计中，我们把“走到现场，才算到过”的仪式感真正还给城市漫游：亲脚走进地标 350 米范围内触发点亮感应，用独立微缩 3D 徽章定格街角光影，把日落海风与老电车旁的 30 秒现场留声装进口袋，留给下一个路过这里的人。</p>
+            <div style="max-width:780px;margin-top:clamp(96px,13vw,184px);">
+              <h3 style="margin:0 0 26px;font-size:clamp(26px,3.1vw,42px);font-weight:600;letter-spacing:-0.02em;line-height:1.28;color:#f7faff;">走到现场，才算真正到过。</h3>
+              <p style="margin:0 0 18px;font-size:clamp(14.5px,1.3vw,17.5px);font-weight:400;line-height:1.88;color:rgba(222,232,246,0.78);">「等我」是一款围绕城市漫游打造的地标点亮与现场留声小程序。我们把轻快的空间仪式感还给每一次出发——当脚步走入地标 350 米范围内，即可触发近场感应，点亮专属微缩 3D 徽章。</p>
+              <p style="margin:0;font-size:clamp(14.5px,1.3vw,17.5px);font-weight:400;line-height:1.88;color:rgba(218,228,242,0.62);">你也可以录下海风、老电车与街角的 30 秒现场声景，将此刻的光影与温度留在原地，等待下一位路过的同行者轻触聆听。</p>
+              <div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);font-family:'JetBrains Mono','Noto Sans SC',monospace;font-size:12px;letter-spacing:0.08em;color:rgba(168,214,248,0.62);">
+                <span>350M 近场点亮</span>
+                <span>微缩 3D 徽章</span>
+                <span>30S 现场留声</span>
+                <span>城市漫游足迹</span>
+              </div>
             </div>
           </div>
         </div>
