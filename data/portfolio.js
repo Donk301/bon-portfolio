@@ -41,8 +41,8 @@ export const PORTFOLIO_DATA = {
         en: 'App Design · Mobile Product & Visual Systems',
       },
       subtitle: {
-        zh: '以一线审美与克制的信息秩序，打造千万级银龄品质生活「拾光公园」与城市足迹小程序「等我」。',
-        en: 'Flagship aesthetics and restrained information order across 10M+ user lifestyle app Shiguang Park and city-footprint mini-program Dengwo.',
+        zh: '以一线审美与克制的信息秩序，跨越千万级银龄品质生活与年轻潮流移动端体验。',
+        en: 'Flagship aesthetics and restrained information order across 10M+ user lifestyle apps and youth-oriented mobile products.',
       },
       cover: 'assets/hongsong-xuetang/shiguang-park-cover-1920.png',
       banner: 'assets/hongsong-xuetang/shiguang-park-objectives-1920.png',
@@ -66,8 +66,8 @@ export const PORTFOLIO_DATA = {
           en: 'Most mobile products fall into two traps: noisy high-stimulation clutter for short-term metrics, or visual gimmicks that break usability.',
         },
         approach: {
-          zh: '面对不同代际与场景——无论是千万级银龄品质生活产品「拾光公园」，还是强调真实抵达与玻璃轻质感的城市小程序「等我」——我都拒绝套用刻板模板：用克制的层级收敛复杂路径，用一线视觉质感承载真实情绪，让每一次交互都直接、自然、值得停留。',
-          en: 'Across distinct audiences—from 10M+ user lifestyle app Shiguang Park to the tactile glass-and-3D mini-program Dengwo—I reject clichés, distilling complexity into effortless hierarchy and refined visual craft.',
+          zh: '面对不同代际与场景——无论是服务千万级用户的银龄品质生活产品，还是强调年轻潮流质感的移动端 App——我都拒绝套用刻板模板：用克制的层级收敛复杂路径，用一线视觉质感承载真实情绪，让每一次交互都直接、自然、值得停留。',
+          en: 'Across distinct audiences—from 10M+ user senior lifestyle apps to youth-oriented, trend-forward mobile products—I reject clichés, distilling complexity into effortless hierarchy and refined visual craft.',
         },
         outcome: {
           zh: '覆盖从 0 到千万级用户的核心产品线，沉淀高辨识度移动端视觉体系与体验标杆。',
