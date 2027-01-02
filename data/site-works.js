@@ -4,7 +4,7 @@
   const works = [
   {
     "title": "APP设计",
-    "meta": "给千万长辈做减法，比做加法难十倍",
+    "meta": "我的 UI 作案现场",
     "href": "./work-app-design.html",
     "cover": "./assets/hongsong-xuetang/shiguang-park-cover-1920.png",
     "id": "hongsong-xuetang",
@@ -13,7 +13,7 @@
   },
   {
     "title": "运营自动化Agent",
-    "meta": "C4D 与多尺寸自动排版，准点下班的秘密武器",
+    "meta": "准点下班的秘密武器",
     "href": "./work-operation-agent.html",
     "cover": "./assets/covers/cover-05-hongsong-ad-agent.png",
     "id": "hongsong-ad-design",
@@ -31,7 +31,7 @@
   },
   {
     "title": "运营活动视觉",
-    "meta": "兴趣课程 · 节日活动 · 全渠道运营物料",
+    "meta": "让划走的手指犹豫一下",
     "href": "./work-operation-visual.html",
     "cover": "./assets/hongsong-campaign/main-kv-16x9.jpg",
     "id": "hongsong-campaigns",
@@ -42,7 +42,7 @@
   },
   {
     "title": "品牌视觉",
-    "meta": "品牌识别 · 三维标志延展 · 品牌传播",
+    "meta": "遮住 Logo，也认得出是谁",
     "href": "./work-brand-visual.html",
     "cover": "./assets/covers/cover-03-brand-cinema.png",
     "id": "hongsong-brand",
