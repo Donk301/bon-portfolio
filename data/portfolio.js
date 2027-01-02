@@ -157,8 +157,8 @@ export const PORTFOLIO_DATA = {
       palette: { bg: '#F7F7F8', ink: '#161618', muted: '#626268', accent: '#DD1615' },
       displayLines: { zh: ['广告', '设计提效'], en: ['AD DESIGN', 'SYSTEM'] },
       title: {
-        zh: '广告设计提效 · 红松节气 C4D 视觉与智能设计 Agent',
-        en: 'Ad Design Automation · Hongsong Seasonal C4D & Design Agent',
+        zh: '广告设计提效 · 节气视觉与设计 Agent',
+        en: 'Ad Design Automation · Seasonal Visual & Design Agent',
       },
       subtitle: {
         zh: '面向中老年二十四节气与兴趣活动，自动生成高饱和透明底 C4D 插图并一键适配多场景资源位。',
