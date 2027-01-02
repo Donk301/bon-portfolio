@@ -1,6 +1,6 @@
 import { PORTFOLIO_DATA } from './data/portfolio.js?v=142';
 import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=121';
-import { renderDengwoShowcaseHtml, bindDengwoShowcaseInteractions } from './dengwo-showcase.js?v=24';
+import { renderDengwoShowcaseHtml, bindDengwoShowcaseInteractions } from './dengwo-showcase.js?v=25';
 
 const UI = {
   zh: {
