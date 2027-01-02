@@ -100,22 +100,23 @@ export function renderDengwoShowcaseHtml() {
           <img src="${heroPlate.src}" alt="${heroPlate.alt}" width="1920" height="1080" style="aspect-ratio:16/9" loading="eager" decoding="async" />
         </figure>
 
-        <div class="dw-intro" style="position:relative;overflow:hidden;background:#ffffff;padding:clamp(44px,5.2vw,76px) clamp(28px,5.5vw,76px) clamp(48px,5.6vw,84px);border-top:none;border-bottom:1px solid rgba(20,24,31,0.06);">
+        <div class="dw-intro" style="position:relative;overflow:hidden;background:radial-gradient(ellipse 84% 96% at 76% 18%,#1d232d 0%,#12161d 52%,#0c0e13 100%);padding:clamp(44px,5.2vw,76px) clamp(28px,5.5vw,76px) clamp(52px,5.8vw,88px);border-top:none;border-bottom:1px solid rgba(255,255,255,0.06);">
           <svg aria-hidden="true" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice"
             style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
-            <g fill="none" stroke="rgba(46, 110, 230, 0.24)" stroke-width="1.6">
-              <circle cx="530" cy="655" r="440" />
-              <circle cx="965" cy="-45" r="410" />
-              <circle cx="1185" cy="560" r="320" />
+            <g fill="none" stroke="rgba(68, 174, 236, 0.36)" stroke-width="1.4">
+              <circle cx="430" cy="700" r="455" />
+              <circle cx="845" cy="-55" r="430" />
+              <circle cx="1185" cy="545" r="340" />
             </g>
           </svg>
+          <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;opacity:0.04;mix-blend-mode:overlay;background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 240 240%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');background-size:240px 240px;"></div>
           <div style="position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(260px,28vw,390px);">
             <div>
-              <span style="display:inline-flex;align-items:center;padding:8px 22px;border-radius:999px;border:1px solid rgba(20,24,31,0.16);background:rgba(255,255,255,0.86);font-size:14px;font-weight:500;color:#222832;letter-spacing:0.04em;">视觉与体验</span>
+              <span style="display:inline-flex;align-items:center;padding:8px 22px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.04);font-size:14px;font-weight:500;color:rgba(245,248,252,0.92);letter-spacing:0.06em;">视觉与体验</span>
             </div>
             <div style="max-width:820px;margin-top:clamp(72px,11vw,148px);">
-              <h3 style="margin:0 0 18px;font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:-0.015em;line-height:1.35;color:#14181f;">等我 · 城市地标点亮与留声小程序</h3>
-              <p style="margin:0;font-size:clamp(14px,1.25vw,16px);font-weight:400;line-height:1.85;color:#7a828f;">在产品设计中，我们把“走到现场，才算到过”的仪式感真正还给城市漫游：亲脚走进地标 350 米范围内触发点亮感应，用独立微缩 3D 徽章定格街角光影，把日落海风与老电车旁的 30 秒现场留声装进口袋，留给下一个路过这里的人。</p>
+              <h3 style="margin:0 0 18px;font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:-0.015em;line-height:1.35;color:#f5f8fc;">等我 · 城市地标点亮与留声小程序</h3>
+              <p style="margin:0;font-size:clamp(14px,1.25vw,16px);font-weight:400;line-height:1.85;color:rgba(218,228,242,0.68);">在产品设计中，我们把“走到现场，才算到过”的仪式感真正还给城市漫游：亲脚走进地标 350 米范围内触发点亮感应，用独立微缩 3D 徽章定格街角光影，把日落海风与老电车旁的 30 秒现场留声装进口袋，留给下一个路过这里的人。</p>
             </div>
           </div>
         </div>
