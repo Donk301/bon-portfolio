@@ -31,11 +31,6 @@ const PLATES = [
     alt: '等我 — 我的城市探索看板与 3D 武康大楼地标详情',
   },
   {
-    id: 'memory-trace',
-    src: 'assets/dengwo-ui/plates/plate-07-memory-trace.jpg?v=5',
-    alt: '等我 — 漫游印记与周末海风纪念手账界面',
-  },
-  {
     id: 'collection-4phones',
     src: 'assets/dengwo-ui/plates/plate-06-collection-4phones.jpg?v=4',
     alt: '等我 — 隐藏彩蛋、老电车专线、邀请同行与全城收集四屏展示',
@@ -43,7 +38,7 @@ const PLATES = [
 ];
 
 export function renderDengwoShowcaseHtml() {
-  const memoryLoop = `
+  const motionReels = `
     <figure class="dw-plate" data-dw-motion>
       <video muted loop playsinline preload="none" width="1920" height="1080"
         style="display:block;width:100%;height:auto"
@@ -57,6 +52,13 @@ export function renderDengwoShowcaseHtml() {
         aria-label="周末海风漫游 · 卡片与徽章交互动效"
         poster="./assets/dengwo-ui/weekend-poster.jpg"
         src="./assets/dengwo-ui/weekend-loop.mp4"></video>
+    </figure>
+    <figure class="dw-plate" data-dw-motion>
+      <video muted loop playsinline preload="none" width="1920" height="1080"
+        style="display:block;width:100%;height:auto"
+        aria-label="35 枚足迹 · 地标票根交互动效"
+        poster="./assets/dengwo-ui/footprints-poster.jpg"
+        src="./assets/dengwo-ui/footprints-loop.mp4"></video>
     </figure>`;
   const heroPlate = PLATES[0];
   const restPlates = PLATES.slice(1);
@@ -112,7 +114,7 @@ export function renderDengwoShowcaseHtml() {
         <figure class="dw-plate" data-dw-plate="${plate.id}">
           <img src="${plate.src}" alt="${plate.alt}" loading="lazy" decoding="async" />
         </figure>
-        ${plate.id === "memory-trace" ? memoryLoop : ""}`
+        ${plate.id === "glass-dashboard" ? motionReels : ""}`
           )
           .join('')}
       </div>
