@@ -80,6 +80,12 @@ export const PORTFOLIO_DATA = {
       },
       media: [
         { src: 'assets/hongsong-xuetang/shiguang-park-master-1920.png?v=7' },
+        {
+          type: 'video',
+          src: 'assets/hongsong-xuetang/shiguang-feed-loop.mp4',
+          poster: 'assets/hongsong-xuetang/shiguang-feed-poster.jpg',
+          alt: '拾光公园 · 沉浸视频流上滑切换与实时交互动效',
+        },
         { type: 'dengwo-showcase' },
       ],
     },
