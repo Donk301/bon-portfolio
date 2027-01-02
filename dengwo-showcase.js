@@ -38,6 +38,14 @@ const PLATES = [
 ];
 
 export function renderDengwoShowcaseHtml() {
+  const footprintsDuoReel = `
+    <figure class="dw-plate" data-dw-motion>
+      <video muted loop playsinline preload="none" width="1920" height="1080"
+        style="display:block;width:100%;height:auto"
+        aria-label="35 枚足迹与星海湾广场现场留声 · 双机联动动效"
+        poster="./assets/dengwo-ui/footprints-poster.jpg?v=3"
+        src="./assets/dengwo-ui/footprints-loop.mp4?v=3"></video>
+    </figure>`;
   const motionReels = `
     <figure class="dw-plate" data-dw-motion>
       <video muted loop playsinline preload="none" width="1920" height="1080"
@@ -52,13 +60,6 @@ export function renderDengwoShowcaseHtml() {
         aria-label="周末海风漫游 · 卡片与徽章交互动效"
         poster="./assets/dengwo-ui/weekend-poster.jpg"
         src="./assets/dengwo-ui/weekend-loop.mp4"></video>
-    </figure>
-    <figure class="dw-plate" data-dw-motion>
-      <video muted loop playsinline preload="none" width="1920" height="1080"
-        style="display:block;width:100%;height:auto"
-        aria-label="35 枚足迹与星海湾广场现场留声 · 双机联动动效"
-        poster="./assets/dengwo-ui/footprints-poster.jpg?v=3"
-        src="./assets/dengwo-ui/footprints-loop.mp4?v=3"></video>
     </figure>
     <figure class="dw-plate" data-dw-motion>
       <video muted loop playsinline preload="none" width="1920" height="1080"
@@ -117,11 +118,14 @@ export function renderDengwoShowcaseHtml() {
 
         ${restPlates
           .map(
-            (plate) => `
+            (plate) =>
+              plate.id === 'tickets-glass'
+                ? footprintsDuoReel
+                : `
         <figure class="dw-plate" data-dw-plate="${plate.id}">
           <img src="${plate.src}" alt="${plate.alt}" loading="lazy" decoding="async" />
         </figure>
-        ${plate.id === "glass-dashboard" ? motionReels : ""}`
+        ${plate.id === 'glass-dashboard' ? motionReels : ''}`
           )
           .join('')}
       </div>
