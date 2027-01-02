@@ -75,153 +75,23 @@ export function renderDengwoShowcaseHtml() {
 
   return `
     <section class="dw-showcase" data-dw-showcase aria-label="等我小程序 UI 设计展示">
-      <div class="dw-chapter-cut" aria-label="从 01 拾光公园 切换至 02 等我">
-        <style>
-          .dw-chapter-cut {
-            position: relative;
-            width: 100%;
-            height: clamp(220px, 24vw, 340px);
-            overflow: hidden;
-            background: #F6F8FB;
-            border-top: 1px solid rgba(16, 20, 28, 0.08);
-            border-bottom: 1px solid rgba(16, 20, 28, 0.08);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            user-select: none;
-          }
-          /* Bold diagonal chapter-shift split backdrop: Shiguang Mint mist -> Dengwo Cobalt mist */
-          .dw-cc-bg-left {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, #F3FAF7 0%, #F7FAF9 100%);
-            clip-path: polygon(0 0, 54% 0, 46% 100%, 0 100%);
-            pointer-events: none;
-          }
-          .dw-cc-bg-right {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, #F2F6FE 0%, #EBF2FE 100%);
-            clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%);
-            pointer-events: none;
-          }
-          /* Razor-sharp diagonal architectural slash locked 1:1 to polygon(54% 0 -> 46% 100%) */
-          .dw-cc-slash-svg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 3;
-          }
-          .dw-cc-side {
-            position: relative;
-            z-index: 2;
-            height: 100%;
-            padding: 0 clamp(28px, 6.5vw, 112px);
-            display: flex;
-            align-items: center;
-          }
-          .dw-cc-left {
-            justify-content: flex-start;
-            gap: clamp(16px, 2.4vw, 36px);
-          }
-          .dw-cc-right {
-            justify-content: flex-end;
-            gap: clamp(16px, 2.4vw, 36px);
-            text-align: right;
-          }
-          .dw-cc-num {
-            font-size: clamp(64px, 9.6vw, 148px);
-            font-weight: 300;
-            letter-spacing: -0.05em;
-            line-height: 0.9;
-            font-variant-numeric: tabular-nums;
-          }
-          .dw-cc-num-01 { color: rgba(20, 28, 36, 0.14); }
-          .dw-cc-num-02 { color: #11151C; font-weight: 500; }
-          .dw-cc-info {
-            display: flex;
-            flex-direction: column;
-            gap: clamp(6px, 0.8vw, 12px);
-          }
-          .dw-cc-dir {
-            font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-size: clamp(10px, 0.9vw, 13px);
-            letter-spacing: 0.14em;
-            color: rgba(20, 28, 36, 0.42);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-          }
-          .dw-cc-right .dw-cc-dir {
-            justify-content: flex-end;
-            color: #2E6EE6;
-            font-weight: 600;
-          }
-          .dw-cc-name {
-            font-size: clamp(18px, 2.2vw, 32px);
-            font-weight: 600;
-            letter-spacing: -0.015em;
-            display: inline-flex;
-            align-items: center;
-            gap: clamp(8px, 1vw, 14px);
-          }
-          .dw-cc-left .dw-cc-name { color: rgba(20, 28, 36, 0.48); }
-          .dw-cc-right .dw-cc-name { color: #11151C; justify-content: flex-end; }
-          .dw-cc-arrow-down {
-            display: inline-block;
-            animation: dwCcBob 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-          }
-          @keyframes dwCcBob {
-            0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(4px); }
-          }
-          @media (prefers-reduced-motion: reduce) {
-            .dw-cc-arrow-down { animation: none; }
-          }
-        </style>
-        <div class="dw-cc-bg-left" aria-hidden="true"></div>
-        <div class="dw-cc-bg-right" aria-hidden="true"></div>
-        <svg class="dw-cc-slash-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
-          <defs>
-            <linearGradient id="dwCcSlashGrad" x1="54" y1="0" x2="46" y2="100" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#3EE09B" stop-opacity="0.32" />
-              <stop offset="50%" stop-color="#14181F" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#2E6EE6" stop-opacity="0.45" />
-            </linearGradient>
-          </defs>
-          <line x1="54" y1="0" x2="46" y2="100" stroke="url(#dwCcSlashGrad)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
-        </svg>
-
-        <div class="dw-cc-side dw-cc-left">
-          <span class="dw-cc-num dw-cc-num-01">01</span>
-          <div class="dw-cc-info">
-            <span class="dw-cc-dir">↑ PREV</span>
-            <span class="dw-cc-name">
-              <svg width="20" height="20" viewBox="0 0 22 22" fill="none" style="flex-shrink:0;">
-                <path d="M11 2L13.3 8.7L20 11L13.3 13.3L11 20L8.7 13.3L2 11L8.7 8.7L11 2Z" fill="#3EE09B"/>
-              </svg>
-              拾光公园
-            </span>
-          </div>
+      <div class="dw-route">
+        <span class="dw-stop"><sup>01</sup>拾光公园</span>
+        <div class="dw-track" aria-hidden="true">
+          <svg viewBox="0 0 720 80" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="dw-ink" x1="0" x2="1" y1="0" y2="0">
+                <stop stop-color="#38c995"/><stop offset=".55" stop-color="#649ed2"/><stop offset="1" stop-color="#286aed"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 40 C182 40 211 42 288 50 C413 62 399 5 359 16 C319 27 363 70 454 50 S621 40 720 40"
+              pathLength="1" vector-effect="non-scaling-stroke" fill="none" stroke="url(#dw-ink)" stroke-width="1.45"/>
+          </svg>
+          <svg class="dw-flight" viewBox="0 0 32 32" fill="#306ee6">
+            <path d="M2 8.8 30 2 19.5 30l-5-11.1L26 6.2 11.8 16z"/>
+          </svg>
         </div>
-
-        <div class="dw-cc-side dw-cc-right">
-          <div class="dw-cc-info">
-            <span class="dw-cc-dir">NEXT <span class="dw-cc-arrow-down">↓</span></span>
-            <span class="dw-cc-name">
-              等我
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
-                <path d="M12 2.2C13.5 2.2 14.5 3.4 15.8 3.9C17.1 4.4 18.6 4.1 19.6 5.1C20.6 6.1 20.3 7.6 20.8 8.9C21.3 10.2 22.5 11.2 22.5 12.7C22.5 14.2 21.3 15.2 20.8 16.5C20.3 17.8 20.6 19.3 19.6 20.3C18.6 21.3 17.1 21 15.8 21.5C14.5 22 13.5 23.2 12 23.2C10.5 23.2 9.5 22 8.2 21.5C6.9 21 5.4 21.3 4.4 20.3C3.4 19.3 3.7 17.8 3.2 16.5C2.7 15.2 1.5 14.2 1.5 12.7C1.5 11.2 2.7 10.2 3.2 8.9C3.7 7.6 3.4 6.1 4.4 5.1C5.4 4.1 6.9 4.4 8.2 3.9C9.5 3.4 10.5 2.2 12 2.2Z" transform="translate(0 -0.7)" fill="#2E6EE6"/>
-                <circle cx="15.2" cy="8.2" r="1.8" fill="#FFD633"/>
-              </svg>
-            </span>
-          </div>
-          <span class="dw-cc-num dw-cc-num-02">02</span>
-        </div>
+        <h2 class="dw-stop"><sup>02</sup>等我</h2>
       </div>
 
       <div class="dw-stack">
@@ -271,6 +141,32 @@ export function bindDengwoShowcaseInteractions(root) {
   const videos = [...(root?.querySelectorAll('[data-dw-motion] video') || [])];
   if (!videos.length || !window.IntersectionObserver) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const route = root.querySelector('.dw-route');
+  let arrival;
+  if (route && !reduced.matches && route.animate) {
+    const line = route.querySelector('.dw-track path');
+    const plane = route.querySelector('.dw-flight');
+    const draw = line.animate(
+      [{strokeDashoffset: 1}, {strokeDashoffset: 0}],
+      {duration: 940, easing: 'cubic-bezier(.32,0,.25,1)', fill: 'backwards'}
+    );
+    line.style.strokeDasharray = '1 1';
+    const land = plane.animate(
+      [{opacity: 0, translate: '-9px 3px'}, {opacity: 1, translate: '0 0'}],
+      {duration: 260, delay: 690, easing: 'ease-out', fill: 'backwards'}
+    );
+    draw.pause();
+    land.pause();
+    arrival = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      arrival.disconnect();
+      for (const animation of [draw, land]) {
+        if (reduced.matches) animation.cancel();
+        else animation.play();
+      }
+    });
+    arrival.observe(route);
+  }
   const visibility = new Map(videos.map((v) => [v, false]));
   function syncOne(video) {
     if (visibility.get(video) && !document.hidden && !reduced.matches) {
@@ -295,6 +191,7 @@ export function bindDengwoShowcaseInteractions(root) {
   const cleanup = new MutationObserver(() => {
     if (videos.some((v) => v.isConnected)) return;
     observer.disconnect();
+    arrival?.disconnect();
     cleanup.disconnect();
     reduced.removeEventListener('change', syncAll);
     document.removeEventListener('visibilitychange', syncAll);

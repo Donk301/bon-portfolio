@@ -13,55 +13,66 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Header separating 拾光公园 and 等我 */
-.dw-header {
+/* A short, continuous route between the two case studies. */
+.dw-route {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 72px clamp(24px, 4vw, 56px) 36px;
-  border-top: 1px solid rgba(20, 24, 31, 0.08);
-  background: linear-gradient(180deg, #fafbfd 0%, #ffffff 100%);
-}
-
-.dw-header-left {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.dw-eyebrow {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #5b7a9d;
-}
-
-.dw-title {
-  margin: 0;
-  font-size: clamp(22px, 2.4vw, 32px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  color: #14181f;
-}
-
-.dw-header-right {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.dw-meta-pill {
-  display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  color: #425466;
-  background: rgba(240, 246, 252, 0.85);
-  border: 1px solid rgba(91, 122, 157, 0.16);
+  justify-content: center;
+  gap: clamp(16px, 2vw, 34px);
+  padding: clamp(30px, 3.8vw, 76px) 6% clamp(42px, 5.3vw, 94px);
+  background: #f7f7f8;
+}
+.dw-route .dw-stop {
+  display: flex;
+  align-items: flex-start;
+  gap: .55em;
+  white-space: nowrap;
+  margin: 0;
+  font-size: clamp(16px, 1.65vw, 30px);
+  font-weight: 600;
+  letter-spacing: .025em;
+  line-height: 1.2;
+  color: #17191f;
+}
+.dw-route span.dw-stop { color: #72777c; font-weight: 400; }
+.dw-stop sup {
+  font: 500 .5em/1.35 ui-monospace, monospace;
+  letter-spacing: .04em;
+  color: #767d82;
+}
+.dw-route h2 sup { color: #286ae4; }
+.dw-track {
+  position: relative;
+  width: min(48%, 750px);
+  height: clamp(40px, 5vw, 80px);
+  margin: 0 .6em 0 .2em;
+}
+.dw-track::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%,-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34c992;
+}
+.dw-track svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dw-track .dw-flight {
+  width: clamp(17px, 1.8vw, 32px);
+  height: auto;
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translate(-42%, -62%) rotate(23deg);
+}
+@media (max-width: 620px) {
+  .dw-route { padding-inline: 5%; gap: 11px; }
+  .dw-track { height: 27px; }
+  .dw-route .dw-stop { font-size: 15px; gap: 5px; }
+  .dw-stop sup { font-size: 9px; }
+  .dw-track::before { width: 5px; height: 5px; }
 }
 
 /* Seamless full-width vertical plate stack */
@@ -177,11 +188,6 @@
 
 /* Responsive */
 @media (max-width: 860px) {
-  .dw-header {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 48px 20px 28px;
-  }
 
   .dw-pillars {
     grid-template-columns: 1fr;
