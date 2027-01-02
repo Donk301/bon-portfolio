@@ -57,8 +57,8 @@ export function renderDengwoShowcaseHtml() {
       <video muted loop playsinline preload="none" width="1920" height="1080"
         style="display:block;width:100%;height:auto"
         aria-label="35 枚足迹与星海湾广场现场留声 · 双机联动动效"
-        poster="./assets/dengwo-ui/footprints-poster.jpg?v=2"
-        src="./assets/dengwo-ui/footprints-loop.mp4?v=2"></video>
+        poster="./assets/dengwo-ui/footprints-poster.jpg?v=3"
+        src="./assets/dengwo-ui/footprints-loop.mp4?v=3"></video>
     </figure>`;
   const heroPlate = PLATES[0];
   const restPlates = PLATES.slice(1);
