@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="./hongsong-ad-design.css?v=17" />
+  <link rel="stylesheet" href="./hongsong-ad-design.css?v=18" />
   <link rel="stylesheet" href="./case-navigation.css?v=6" />
 </head>
 <body data-work-id="hongsong-ad-design">
@@ -385,16 +385,7 @@
           <img src="./assets/hongsong-ad/banner_vocal.png?v=2" alt="深色主题 Banner 成稿" style="width:100%;border-radius:8px;box-shadow:0 6px 14px rgba(43,98,242,0.14);" />
         </div>
 
-        <div>
-          <div class="spec-col-title">字体与层级</div>
-          <div class="spec-col-sub">标题 · 副标题 · 按钮</div>
-          <div class="font-specimen-board">
-            <div style="font-size:15.5px;font-weight:800;letter-spacing:0.02em;">常用标题字体：造字工房元黑体</div>
-            <div style="font-size:15.5px;font-weight:700;letter-spacing:0.02em;">常用标题字体：造字工房本黑体</div>
-            <div style="font-size:15.5px;font-weight:800;letter-spacing:0.04em;">常用标题字体：思源黑体 Heavy</div>
-            <div style="font-size:12px;color:#a1a6b3;margin-top:6px;padding-top:10px;border-top:1px solid #262934;">副标题常用字体：苹方 Medium</div>
-          </div>
-        </div>
+
       </div>
     </section>
 
@@ -428,8 +419,8 @@
 
         <div class="agent-workbench">
           <div class="agent-sidebar">
-            <div class="agent-field">
-              <label>1. 选择透明底 C4D 节气 / 兴趣资产</label>
+            <div class="agent-field agent-theme-field">
+              <label>活动主题</label>
               <div class="agent-theme-pills" id="agentThemePills">
                 <button type="button" class="agent-pill active" data-theme="autumn">重阳雅集</button>
                 <button type="button" class="agent-pill" data-theme="vocal">声乐好课</button>
@@ -439,11 +430,8 @@
                 <button type="button" class="agent-pill" data-theme="winter">冬至暖冬</button>
               </div>
             </div>
-            <div class="agent-field"><label>2. 主标题（6–10 字最佳）</label><input type="text" class="agent-input" id="agentTitleInput" value="重阳雅集好课季" /></div>
-            <div class="agent-field"><label>3. 利益点副标题</label><input type="text" class="agent-input" id="agentSubInput" value="书法 · 声乐 · 茶艺名师限时领" /></div>
-            <div class="agent-field"><label>4. 行动按钮文案</label><input type="text" class="agent-input" id="agentCtaInput" value="立即参与" /></div>
-            <div class="agent-field">
-              <label>5. 目标资源位规格</label>
+            <div class="agent-field agent-size-field">
+              <label>资源位规格</label>
               <div class="agent-theme-pills" id="agentSizePills">
                 <button type="button" class="agent-pill active" data-size="banner">标准 Banner</button>
                 <button type="button" class="agent-pill" data-size="popup">电脑端弹窗</button>
@@ -451,11 +439,15 @@
                 <button type="button" class="agent-pill" data-size="strip">电脑端通栏</button>
               </div>
             </div>
+            <div class="agent-field agent-text-field"><label for="agentTitleInput">主标题</label><input type="text" class="agent-input" id="agentTitleInput" value="重阳雅集好课季" /></div>
+            <div class="agent-field agent-text-field"><label for="agentSubInput">副标题</label><input type="text" class="agent-input" id="agentSubInput" value="书法 · 声乐 · 茶艺名师限时领" /></div>
+            <div class="agent-field agent-text-field"><label for="agentCtaInput">按钮文案</label><input type="text" class="agent-input" id="agentCtaInput" value="立即参与" /></div>
+
           </div>
 
           <div class="agent-canvas">
             <div id="agentLivePreview"></div>
-            <div style="font-size:12px;color:var(--ui-muted);" id="agentComplianceNote">✓ 已通过适老化字号校验（主标 ≥ 44px） · 透明底 C4D 无缝融合</div>
+            <div id="agentComplianceNote" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -593,7 +585,7 @@
     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
 
-  <script src="./hongsong-ad-design.js?v=17"></script>
+  <script src="./hongsong-ad-design.js?v=18"></script>
   <script src="./data/site-works.js?v=4"></script>
 </body>
 </html>

@@ -411,14 +411,14 @@
   // 7. Section 05 — Interactive Hongsong Design Agent Workbench
   // =========================================================================
   const agentThemes = {
-    autumn: { name: "重阳雅集", banner: "./assets/hongsong-ad/banner_autumn.png?v=4", popup: "./assets/hongsong-ad/popup_pc_autumn.png?v=4", poster: "./assets/hongsong-ad/popup_mb_autumn.png?v=4", strip: "./assets/hongsong-ad/strip_autumn.png?v=4", title: "金秋重阳雅集节", sub: "最高可领 3 节名师体验课" },
-    vocal: { name: "声乐好课", banner: "./assets/hongsong-ad/banner_vocal.png?v=2", popup: "./assets/hongsong-ad/popup_pc_vocal.png?v=3", poster: "./assets/hongsong-ad/popup_mb_vocal.png", strip: "./assets/hongsong-ad/strip_vocal.png?v=4", title: "声乐暑期大促", sub: "每周五免费领名师声乐试听课" },
-    spring: { name: "立春踏青", banner: "./assets/hongsong-ad/banner_spring.png?v=2", popup: "./assets/hongsong-ad/popup_pc_spring.png?v=3", poster: "./assets/hongsong-ad/popup_mb_spring.png?v=4", strip: "./assets/hongsong-ad/strip_spring.png?v=4", title: "春日赏花旅拍季", sub: "同龄结伴慢慢游 · 摄影名师跟拍" },
-    dragonboat: { name: "端午安康", banner: "./assets/hongsong-ad/banner_spring.png?v=2", popup: "./assets/hongsong-ad/popup_pc_spring.png?v=3", poster: "./assets/hongsong-ad/popup_mb_spring.png?v=4", strip: "./assets/hongsong-ad/strip_spring.png?v=4", title: "端午安康节气礼", sub: "手作香囊 · 养生茶艺节日专题课" },
-    midautumn: { name: "中秋团圆", banner: "./assets/hongsong-ad/banner_autumn.png?v=4", popup: "./assets/hongsong-ad/popup_pc_autumn.png?v=4", poster: "./assets/hongsong-ad/popup_mb_autumn.png?v=4", strip: "./assets/hongsong-ad/strip_autumn.png?v=4", title: "中秋团圆雅集夜", sub: "线上赏月 K 歌房 · 名师声乐课" },
-    winter: { name: "冬至暖冬", banner: "./assets/hongsong-ad/banner_autumn.png?v=4", popup: "./assets/hongsong-ad/popup_pc_autumn.png?v=4", poster: "./assets/hongsong-ad/popup_mb_autumn.png?v=4", strip: "./assets/hongsong-ad/strip_autumn.png?v=4", title: "冬至暖冬养生课", sub: "居家八段锦 · 冬季养生食疗课" },
+    autumn: {name:"重阳雅集",title:"重阳雅集好课季",sub:"书法 · 声乐 · 茶艺名师限时领"},
+    vocal: {name:"声乐好课",title:"零基础声乐好课",sub:"名师逐句带唱 · 0元试听"},
+    spring: {name:"立春踏青",title:"春日赏花旅拍季",sub:"同龄结伴慢慢游 · 摄影名师跟拍"},
+    dragonboat: {name:"端午安康",title:"端午安康节气礼",sub:"手作香囊 · 养生茶艺专题课"},
+    midautumn: {name:"中秋团圆",title:"中秋团圆雅集夜",sub:"线上赏月 · 名师声乐课"},
+    winter: {name:"冬至暖冬",title:"冬至暖冬养生课",sub:"居家八段锦 · 冬季养生食疗课"},
   };
-
+  const sizeNames = {banner:"标准 Banner",popup:"电脑端弹窗",poster:"移动端弹窗",strip:"电脑端通栏"};
   let currentTheme = "autumn";
   let currentSize = "banner";
   const agentTitleInput = document.getElementById("agentTitleInput");
@@ -426,47 +426,56 @@
   const agentCtaInput = document.getElementById("agentCtaInput");
   const agentLivePreview = document.getElementById("agentLivePreview");
   const agentComplianceNote = document.getElementById("agentComplianceNote");
+  agentLivePreview.innerHTML = '<div class="agent-preview-art"><img class="agent-preview-visual" alt=""><div class="agent-preview-copy"><span class="agent-preview-brand">红松兴趣课</span><strong class="agent-preview-title"></strong><span class="agent-preview-sub"></span><span class="agent-preview-cta"></span></div></div>';
+  const previewArt = agentLivePreview.firstElementChild;
+  const previewVisual = previewArt.querySelector(".agent-preview-visual");
+  const previewTitle = previewArt.querySelector(".agent-preview-title");
+  const previewSub = previewArt.querySelector(".agent-preview-sub");
+  const previewCta = previewArt.querySelector(".agent-preview-cta");
 
   function renderAgentPreview() {
     const t = agentThemes[currentTheme];
-    const title = agentTitleInput.value.trim() || t.title;
-    agentComplianceNote.textContent = title.length > 10
-      ? "⚠ 主标题超过 10 字，建议精简以保证中老年小屏单行可读性"
-      : `✓ 已调用 2K 商业级成品图（${t.name}） · 通过适老化字号与安全区校验`;
-
-    if (currentSize === "banner") {
-      agentLivePreview.innerHTML = `<div style="width:min(620px,100%);aspect-ratio:21/9;border-radius:14px;overflow:hidden;box-shadow:0 16px 36px rgba(20,36,72,0.16);"><img class="img-full-banner" src="${t.banner}" alt="${t.name} Banner" /></div>`;
-    } else if (currentSize === "popup") {
-      agentLivePreview.innerHTML = `<div style="width:min(440px,100%);aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px rgba(20,36,72,0.16);"><img class="img-bleed-pc" src="${t.popup}" alt="${t.name} 电脑端弹窗" /></div>`;
-    } else if (currentSize === "poster") {
-      agentLivePreview.innerHTML = `<div style="width:255px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px rgba(20,36,72,0.16);"><img class="img-bleed-mb" src="${t.poster}" alt="${t.name} 移动端弹窗" /></div>`;
-    } else {
-      agentLivePreview.innerHTML = `<div style="width:min(680px,100%);aspect-ratio:8/1;border-radius:12px;overflow:hidden;box-shadow:0 14px 30px rgba(20,36,72,0.15);"><img class="img-full-banner" src="${t.strip}" alt="${t.name} 电脑端通栏" /></div>`;
+    const title = agentTitleInput.value.trim();
+    const themeChanged = previewArt.dataset.theme !== currentTheme;
+    previewArt.dataset.theme = currentTheme;
+    previewArt.dataset.size = currentSize;
+    if (themeChanged) {
+      previewVisual.src = "./assets/hongsong-ad/t_" + currentTheme + ".png";
+      previewVisual.alt = t.name + " C4D 视觉";
     }
+    previewTitle.textContent = title;
+    previewSub.textContent = agentSubInput.value.trim();
+    previewCta.textContent = agentCtaInput.value.trim();
+    previewTitle.hidden = !title;
+    previewSub.hidden = !previewSub.textContent;
+    previewCta.hidden = !previewCta.textContent;
+    agentComplianceNote.textContent = t.name + " · " + sizeNames[currentSize] + (title.length > 10 ? " · 建议精简主标题" : "");
   }
 
-  document.querySelectorAll("#agentThemePills .agent-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#agentThemePills .agent-pill").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentTheme = btn.dataset.theme;
-      agentTitleInput.value = agentThemes[currentTheme].title;
-      agentSubInput.value = agentThemes[currentTheme].sub;
-      renderAgentPreview();
+  function bindAgentPills(selector, onSelect) {
+    const buttons = Array.from(document.querySelectorAll(selector));
+    buttons.forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        onSelect(btn);
+        renderAgentPreview();
+      });
     });
+  }
+  bindAgentPills("#agentThemePills .agent-pill", btn => {
+    currentTheme = btn.dataset.theme;
+    agentTitleInput.value = agentThemes[currentTheme].title;
+    agentSubInput.value = agentThemes[currentTheme].sub;
   });
-
-  document.querySelectorAll("#agentSizePills .agent-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#agentSizePills .agent-pill").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentSize = btn.dataset.size;
-      renderAgentPreview();
-    });
+  bindAgentPills("#agentSizePills .agent-pill", btn => {
+    currentSize = btn.dataset.size;
   });
-
-  [agentTitleInput, agentSubInput, agentCtaInput].forEach((el) => el.addEventListener("input", renderAgentPreview));
-  document.getElementById("btnAgentFullscreen").addEventListener("click", (e) => {
+  [agentTitleInput, agentSubInput, agentCtaInput].forEach(el => el.addEventListener("input", renderAgentPreview));
+  document.getElementById("btnAgentFullscreen").addEventListener("click", e => {
     const fs = document.getElementById("agentEmbedCard").classList.toggle("is-fullscreen");
     e.target.textContent = fs ? "退出全屏" : "全屏体验";
   });
