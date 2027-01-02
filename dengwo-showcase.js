@@ -90,29 +90,22 @@ export function renderDengwoShowcaseHtml() {
           <img src="${heroPlate.src}" alt="${heroPlate.alt}" width="1920" height="1080" style="aspect-ratio:16/9" loading="eager" decoding="async" />
         </figure>
 
-        <div class="dw-intro">
-          <div class="dw-intro-inner">
-            <div class="dw-intro-head">
-              <span class="dw-intro-kicker">等我 · 城市足迹</span>
-              <h3 class="dw-intro-headline">走到现场，才算到过。</h3>
-              <p class="dw-intro-sub">走近一点，听见这座城。把真实抵达的街角光影、3D 微缩地标与现场留声装进口袋。</p>
+        <div class="dw-intro" style="position:relative;overflow:hidden;background:#ffffff;padding:clamp(44px,5.2vw,76px) clamp(28px,5.5vw,76px) clamp(48px,5.6vw,84px);border-top:none;border-bottom:1px solid rgba(20,24,31,0.06);">
+          <svg aria-hidden="true" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice"
+            style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+            <g fill="none" stroke="rgba(46, 110, 230, 0.24)" stroke-width="1.6">
+              <circle cx="530" cy="655" r="440" />
+              <circle cx="965" cy="-45" r="410" />
+              <circle cx="1185" cy="560" r="320" />
+            </g>
+          </svg>
+          <div style="position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(260px,28vw,390px);">
+            <div>
+              <span style="display:inline-flex;align-items:center;padding:8px 22px;border-radius:999px;border:1px solid rgba(20,24,31,0.16);background:rgba(255,255,255,0.86);font-size:14px;font-weight:500;color:#222832;letter-spacing:0.04em;">视觉与体验</span>
             </div>
-            <div class="dw-pillars">
-              <article class="dw-pillar">
-                <span class="dw-pillar-num">01</span>
-                <h4 class="dw-pillar-title">真实抵达</h4>
-                <p class="dw-pillar-desc">走进地标 350 米范围内触发感应，亲脚踏上那条街才算真正点亮。</p>
-              </article>
-              <article class="dw-pillar">
-                <span class="dw-pillar-num">02</span>
-                <h4 class="dw-pillar-title">3D 地标徽章</h4>
-                <p class="dw-pillar-desc">每座城市地标定制独立微缩 3D 雕塑，点亮即可收入专属图鉴。</p>
-              </article>
-              <article class="dw-pillar">
-                <span class="dw-pillar-num">03</span>
-                <h4 class="dw-pillar-title">留声卡片</h4>
-                <p class="dw-pillar-desc">在日落海风与老电车旁录下一段 30 秒语音，留给下一个路过的人。</p>
-              </article>
+            <div style="max-width:820px;margin-top:clamp(72px,11vw,148px);">
+              <h3 style="margin:0 0 18px;font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:-0.015em;line-height:1.35;color:#14181f;">等我 · 城市地标点亮与留声小程序</h3>
+              <p style="margin:0;font-size:clamp(14px,1.25vw,16px);font-weight:400;line-height:1.85;color:#7a828f;">在产品设计中，我们把“走到现场，才算到过”的仪式感真正还给城市漫游：亲脚走进地标 350 米范围内触发点亮感应，用独立微缩 3D 徽章定格街角光影，把日落海风与老电车旁的 30 秒现场留声装进口袋，留给下一个路过这里的人。</p>
             </div>
           </div>
         </div>
