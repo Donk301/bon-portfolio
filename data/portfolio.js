@@ -58,24 +58,24 @@ export const PORTFOLIO_DATA = {
       metrics: [],
       narrative: {
         overview: {
-          zh: '在产品设计中，审美从不是用来装饰功能的表皮，而是建立信任、消解认知噪音的第一道秩序。',
-          en: 'In product design, aesthetics is never surface decoration—it is the first order of trust and clarity.',
+          zh: '在产品设计中，审美不是功能的装饰层，而是建立信任的第一道秩序。',
+          en: 'In product design, aesthetics is never a decorative veneer—it is the first order of trust.',
         },
         challenge: {
-          zh: '多数移动端产品容易陷入两个极端：要么为了效率堆砌强刺激与噪音，要么为了视觉炫技牺牲可用性与节奏。',
-          en: 'Most mobile products fall into two traps: noisy high-stimulation clutter for short-term metrics, or visual gimmicks that break usability.',
+          zh: '多数移动端产品死于两个极端：要么用高噪点、强刺激换短期转化，要么沉迷视觉炫技、牺牲效率与节奏。',
+          en: 'Most mobile products fail at two extremes: noisy high-stimulation clutter for short-term metrics, or visual gimmicks that break clarity and rhythm.',
         },
         approach: {
-          zh: '面对不同代际与场景——无论是服务千万级用户的银龄品质生活产品，还是强调年轻潮流质感的移动端 App——我都拒绝套用刻板模板：用克制的层级收敛复杂路径，用一线视觉质感承载真实情绪，让每一次交互都直接、自然、值得停留。',
-          en: 'Across distinct audiences—from 10M+ user senior lifestyle apps to youth-oriented, trend-forward mobile products—I reject clichés, distilling complexity into effortless hierarchy and refined visual craft.',
+          zh: '无论是千万级用户的银龄品质生活产品，还是面向年轻人的潮流 App，我都拒绝套用刻板标签——用克制的层级收敛复杂路径，用一线质感承载产品主张。',
+          en: 'From 10M+ user senior lifestyle products to trend-forward youth apps, I reject stereotypes—distilling complex journeys through restrained hierarchy and flagship visual craft.',
         },
         outcome: {
           zh: '覆盖 0→千万级核心产品线，沉淀高辨识度移动端视觉体系与体验标杆。',
           en: 'Delivered flagship mobile visual systems and benchmark user experiences scaling from 0 to 10M+ users.',
         },
         closing: {
-          zh: '最终，好的移动端设计从不需要解释自己——它让用户忘记界面的存在，只记住使用时的从容与愉悦。',
-          en: 'Ultimately, great mobile design never needs to explain itself—it lets the interface recede, leaving only ease and delight.',
+          zh: '真正成熟的界面从不靠喧哗证明存在，它只用精准的秩序，让体验自然发生。',
+          en: 'Mature interfaces never shout for attention—they rely on precise order so the experience unfolds effortlessly.',
         },
       },
       media: [
