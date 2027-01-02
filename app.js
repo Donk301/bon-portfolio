@@ -1,4 +1,4 @@
-import { PORTFOLIO_DATA } from './data/portfolio.js?v=140';
+import { PORTFOLIO_DATA } from './data/portfolio.js?v=141';
 import { renderHongsongSoiaCase, bindHongsongSoiaInteractions } from './soia-case.js?v=121';
 import { renderDengwoShowcaseHtml, bindDengwoShowcaseInteractions } from './dengwo-showcase.js?v=23';
 
@@ -717,270 +717,264 @@ function renderHero() {
 
 function renderAppDesignAnimatedHero() {
   return `
-    <div class="app-hero-stage" role="img" aria-label="克制秩序 · 让体验自然流动 — APP设计移动端产品与视觉体系">
+    <div class="app-hero-stage" role="img" aria-label="克制秩序，让体验自然流动 — APP设计移动端产品与视觉体系">
       <style>
         .app-hero-stage {
           position: relative;
           width: 100%;
           aspect-ratio: 16 / 9;
           overflow: hidden;
-          background: #ffffff;
+          background: linear-gradient(155deg, #FBFBFD 0%, #F4F5F7 62%, #EFEFF2 100%);
           font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
           -webkit-font-smoothing: antialiased;
           user-select: none;
         }
-        /* Ethereal dual-tone studio aurora in upper-right (hinting at Shiguang Mint + Dengwo Azure) */
-        .app-hero-aurora {
-          position: absolute;
-          right: -6%;
-          top: -28%;
-          width: 62%;
-          height: 82%;
-          border-radius: 50%;
-          background:
-            radial-gradient(ellipse 56% 58% at 58% 42%, rgba(78, 224, 166, 0.24) 0%, rgba(78, 224, 166, 0.08) 46%, rgba(78, 224, 166, 0) 76%),
-            radial-gradient(ellipse 52% 54% at 32% 56%, rgba(64, 144, 246, 0.14) 0%, rgba(64, 144, 246, 0) 72%);
-          filter: blur(22px);
-          animation: appHeroAurora 11s ease-in-out infinite alternate;
-          pointer-events: none;
-        }
-        /* Lower blueprint grid + extending geometric lines & arcs */
-        .app-hero-lines {
+        /* Subtle Swiss architectural column hairlines */
+        .app-hero-grid {
           position: absolute;
           inset: 0;
-          width: 100%;
-          height: 100%;
+          background-image:
+            linear-gradient(90deg, rgba(16, 19, 24, 0.032) 1px, transparent 1px),
+            linear-gradient(180deg, rgba(16, 19, 24, 0.024) 1px, transparent 1px);
+          background-size: 12.5% 100%, 100% 25%;
           pointer-events: none;
         }
-        .app-hero-horizon {
-          stroke: rgba(20, 24, 31, 0.06);
-          stroke-width: 1;
-          stroke-dasharray: 1920;
-          stroke-dashoffset: 1920;
-          animation: appHeroDrawH 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
-        }
-        .app-hero-arc {
-          fill: none;
-          stroke: rgba(62, 198, 152, 0.34);
-          stroke-width: 1.35;
-          stroke-linecap: round;
-          stroke-dasharray: 1400;
-          stroke-dashoffset: 1400;
-          animation: appHeroDrawArc 2.4s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.25s) forwards;
-        }
-        .app-hero-arc-blue {
-          stroke: rgba(54, 128, 232, 0.24);
-        }
-        /* Continuous traveling light pulse along the hero arc */
-        .app-hero-pulse {
-          fill: none;
-          stroke: rgba(54, 208, 154, 0.72);
-          stroke-width: 2;
-          stroke-linecap: round;
-          stroke-dasharray: 90 1310;
-          stroke-dashoffset: 1400;
-          animation: appHeroPulse 7.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) 1.4s infinite;
-        }
-        .app-hero-pulse-b {
-          stroke: rgba(54, 128, 232, 0.62);
-          animation-duration: 9.2s;
-          animation-delay: 2.2s;
-        }
-        .app-hero-node {
-          opacity: 0;
-          transform-origin: center;
-          animation: appHeroNodeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 1.1s) forwards;
-        }
-        /* Editorial typography block */
-        .app-hero-copy {
+        /* Precision monochrome optical dial cropped gracefully on right */
+        .app-hero-dial {
           position: absolute;
-          left: 6.4%;
-          top: 33%;
-          width: 86%;
-          z-index: 4;
+          right: -11%;
+          top: 50%;
+          width: 56%;
+          aspect-ratio: 1 / 1;
+          transform: translateY(-50%);
+          pointer-events: none;
+          opacity: 0;
+          animation: appHeroDialIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
         }
-        .app-hero-kicker-row {
+        .app-hero-dial svg {
+          width: 100%;
+          height: 100%;
+          display: block;
+        }
+        .app-hero-ring-rot {
+          transform-origin: 400px 400px;
+          animation: appHeroSpin 72s linear infinite;
+        }
+        .app-hero-arc-sweep {
+          transform-origin: 400px 400px;
+          animation: appHeroSpin 18s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+        .app-hero-arc-rev {
+          transform-origin: 400px 400px;
+          animation: appHeroSpinRev 28s linear infinite;
+        }
+        /* Editorial typography layout */
+        .app-hero-inner {
+          position: relative;
+          z-index: 4;
+          height: 100%;
+          padding: 6.2% 6.4% 5.4%;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .app-hero-top {
           display: flex;
           align-items: center;
-          gap: clamp(10px, 1.3vw, 18px);
-          margin-bottom: clamp(14px, 2vw, 28px);
+          justify-content: space-between;
           opacity: 0;
-          transform: translateY(10px);
-          animation: appHeroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-        }
-        .app-hero-slashes {
-          display: inline-flex;
-          gap: clamp(4px, 0.5vw, 7px);
-          align-items: center;
-        }
-        .app-hero-slash {
-          display: block;
-          width: clamp(5px, 0.65vw, 9px);
-          height: clamp(14px, 1.9vw, 26px);
-          transform: skewX(-18deg);
-          border-radius: 1px;
-        }
-        .app-hero-slash-1 {
-          background: #14181f;
-        }
-        .app-hero-slash-2 {
-          background: #d3d9e2;
-          animation: appHeroSlashGlow 5.4s ease-in-out 1.4s infinite;
+          transform: translateY(8px);
+          animation: appHeroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
         }
         .app-hero-kicker {
+          display: inline-flex;
+          align-items: center;
+          gap: clamp(8px, 0.9vw, 13px);
           font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: clamp(9px, 0.92vw, 13px);
+          font-size: clamp(9px, 0.84vw, 12px);
           letter-spacing: 0.18em;
           text-transform: uppercase;
-          color: #8c95a4;
+          color: #6B7280;
+        }
+        .app-hero-live-dot {
+          width: clamp(5px, 0.45vw, 7px);
+          height: clamp(5px, 0.45vw, 7px);
+          border-radius: 50%;
+          background: #14181F;
+        }
+        .app-hero-year {
+          font-family: 'JetBrains Mono', ui-monospace, monospace;
+          font-size: clamp(9px, 0.82vw, 11.5px);
+          letter-spacing: 0.16em;
+          color: rgba(16, 19, 24, 0.36);
+        }
+        .app-hero-center {
+          max-width: 72%;
         }
         .app-hero-title {
           margin: 0;
-          font-size: clamp(22px, 4.15vw, 62px);
+          font-size: clamp(24px, 4.4vw, 66px);
           font-weight: 500;
-          letter-spacing: -0.025em;
-          line-height: 1.2;
-          display: flex;
-          flex-wrap: wrap;
-          align-items: baseline;
-          gap: 0.18em;
+          letter-spacing: -0.03em;
+          line-height: 1.18;
+          color: #101318;
         }
-        .app-hero-seg {
-          display: inline-block;
+        .app-hero-line {
+          display: block;
           overflow: hidden;
-          vertical-align: bottom;
         }
-        .app-hero-seg > span {
+        .app-hero-line > span {
           display: inline-block;
-          transform: translateY(105%);
+          transform: translateY(108%);
           opacity: 0;
-          animation: appHeroWordIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.25s) forwards;
+          animation: appHeroWordIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.2s) forwards;
         }
         .app-hero-muted {
-          color: #a4adb9;
+          color: #969FA9;
           font-weight: 400;
-        }
-        .app-hero-dot {
-          color: #3ec698;
-          font-weight: 600;
-          animation: appHeroDotBreath 4.8s ease-in-out 1.8s infinite;
-        }
-        .app-hero-strong {
-          color: #14181f;
-          font-weight: 500;
-          position: relative;
         }
         .app-hero-sub {
-          margin-top: clamp(10px, 1.5vw, 22px);
-          font-size: clamp(11px, 1.22vw, 17px);
+          margin-top: clamp(12px, 1.6vw, 24px);
+          font-size: clamp(11px, 1.18vw, 16.5px);
           font-weight: 400;
-          letter-spacing: 0.03em;
-          color: #7c8594;
+          letter-spacing: 0.02em;
+          color: #6B7280;
           opacity: 0;
-          transform: translateY(12px);
-          animation: appHeroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
+          transform: translateY(10px);
+          animation: appHeroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
         }
-        /* Quiet architectural metadata bottom-right */
-        .app-hero-meta {
+        /* Bottom precision hairline + traveling glint + chapter index */
+        .app-hero-foot {
+          display: flex;
+          flex-direction: column;
+          gap: clamp(12px, 1.5vw, 22px);
+        }
+        .app-hero-rule-wrap {
+          position: relative;
+          width: 100%;
+          height: 1px;
+          background: rgba(16, 19, 24, 0.09);
+          overflow: hidden;
+          transform-origin: left center;
+          transform: scaleX(0);
+          animation: appHeroRuleIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+        }
+        .app-hero-rule-glint {
           position: absolute;
-          right: 5.5%;
-          bottom: 7.5%;
+          top: 0;
+          left: -18%;
+          width: 18%;
+          height: 100%;
+          background: linear-gradient(90deg, rgba(16,19,24,0) 0%, rgba(16,19,24,0.62) 50%, rgba(16,19,24,0) 100%);
+          animation: appHeroGlint 6.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) 1.6s infinite;
+        }
+        .app-hero-meta-row {
           display: flex;
           align-items: center;
-          gap: clamp(10px, 1.2vw, 18px);
-          font-family: 'JetBrains Mono', ui-monospace, monospace;
-          font-size: clamp(8.5px, 0.8vw, 11.5px);
-          letter-spacing: 0.14em;
-          color: rgba(20, 24, 31, 0.34);
+          justify-content: space-between;
+          font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+          font-size: clamp(9px, 0.85vw, 12px);
+          letter-spacing: 0.1em;
+          color: #555D68;
           opacity: 0;
-          animation: appHeroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
-          z-index: 4;
+          transform: translateY(8px);
+          animation: appHeroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
         }
-        @keyframes appHeroAurora {
-          0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.88; }
-          100% { transform: translate3d(-3.5%, 4%, 0) scale(1.09); opacity: 1; }
+        .app-hero-chapters {
+          display: inline-flex;
+          align-items: center;
+          gap: clamp(14px, 2vw, 28px);
         }
-        @keyframes appHeroDrawH {
-          to { stroke-dashoffset: 0; }
+        .app-hero-ch {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
         }
-        @keyframes appHeroDrawArc {
-          to { stroke-dashoffset: 0; }
+        .app-hero-ch b {
+          color: #101318;
+          font-weight: 600;
         }
-        @keyframes appHeroPulse {
-          0%   { stroke-dashoffset: 1400; opacity: 0; }
-          12%  { opacity: 1; }
-          82%  { opacity: 1; }
-          100% { stroke-dashoffset: -120; opacity: 0; }
+        @keyframes appHeroDialIn {
+          from { opacity: 0; transform: translateY(-50%) scale(0.95); }
+          to   { opacity: 1; transform: translateY(-50%) scale(1); }
         }
-        @keyframes appHeroNodeIn {
-          from { opacity: 0; transform: scale(0.5); }
-          to   { opacity: 1; transform: scale(1); }
+        @keyframes appHeroSpin {
+          from { transform: rotate(0deg); }
+          to   { transform: rotate(360deg); }
+        }
+        @keyframes appHeroSpinRev {
+          from { transform: rotate(360deg); }
+          to   { transform: rotate(0deg); }
         }
         @keyframes appHeroWordIn {
-          from { transform: translateY(105%); opacity: 0; }
+          from { transform: translateY(108%); opacity: 0; }
           to   { transform: translateY(0); opacity: 1; }
         }
         @keyframes appHeroFadeUp {
-          from { opacity: 0; transform: translateY(12px); }
+          from { opacity: 0; transform: translateY(10px); }
           to   { opacity: 1; transform: translateY(0); }
         }
-        @keyframes appHeroSlashGlow {
-          0%, 100% { background: #d3d9e2; }
-          50%      { background: #3ec698; }
+        @keyframes appHeroRuleIn {
+          to { transform: scaleX(1); }
         }
-        @keyframes appHeroDotBreath {
-          0%, 100% { opacity: 0.85; }
-          50%      { opacity: 1; }
+        @keyframes appHeroGlint {
+          0%   { left: -18%; opacity: 0; }
+          15%  { opacity: 1; }
+          85%  { opacity: 1; }
+          100% { left: 108%; opacity: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .app-hero-stage *, .app-hero-aurora {
+          .app-hero-stage * {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
-            stroke-dashoffset: 0 !important;
           }
-          .app-hero-pulse { display: none; }
+          .app-hero-dial { transform: translateY(-50%) !important; }
+          .app-hero-rule-glint { display: none; }
         }
       </style>
-      <div class="app-hero-aurora" aria-hidden="true"></div>
-      <svg class="app-hero-lines" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <!-- Precision horizontal editorial baseline -->
-        <line class="app-hero-horizon" x1="0" y1="686" x2="1920" y2="686" />
-        <!-- Vertical structural rule -->
-        <line class="app-hero-arc app-hero-arc-blue" style="--d:0.35s" x1="1120" y1="686" x2="1120" y2="1080" />
-        <!-- Diagonal architectural construction lines -->
-        <line class="app-hero-arc" style="--d:0.22s" x1="168" y1="686" x2="554" y2="1080" />
-        <line class="app-hero-arc" style="--d:0.34s" x1="946" y1="686" x2="554" y2="1080" />
-        <!-- Sweeping geometric compass arcs -->
-        <path class="app-hero-arc" style="--d:0.42s" d="M 30 1070 C 260 1018 408 864 468 686" />
-        <path class="app-hero-arc app-hero-arc-blue" style="--d:0.54s" d="M 1114 686 C 1178 936 1384 1094 1662 1080 C 1784 1074 1872 1034 1938 972" />
-        <path class="app-hero-arc" style="--d:0.68s" d="M 1420 686 C 1510 520 1712 426 1940 442" />
-        <!-- Continuous luminous pulses gliding along the primary arcs -->
-        <path class="app-hero-pulse" d="M 30 1070 C 260 1018 408 864 468 686" />
-        <path class="app-hero-pulse app-hero-pulse-b" d="M 1114 686 C 1178 936 1384 1094 1662 1080 C 1784 1074 1872 1034 1938 972" />
-        <!-- Subtle precision intersection nodes -->
-        <circle class="app-hero-node" style="--d:1.05s" cx="468" cy="686" r="4" fill="#ffffff" stroke="#3ec698" stroke-width="1.6" />
-        <circle class="app-hero-node" style="--d:1.25s" cx="1120" cy="686" r="4" fill="#ffffff" stroke="#3680e8" stroke-width="1.6" />
-      </svg>
-      <div class="app-hero-copy">
-        <div class="app-hero-kicker-row">
-          <span class="app-hero-slashes">
-            <i class="app-hero-slash app-hero-slash-1"></i>
-            <i class="app-hero-slash app-hero-slash-2"></i>
-          </span>
-          <span class="app-hero-kicker">Mobile Product &amp; Visual System</span>
-        </div>
-        <h1 class="app-hero-title">
-          <span class="app-hero-seg"><span class="app-hero-muted" style="--d:0.22s">克制秩序</span></span>
-          <span class="app-hero-seg"><span class="app-hero-dot" style="--d:0.34s">·</span></span>
-          <span class="app-hero-seg"><span class="app-hero-strong" style="--d:0.42s">让体验自然流动</span></span>
-        </h1>
-        <p class="app-hero-sub">移动端信息架构、微动效物理与视觉体系实践</p>
+      <div class="app-hero-grid" aria-hidden="true"></div>
+      <div class="app-hero-dial" aria-hidden="true">
+        <svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="400" cy="400" r="356" stroke="#101318" stroke-opacity="0.07" stroke-width="1" />
+          <circle cx="400" cy="400" r="276" stroke="#101318" stroke-opacity="0.06" stroke-width="1" />
+          <circle cx="400" cy="400" r="192" stroke="#101318" stroke-opacity="0.055" stroke-width="1" />
+          <line x1="400" y1="24" x2="400" y2="776" stroke="#101318" stroke-opacity="0.045" stroke-width="1" />
+          <line x1="24" y1="400" x2="776" y2="400" stroke="#101318" stroke-opacity="0.045" stroke-width="1" />
+          <g class="app-hero-ring-rot">
+            <circle cx="400" cy="400" r="316" stroke="#101318" stroke-opacity="0.14" stroke-width="6" stroke-dasharray="1.5 24" />
+          </g>
+          <g class="app-hero-arc-sweep">
+            <circle cx="400" cy="400" r="276" stroke="#101318" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="150 1600" stroke-linecap="round" />
+          </g>
+          <g class="app-hero-arc-rev">
+            <circle cx="400" cy="400" r="192" stroke="#101318" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="90 1200" stroke-linecap="round" />
+          </g>
+          <circle cx="400" cy="400" r="4" fill="#101318" fill-opacity="0.26" />
+        </svg>
       </div>
-      <div class="app-hero-meta" aria-hidden="true">
-        <span>01 拾光公园</span>
-        <span>/</span>
-        <span>02 等我</span>
+      <div class="app-hero-inner">
+        <div class="app-hero-top">
+          <span class="app-hero-kicker"><i class="app-hero-live-dot"></i>MOBILE PRODUCT &amp; VISUAL SYSTEMS</span>
+          <span class="app-hero-year">2024 — 2026</span>
+        </div>
+        <div class="app-hero-center">
+          <h1 class="app-hero-title">
+            <span class="app-hero-line"><span class="app-hero-muted" style="--d:0.18s">克制秩序，</span></span>
+            <span class="app-hero-line"><span style="--d:0.32s">让体验自然流动。</span></span>
+          </h1>
+          <p class="app-hero-sub">移动端信息架构、微动效物理与千万级视觉体系实践</p>
+        </div>
+        <div class="app-hero-foot">
+          <div class="app-hero-rule-wrap"><div class="app-hero-rule-glint"></div></div>
+          <div class="app-hero-meta-row">
+            <div class="app-hero-chapters">
+              <span class="app-hero-ch"><b>01</b> 拾光公园 · 0→10M+</span>
+              <span class="app-hero-ch"><b>02</b> 等我 · 城市地标</span>
+            </div>
+            <span>SELECTED WORKS</span>
+          </div>
+        </div>
       </div>
     </div>`;
 }

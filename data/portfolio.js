@@ -79,7 +79,7 @@ export const PORTFOLIO_DATA = {
         },
       },
       media: [
-        { src: 'assets/hongsong-xuetang/shiguang-park-part1-1920.png' },
+        { src: 'assets/hongsong-xuetang/shiguang-park-part1-1920.png?v=2' },
         {
           type: 'video',
           src: 'assets/hongsong-xuetang/shiguang-feed-loop.mp4',
