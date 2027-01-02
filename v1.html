@@ -54,6 +54,7 @@
       document.documentElement.classList.add('v2-case-mode');
     }
   </script>
+  <link rel="stylesheet" href="./case-navigation.css?v=1" />
 </head>
 <body>
   <!-- Architectural 1.5px Scroll Progress Hairline -->
@@ -274,18 +275,10 @@
 
   <!-- U-D-L Style Full-Screen Editorial Case Study Overlay -->
   <div class="udl-modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" inert>
-    <header class="udl-modal-nav">
-      <button type="button" class="udl-modal-back" id="modalBackBtn">
-        <span class="nav-brand-en">Bon</span>
-        <span class="nav-brand-zh" data-i18n="modal.backToWorks">← 返回作品</span>
-      </button>
-      <span class="udl-modal-meta mono" id="modalMetaTop"></span>
-      <button type="button" class="udl-modal-close" id="modalCloseBtn" aria-label="关闭">
-        <span data-i18n="modal.closeText">关闭</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
+    <header class="udl-modal-nav work-page-nav" aria-label="作品导航">
+      <button type="button" class="work-page-back" id="modalBackBtn"><span data-i18n="modal.backToWorks">← 返回作品</span></button>
+      <span id="modalMetaTop" hidden></span>
+      <button type="button" id="modalCloseBtn" hidden aria-label="关闭"></button>
     </header>
     <article class="udl-modal-scroll" id="modalSheet" tabindex="-1">
       <div id="modalBody"></div>
