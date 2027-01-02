@@ -1015,15 +1015,6 @@
           const t = reduced.matches ? 0 : Math.max(0, (now - startTime) * .001);
           if (t >= 1.21 || reduced.matches) intro = false;
           const scatter = intro ? (1 - clamp((t - .14) / .59)) ** 3 : 0;
-          // The dot hits its baseline at 680 + 360/2 ms.
-          const pulse = intro && t > .86 ? (t - .86) / .34 : 0;
-          let originX, originY;
-          if (pulse) {
-            const bounds = canvas.getBoundingClientRect();
-            const mark = dot.getBoundingClientRect();
-            originX = mark.left + mark.width / 2 - bounds.left;
-            originY = mark.bottom - bounds.top;
-          }
           ctx.globalAlpha = intro ? clamp(t / .32) : 1;
           smoothRx += (targetRx - smoothRx) * 0.055;
           smoothRy += (targetRy - smoothRy) * 0.055;
@@ -1120,14 +1111,6 @@
                 const radius = scatter * (32 + 95 * seeds[(idx + 7) % seeds.length]);
                 drawX += Math.cos(angle) * radius;
                 drawY += Math.sin(angle) * radius;
-              }
-              if (pulse) {
-                const dx = homeX - originX, dy = homeY - originY;
-                const dist = Math.hypot(dx, dy) || 1;
-                const phase = clamp((pulse - (dist - originY + h) / (w + h)) * 2.2);
-                const bump = 11 * Math.sin(phase * Math.PI) * (1 - clamp(pulse) ** 4);
-                drawX += dx / dist * bump;
-                drawY += dy / dist * bump;
               }
               const bucket = imgData[p4 + 1] > 120 ? accentRects : mainRects;
               bucket.push(drawX - dotBase * 0.5, drawY - dotBase * 0.5, dotBase, dotBase);
