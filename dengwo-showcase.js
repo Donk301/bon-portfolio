@@ -75,24 +75,7 @@ export function renderDengwoShowcaseHtml() {
 
   return `
     <section class="dw-showcase" data-dw-showcase aria-label="等我小程序 UI 设计展示">
-      <div class="dw-route">
-        <span class="dw-stop"><sup>01</sup>拾光公园</span>
-        <div class="dw-track" aria-hidden="true">
-          <svg viewBox="0 0 720 80" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="dw-ink" x1="0" x2="1" y1="0" y2="0">
-                <stop stop-color="#38c995"/><stop offset=".55" stop-color="#649ed2"/><stop offset="1" stop-color="#286aed"/>
-              </linearGradient>
-            </defs>
-            <path d="M0 40 C182 40 211 42 288 50 C413 62 399 5 359 16 C319 27 363 70 454 50 S621 40 720 40"
-              pathLength="1" vector-effect="non-scaling-stroke" fill="none" stroke="url(#dw-ink)" stroke-width="1.45"/>
-          </svg>
-          <svg class="dw-flight" viewBox="0 0 32 32" fill="#306ee6">
-            <path d="M2 8.8 30 2 19.5 30l-5-11.1L26 6.2 11.8 16z"/>
-          </svg>
-        </div>
-        <h2 class="dw-stop"><sup>02</sup>等我</h2>
-      </div>
+      <h2 class="dw-part">Part2</h2>
 
       <div class="dw-stack">
         <figure class="dw-plate dw-plate--hero">
@@ -141,32 +124,6 @@ export function bindDengwoShowcaseInteractions(root) {
   const videos = [...(root?.querySelectorAll('[data-dw-motion] video') || [])];
   if (!videos.length || !window.IntersectionObserver) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const route = root.querySelector('.dw-route');
-  let arrival;
-  if (route && !reduced.matches && route.animate) {
-    const line = route.querySelector('.dw-track path');
-    const plane = route.querySelector('.dw-flight');
-    const draw = line.animate(
-      [{strokeDashoffset: 1}, {strokeDashoffset: 0}],
-      {duration: 940, easing: 'cubic-bezier(.32,0,.25,1)', fill: 'backwards'}
-    );
-    line.style.strokeDasharray = '1 1';
-    const land = plane.animate(
-      [{opacity: 0, translate: '-9px 3px'}, {opacity: 1, translate: '0 0'}],
-      {duration: 260, delay: 690, easing: 'ease-out', fill: 'backwards'}
-    );
-    draw.pause();
-    land.pause();
-    arrival = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      arrival.disconnect();
-      for (const animation of [draw, land]) {
-        if (reduced.matches) animation.cancel();
-        else animation.play();
-      }
-    });
-    arrival.observe(route);
-  }
   const visibility = new Map(videos.map((v) => [v, false]));
   function syncOne(video) {
     if (visibility.get(video) && !document.hidden && !reduced.matches) {
@@ -191,7 +148,6 @@ export function bindDengwoShowcaseInteractions(root) {
   const cleanup = new MutationObserver(() => {
     if (videos.some((v) => v.isConnected)) return;
     observer.disconnect();
-    arrival?.disconnect();
     cleanup.disconnect();
     reduced.removeEventListener('change', syncAll);
     document.removeEventListener('visibilitychange', syncAll);
