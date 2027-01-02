@@ -77,36 +77,23 @@
     if (!footer || footer.dataset.mounted === id) return;
     footer.dataset.mounted = id;
     const work = resolve(id), i = works.indexOf(work);
-    const previous = i > 0 ? works[i - 1] : null;
     const next = i >= 0 && i < works.length - 1 ? works[i + 1] : null;
-    const link = (item, direction) => {
-      const a = document.createElement('a');
-      a.className = 'work-footer-link work-footer-' + direction;
-      a.href = item ? item.href : home;
-      const label = document.createElement('span');
-      label.textContent = item ? item.title : '作品集';
-      const arrow = document.createElement('span');
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = direction === 'prev' ? '←' : '→';
-      a.setAttribute('aria-label', (item ? (direction === 'prev' ? '上一个作品：' : '下一个作品：') + item.title : '返回作品集'));
-      if (direction === 'prev') a.append(arrow, label); else a.append(label, arrow);
-      return a;
-    };
+    const nextLink = document.createElement('a');
+    nextLink.className = 'work-footer-link work-footer-next';
+    nextLink.href = next ? next.href : home;
+    const label = document.createElement('span');
+    label.textContent = next ? next.title : '作品集';
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '→';
+    nextLink.setAttribute('aria-label', next ? '下一个作品：' + next.title : '返回作品集');
+    nextLink.append(label, arrow);
     const top = document.createElement('button');
     top.className = 'work-footer-top';
     top.type = 'button';
     top.textContent = '返回顶部 ↑';
     top.addEventListener('click', () => scrollTarget?.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
-    const center = document.createElement('div');
-    center.className = 'work-footer-center';
-    const homeLink = document.createElement('a');
-    homeLink.className = 'work-footer-link work-footer-home';
-    homeLink.href = home;
-    homeLink.textContent = '作品集';
-    homeLink.setAttribute('aria-label', '返回作品集');
-    center.append(homeLink, top);
-    const empty = () => document.createElement('span');
-    footer.replaceChildren(previous ? link(previous, 'prev') : empty(), center, next ? link(next, 'next') : empty());
+    footer.replaceChildren(top, nextLink);
   }
   window.BON_SITE = { works, home, resolve, redirectLegacy, mountFooter };
   document.addEventListener('DOMContentLoaded', () => {
