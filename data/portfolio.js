@@ -79,12 +79,6 @@ export const PORTFOLIO_DATA = {
         },
       },
       media: [
-        {
-          type: 'video',
-          src: 'assets/hongsong-xuetang/shiguang-reel.mp4',
-          poster: 'assets/hongsong-xuetang/shiguang-reel-poster.jpg',
-          alt: '拾光公园 · 移动端产品与交互动效展示',
-        },
         { src: 'assets/hongsong-xuetang/shiguang-park-master-1920.png?v=7' },
         { type: 'dengwo-showcase' },
       ],
