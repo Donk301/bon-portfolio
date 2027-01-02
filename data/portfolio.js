@@ -79,7 +79,7 @@ export const PORTFOLIO_DATA = {
         },
       },
       media: [
-        { src: 'assets/hongsong-xuetang/shiguang-park-master-1920.png?v=4' },
+        { src: 'assets/hongsong-xuetang/shiguang-park-master-1920.png?v=5' },
         { type: 'dengwo-showcase' },
       ],
     },
