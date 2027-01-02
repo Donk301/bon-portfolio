@@ -42,7 +42,7 @@ export function renderHongsongSoiaCase(footerHtml) {
       }
       .udl-ed-title {
         font-size: clamp(28px, 3.1vw, 44px);
-        font-weight: 400;
+        font-weight: 600;
         line-height: 1.34;
         letter-spacing: -0.02em;
         color: var(--ink, #161618);
