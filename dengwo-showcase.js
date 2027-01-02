@@ -50,6 +50,13 @@ export function renderDengwoShowcaseHtml() {
         aria-label="漫游印记 · 卡片交互动效"
         poster="./assets/dengwo-ui/memory-poster.jpg"
         src="./assets/dengwo-ui/memory-loop.mp4"></video>
+    </figure>
+    <figure class="dw-plate" data-dw-motion>
+      <video muted loop playsinline preload="none" width="1920" height="1080"
+        style="display:block;width:100%;height:auto"
+        aria-label="周末海风漫游 · 卡片与徽章交互动效"
+        poster="./assets/dengwo-ui/weekend-poster.jpg"
+        src="./assets/dengwo-ui/weekend-loop.mp4"></video>
     </figure>`;
   const heroPlate = PLATES[0];
   const restPlates = PLATES.slice(1);
@@ -114,29 +121,36 @@ export function renderDengwoShowcaseHtml() {
 }
 
 export function bindDengwoShowcaseInteractions(root) {
-  const video = root?.querySelector('[data-dw-motion] video');
-  if (!video || !window.IntersectionObserver) return;
+  const videos = [...(root?.querySelectorAll('[data-dw-motion] video') || [])];
+  if (!videos.length || !window.IntersectionObserver) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false;
-  function sync() {
-    if (visible && !document.hidden && !reduced.matches) {
+  const visibility = new Map(videos.map((v) => [v, false]));
+  function syncOne(video) {
+    if (visibility.get(video) && !document.hidden && !reduced.matches) {
       video.muted = true;
       video.play().catch(() => {});
-    } else video.pause();
+    } else {
+      video.pause();
+    }
   }
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= 0.3;
-    sync();
+  function syncAll() {
+    videos.forEach(syncOne);
+  }
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      visibility.set(entry.target, entry.intersectionRatio >= 0.3);
+      syncOne(entry.target);
+    }
   }, { threshold: [0, 0.3] });
-  observer.observe(video);
-  reduced.addEventListener('change', sync);
-  document.addEventListener('visibilitychange', sync);
+  videos.forEach((v) => observer.observe(v));
+  reduced.addEventListener('change', syncAll);
+  document.addEventListener('visibilitychange', syncAll);
   const cleanup = new MutationObserver(() => {
-    if (video.isConnected) return;
+    if (videos.some((v) => v.isConnected)) return;
     observer.disconnect();
     cleanup.disconnect();
-    reduced.removeEventListener('change', sync);
-    document.removeEventListener('visibilitychange', sync);
+    reduced.removeEventListener('change', syncAll);
+    document.removeEventListener('visibilitychange', syncAll);
   });
   cleanup.observe(root, {childList: true, subtree: true});
 }
