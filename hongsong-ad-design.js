@@ -585,48 +585,8 @@
   renderMaterials();
 
   // =========================================================================
-  // 9. Planned Section & 10. Dark Demo
+  // 9. Dark Demo
   // =========================================================================
-  const plannedMap = {
-    hero: { name: "节气头图", variants: [{ title: "居中聚焦型 · 单一节气", desc: "适合重阳/中秋等强仪式感节点，透明底 C4D 主视觉居中放大。" }, { title: "左右分栏型 · 课程促销", desc: "适合声乐/书法等需强调利益点与倒计时的营销页。" }], tags: ["用途：首屏定调", "场景：24 节气 / 大促", "形式：透明底 C4D + 大字标题"], fields: ["节气主视觉 ID", "主标题 (≤8字)", "活动时间角标"], rule: "固定结构：顶部安全边距 + 主副标题 + 1 组透明底 C4D 主视觉；Agent 根据节气自动匹配柔和色板。" },
-    course: { name: "课程介绍", variants: [{ title: "单品深挖型 · 体验课", desc: "大字号提炼 3 个核心收获，配 1 张名师示范图。" }, { title: "多品合集型 · 节气专题", desc: "双列展示声乐、书法、茶艺、旅拍 4 大热门品类。" }], tags: ["用途：激发兴趣", "场景：拉新 / 专题页", "形式：图文卡片"], fields: ["课程名称", "C4D 品类图标", "适合人群标签"], rule: "固定结构：图标 + 粗体课名 + 一句话收获；严禁超过 2 行小字说明。" },
-    benefit: { name: "阶梯权益", variants: [{ title: "礼券卡包型 · 松果福利", desc: "突出金额与免费试听节数，高识别卡片。" }, { title: "对比清单型 · 会员权益", desc: "清晰列出免费版与红松会员专属特权差异。" }], tags: ["用途：促进转化", "场景：节气福利 / 会员", "形式：权益卡片"], fields: ["核心利益数字", "截止时间", "领取状态"], rule: "固定结构：左侧数字放大突出，右侧简述使用门槛，确保中老年一眼看懂。" },
-    teacher: { name: "名师背书", variants: [{ title: "单师特写型 · 公开课", desc: "突出讲师资质、教龄与亲和力肖像。" }, { title: "师资矩阵型 · 综合专题", desc: "横向滑动展示各学科明星讲师。" }], tags: ["用途：建立信任", "场景：新课首发", "形式：人物背书卡"], fields: ["讲师姓名", "核心头衔", "教学风格关键词"], rule: "固定结构：肖像圆角裁剪 + 最多 2 条核心资历。" },
-    review: { name: "学员口碑", variants: [{ title: "同龄故事型 · 作品展示", desc: "展示退休学员书法/声乐前后变化。" }, { title: "精选语录型 · 好评墙", desc: "3 条大字号真实感言配年龄与城市标签。" }], tags: ["用途：消除顾虑", "场景：转化临门一脚", "形式：口碑卡片"], fields: ["学员称呼与年龄", "学习周期", "真实感言"], rule: "固定结构：引用引号 + 大号正文 + 学员头像标签。" },
-    cta: { name: "行动入口", variants: [{ title: "吸底胶囊型 · 随时报名", desc: "固定底部高对比胶囊按钮。" }, { title: "双入口型 · 电话 + 微信", desc: "兼顾电话咨询与微信一键报名的中老年用户。" }], tags: ["用途：收口转化", "场景：全页面通用", "形式：高对比按钮"], fields: ["主按钮文案", "辅助提示文案"], rule: "固定结构：按钮高度 ≥ 48px，全圆角，文字字号 ≥ 16px Bold。" },
-  };
-
-  let activeComp = "hero";
-  let activeVariant = 0;
-
-  function renderPlanned() {
-    const item = plannedMap[activeComp];
-    const vWrap = document.getElementById("plannedVariants");
-    document.getElementById("drawerRuleTitle").textContent = `${item.name} · 组件规则`;
-    document.getElementById("drawerRuleBody").textContent = item.rule;
-
-    vWrap.innerHTML = item.variants.map((v, i) => `<button type="button" class="variant-card" data-var-idx="${i}" aria-pressed="${i === activeVariant}"><div style="font-size:13px;font-weight:600;color:var(--ui-text);">${v.title}</div><div style="font-size:11.5px;color:var(--ui-muted);margin-top:4px;">${v.desc}</div></button>`).join("");
-    document.getElementById("plannedTags").innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">${item.tags.map((t) => `<span class="pill-badge">${t}</span>`).join("")}</div><div style="font-size:11.5px;color:var(--ui-muted);margin-bottom:6px;">调用后自动填入字段 →</div><div style="display:flex;flex-direction:column;gap:6px;">${item.fields.map((f) => `<div style="background:var(--ui-bg);padding:8px 10px;border-radius:8px;font-size:12px;font-weight:500;">${f}</div>`).join("")}</div>`;
-    document.getElementById("plannedAssembly").innerHTML = `<div style="background:var(--ui-bg);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;"><div style="padding:10px;border-radius:8px;background:${activeComp === "hero" ? "var(--ui-selected)" : "#fff"};border:1px solid ${activeComp === "hero" ? "var(--ui-active-border)" : "var(--ui-border)"};font-size:11.5px;font-weight:600;">01 节气头图</div><div style="padding:10px;border-radius:8px;background:${activeComp === "course" || activeComp === "benefit" ? "var(--ui-selected)" : "#fff"};border:1px solid ${activeComp === "course" || activeComp === "benefit" ? "var(--ui-active-border)" : "var(--ui-border)"};font-size:11.5px;font-weight:600;">02–03 ${item.variants[activeVariant].title}</div><div style="padding:10px;border-radius:8px;background:${activeComp === "teacher" || activeComp === "review" ? "var(--ui-selected)" : "#fff"};border:1px solid ${activeComp === "teacher" || activeComp === "review" ? "var(--ui-active-border)" : "var(--ui-border)"};font-size:11.5px;font-weight:600;">04–05 信任与口碑区</div><div style="padding:10px;border-radius:8px;background:${activeComp === "cta" ? "var(--ui-selected)" : "#fff"};border:1px solid ${activeComp === "cta" ? "var(--ui-active-border)" : "var(--ui-border)"};font-size:11.5px;font-weight:600;">06 行动入口</div></div>`;
-
-    vWrap.querySelectorAll("[data-var-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => { activeVariant = Number(btn.dataset.varIdx); renderPlanned(); });
-    });
-  }
-
-  document.querySelectorAll("#plannedTabs [data-comp]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#plannedTabs [data-comp]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      activeComp = btn.dataset.comp;
-      activeVariant = 0;
-      renderPlanned();
-    });
-  });
-  document.querySelectorAll("[data-drawer-toggle]").forEach((btn) => {
-    btn.addEventListener("click", () => document.getElementById(btn.dataset.drawerToggle).classList.toggle("open"));
-  });
-  renderPlanned();
-
   const demoSteps = [
     { label: "01 / 05 · 小红松对话确认需求", prompt: "帮我做一套「重阳雅集」节气活动物料，推广声乐和书法免费体验课", bubbles: [{ role: "user", text: "下周重阳节，需要一套红松「重阳雅集」节气广告，覆盖 App Banner、弹窗和专题页。" }, { role: "agent", text: "收到！已识别为【节气大促 + 兴趣名师课】场景，自动匹配柔和杏橘金与天青蓝双色板，开始生成透明底 C4D..." }], preview: `<div style="text-align:center;color:#9ba1b0;font-size:13px;"><div style="font-size:28px;margin-bottom:8px;">✦</div>正在解析红松节气标签与适老化版式参数...</div>` },
     { label: "02 / 05 · 自动生成透明底 C4D 节气主视觉", prompt: "调用 Nano Banana 3 生成透明底重阳凉亭 + 茶壶 + 折扇 + 金色松果徽章", bubbles: [{ role: "agent", text: "已按 04 号校准规范生成透明底 C4D 软陶主视觉：无底板、光影柔和、边缘清晰。" }], preview: `<img class="c4d-cutout" src="assets/fast/2c5a604e15204e.webp" alt="透明底 C4D" style="max-height:250px;" />` },
