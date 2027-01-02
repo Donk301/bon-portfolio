@@ -40,34 +40,34 @@ const PLATES = [
 export function renderDengwoShowcaseHtml() {
   const mapReel = `
     <figure class="dw-plate" data-dw-motion>
-      <video muted loop playsinline preload="none" width="1920" height="1080"
-        style="display:block;width:100%;height:auto"
+      <video muted loop playsinline preload="metadata" width="1920" height="1080"
+        style="display:block;width:100%;height:auto;aspect-ratio:16/9"
         aria-label="等我 · 地图探索与 3D 地标点亮动效"
         poster="./assets/dengwo-ui/map-poster.jpg?v=4"
         src="./assets/dengwo-ui/map-loop.mp4?v=4"></video>
     </figure>`;
   const footprintsDuoReel = `
     <figure class="dw-plate" data-dw-motion>
-      <video muted loop playsinline preload="none" width="1920" height="1080"
-        style="display:block;width:100%;height:auto"
+      <video muted loop playsinline preload="metadata" width="1920" height="1080"
+        style="display:block;width:100%;height:auto;aspect-ratio:16/9"
         aria-label="35 枚足迹与星海湾广场现场留声 · 双机联动动效"
         poster="./assets/dengwo-ui/footprints-poster.jpg?v=3"
         src="./assets/dengwo-ui/footprints-loop.mp4?v=3"></video>
     </figure>`;
   const motionReels = `
     <figure class="dw-plate" data-dw-motion>
-      <video muted loop playsinline preload="none" width="1920" height="1080"
-        style="display:block;width:100%;height:auto"
+      <video muted loop playsinline preload="metadata" width="1920" height="1080"
+        style="display:block;width:100%;height:auto;aspect-ratio:16/9"
         aria-label="漫游印记 · 卡片交互动效"
         poster="./assets/dengwo-ui/memory-poster.jpg"
         src="./assets/dengwo-ui/memory-loop.mp4"></video>
     </figure>
     <figure class="dw-plate" data-dw-motion>
-      <video muted loop playsinline preload="none" width="1920" height="1080"
-        style="display:block;width:100%;height:auto"
+      <video muted loop playsinline preload="metadata" width="1920" height="1080"
+        style="display:block;width:100%;height:auto;aspect-ratio:16/9"
         aria-label="周末海风漫游 · 卡片与徽章交互动效"
-        poster="./assets/dengwo-ui/weekend-poster.jpg"
-        src="./assets/dengwo-ui/weekend-loop.mp4"></video>
+        poster="./assets/dengwo-ui/weekend-poster.jpg?v=2"
+        src="./assets/dengwo-ui/weekend-loop.mp4?v=2"></video>
     </figure>`;
   const heroPlate = PLATES[0];
   const restPlates = PLATES.slice(1);
@@ -87,7 +87,7 @@ export function renderDengwoShowcaseHtml() {
 
       <div class="dw-stack">
         <figure class="dw-plate dw-plate--hero">
-          <img src="${heroPlate.src}" alt="${heroPlate.alt}" loading="eager" decoding="async" />
+          <img src="${heroPlate.src}" alt="${heroPlate.alt}" width="1920" height="1080" style="aspect-ratio:16/9" loading="eager" decoding="async" />
         </figure>
 
         <div class="dw-intro">
@@ -126,7 +126,7 @@ export function renderDengwoShowcaseHtml() {
                   ? footprintsDuoReel
                   : `
         <figure class="dw-plate" data-dw-plate="${plate.id}">
-          <img src="${plate.src}" alt="${plate.alt}" loading="lazy" decoding="async" />
+          <img src="${plate.src}" alt="${plate.alt}" width="1920" height="1080" style="aspect-ratio:16/9" loading="lazy" decoding="async" />
         </figure>
         ${plate.id === 'glass-dashboard' ? motionReels : ''}`
           )
@@ -154,10 +154,10 @@ export function bindDengwoShowcaseInteractions(root) {
   }
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      visibility.set(entry.target, entry.intersectionRatio >= 0.3);
+      visibility.set(entry.target, entry.intersectionRatio >= 0.15);
       syncOne(entry.target);
     }
-  }, { threshold: [0, 0.3] });
+  }, { threshold: [0, 0.15] });
   videos.forEach((v) => observer.observe(v));
   reduced.addEventListener('change', syncAll);
   document.addEventListener('visibilitychange', syncAll);
