@@ -82,6 +82,7 @@ const UI = {
 let lang = localStorage.getItem('bon-lang') || 'zh';
 let filter = 'all';
 let activeProjectId = null;
+const dedicatedCaseId = document.body.dataset.renderProject || '';
 let revealObserver = null;
 
 const $ = (s) => document.querySelector(s);
@@ -1931,12 +1932,18 @@ function renderMediaItem(item, title) {
 }
 
 function openModal(id, pushHistory = true) {
+  if (pushHistory && window.BON_SITE) {
+    const work = window.BON_SITE.resolve(id);
+    if (work && dedicatedCaseId !== id) { location.assign(work.href); return; }
+    if (work && dedicatedCaseId === id) return;
+    if (dedicatedCaseId && !work) { location.assign('./v1.html?legacy=1#work/' + encodeURIComponent(id)); return; }
+  }
   const list = PORTFOLIO_DATA.projects;
   const idx = list.findIndex((p) => p.id === id);
   if (idx === -1) return;
 
   activeProjectId = id;
-  if (pushHistory && window.location.hash !== `#work/${id}`) {
+  if (!dedicatedCaseId && pushHistory && window.location.hash !== `#work/${id}`) {
     window.history.pushState({ workId: id }, '', `#work/${id}`);
   }
 
@@ -1947,37 +1954,7 @@ function openModal(id, pushHistory = true) {
   const mainTitle = titleParts[0] || fullTitle;
   const subTitle = titleParts[1] || `${loc(p.categoryLabel)} · ${p.year}`;
 
-  const CASE_WORK_SEQUENCE = [
-    { id: 'hongsong-xuetang', label: 'APP设计' },
-    { id: 'hongsong-ad-design', label: '运营自动化Agent', href: './hongsong-ad-design.html' },
-    { id: 'hongsong-ai-design-system', label: '设计系统搭建AI' },
-    { id: 'hongsong-campaign', label: '运营活动视觉', href: './hongsong-campaign.html' },
-    { id: 'blade-of-blood', label: '3A视觉' },
-  ];
-  const seqIdx = CASE_WORK_SEQUENCE.findIndex((item) => item.id === id);
-  const nextWork = CASE_WORK_SEQUENCE[seqIdx === -1 ? 0 : (seqIdx + 1) % CASE_WORK_SEQUENCE.length];
-  const caseFooterHtml = `
-    <footer class="case-bottom-bar">
-      <div class="case-bottom-actions">
-        <button type="button" class="case-bottom-action" id="udlScrollTopBtn">
-          <span>返回顶部</span>
-          <span class="case-bottom-arrow arrow-up" aria-hidden="true">↑</span>
-        </button>
-        <span class="case-bottom-divider" aria-hidden="true"></span>
-        ${
-          nextWork.href
-            ? `<a class="case-bottom-action" id="udlNextWorkBtn" href="${nextWork.href}" title="下个作品：${nextWork.label}">
-                 <span>下个作品</span>
-                 <span class="case-bottom-arrow arrow-right" aria-hidden="true">→</span>
-               </a>`
-            : `<button type="button" class="case-bottom-action" id="udlNextWorkBtn" data-next-work="${nextWork.id}" title="下个作品：${nextWork.label}">
-                 <span>下个作品</span>
-                 <span class="case-bottom-arrow arrow-right" aria-hidden="true">→</span>
-               </button>`
-        }
-      </div>
-    </footer>
-  `;
+  const caseFooterHtml = `<footer class="work-case-footer" data-work-footer aria-label="作品导航"><a href="./#works">返回作品集</a></footer>`;
 
   $('#modalMetaTop').textContent = loc(p.categoryLabel);
   if (p.caseLayout === 'editorial-soia') {
@@ -2213,7 +2190,7 @@ function openModal(id, pushHistory = true) {
     });
   }
 
-  bindDengwoShowcaseInteractions(modalBody);
+  bindDengwoShowcaseInteractions($('#modalBody'));
 
   $$('[data-ms-root]').forEach((msRoot) => {
     const btns = Array.from(msRoot.querySelectorAll('[data-ms-idx]'));
@@ -2242,7 +2219,8 @@ function openModal(id, pushHistory = true) {
       const target = $(btn.getAttribute('data-soia-jump'));
       const sheetEl = $('#modalSheet');
       if (target && sheetEl) {
-        sheetEl.scrollTo({ top: Math.max(0, target.offsetTop - 72), behavior: 'smooth' });
+        if (dedicatedCaseId) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else sheetEl.scrollTo({ top: Math.max(0, target.offsetTop - 72), behavior: 'smooth' });
       }
     });
   });
@@ -2290,21 +2268,6 @@ function openModal(id, pushHistory = true) {
     };
     stepLoop();
   });
-
-  const scrollTopBtn = $('#udlScrollTopBtn');
-  if (scrollTopBtn) {
-    scrollTopBtn.addEventListener('click', () => {
-      $('#modalSheet').scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  const nextWorkBtn = $('#udlNextWorkBtn');
-  if (nextWorkBtn && nextWorkBtn.hasAttribute('data-next-work')) {
-    nextWorkBtn.addEventListener('click', () => {
-      openModal(nextWorkBtn.getAttribute('data-next-work'));
-      $('#modalSheet').scrollTop = 0;
-    });
-  }
 
   $$('[data-jump]').forEach((card) => {
     const jump = () => {
@@ -2703,6 +2666,9 @@ export const NavIcons = [
       stage.style.setProperty('--my', '0');
     });
   });
+
+  window.BON_SITE?.mountFooter($('#modalBody [data-work-footer]'), id, dedicatedCaseId ? window : $('#modalSheet'));
+  if (dedicatedCaseId) { observeReveals(); return; }
 
   // U-D-L auto-hiding floating modal topbar on scroll down / reveal on scroll up
   const sheet = $('#modalSheet');
@@ -3604,26 +3570,32 @@ function runIntroCurtain() {
   requestAnimationFrame(tick);
 }
 
-initTheme();
-renderAll();
-runIntroCurtain();
-bindEvents();
-
-const heroBon = $('#heroBon');
-if (heroBon) {
-  heroBon.addEventListener('click', () => {
-    heroBon.classList.remove('is-wave');
-    void heroBon.offsetWidth;
-    heroBon.classList.add('is-wave');
-    clearTimeout(heroBon._waveTimer);
-    heroBon._waveTimer = setTimeout(() => heroBon.classList.remove('is-wave'), 780);
-  });
+if (dedicatedCaseId) {
+  lang = 'zh';
+  openModal(dedicatedCaseId, false);
+} else {
+  initTheme();
+  renderAll();
+  runIntroCurtain();
+  bindEvents();
+  
+  const heroBon = $('#heroBon');
+  if (heroBon) {
+    heroBon.addEventListener('click', () => {
+      heroBon.classList.remove('is-wave');
+      void heroBon.offsetWidth;
+      heroBon.classList.add('is-wave');
+      clearTimeout(heroBon._waveTimer);
+      heroBon._waveTimer = setTimeout(() => heroBon.classList.remove('is-wave'), 780);
+    });
+  }
+  
+  initHeroCanvas();
+  initMagnetics();
+  initSketchbookTilt();
+  initDeepLink();
+  setupScrollSpy();
+  updateClock();
+  setInterval(updateClock, 30000);
+  
 }
-
-initHeroCanvas();
-initMagnetics();
-initSketchbookTilt();
-initDeepLink();
-setupScrollSpy();
-updateClock();
-setInterval(updateClock, 30000);

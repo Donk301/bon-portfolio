@@ -70,3 +70,56 @@ body[data-reel="brand"] .case-bottom-actions { flex-wrap: wrap; justify-content:
 @media (prefers-reduced-motion: reduce) {
   .work-page-nav, .work-page-nav .work-page-back { transition: none; }
 }
+
+/* Shared full-page case layout. Artwork remains the first visual at the top. */
+.work-detail-page .work-detail-content { display: block; width: 100%; margin: 0; padding: 0; }
+.work-detail-page .udl-modal-scroll { display: block; overflow: visible; }
+.work-detail-page .gradual-blur-overlay.is-visible { opacity: 1; visibility: visible; }
+/* One footer, aligned consistently beneath each project's content. */
+.work-case-footer {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(12px, 3vw, 40px);
+  width: 100%;
+  max-width: none;
+  margin: clamp(48px, 6vw, 80px) 0 0;
+  padding: clamp(24px, 4vw, 56px) clamp(20px, 5vw, 80px) 132px;
+  border-top: 1px solid rgba(30,30,32,.10);
+  color: #242426;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.work-case-footer .work-footer-link,
+.work-case-footer .work-footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: color .18s ease;
+}
+.work-footer-prev { justify-self: start; }
+.work-footer-next { justify-self: end; text-align: right; }
+.work-case-footer .work-footer-top { justify-self: center; color: #69696c; padding: 0; }
+.work-case-footer :is(a,button):hover { color: #777; }
+.work-case-footer :is(a,button):focus-visible { outline: 2px solid #222; outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 640px) {
+  .work-detail-page .udl-case-banner { margin: 0; width: 100%; border-radius: 0; }
+  .work-case-footer { gap: 12px; padding: 24px 20px 112px; font-size: 13px; }
+  .work-case-footer .work-footer-link { gap: 5px; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-case-footer :is(a,button) { transition: none; }
+}
+
+/* Icon-only back control, consistent across all work detail pages. */
+.work-page-nav .work-page-back { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+.work-page-nav .work-page-back svg { display: block; flex: 0 0 auto; }

@@ -820,6 +820,7 @@
 
   <div class="toast" id="kalanToast" role="status" aria-live="polite"></div>
 
+  <script src="./data/site-works.js?v=1"></script>
   <script>
     (function () {
       /* 1. Toast helper */
@@ -834,51 +835,14 @@
       }
 
       /* 2. Portfolio Rows */
-      const PROJECTS = [
-        {
-          title: 'APP设计',
-          meta: '给千万长辈做减法，比做加法难十倍',
-          href: './v1.html?from=v2#work/hongsong-xuetang',
-          cover: './assets/hongsong-xuetang/shiguang-park-cover-1920.png',
-        },
-        {
-          title: '运营自动化Agent',
-          meta: 'C4D 与多尺寸自动排版，准点下班的秘密武器',
-          href: './hongsong-ad-design.html',
-          cover: './assets/covers/cover-05-hongsong-ad-agent.png',
-        },
-        {
-          title: '设计系统搭建AI',
-          meta: '把组件库喂给 AI，让规范自己跑起来',
-          href: './v1.html?from=v2#work/hongsong-ai-design-system',
-          cover: './assets/covers/cover-01-design-skill.png',
-        },
-        {
-          title: '运营活动视觉',
-          meta: '兴趣课程 · 节日活动 · 全渠道运营物料',
-          href: './hongsong-campaign.html',
-          cover: './assets/hongsong-campaign/main-kv-16x9.jpg',
-        },
-        {
-          title: '品牌视觉',
-          meta: '品牌识别 · 三维标志延展 · 品牌传播',
-          href: './hongsong-brand.html',
-          cover: './assets/covers/cover-03-brand-cinema.png',
-        },
-        {
-          title: '3A视觉',
-          meta: '暗黑奇幻 3A，认真过一把游戏美术瘾',
-          href: './v1.html?from=v2#work/blade-of-blood',
-          cover: './assets/covers/cover-04-blade-of-blood.png',
-        },
-      ];
+      const PROJECTS = window.BON_SITE.works;
 
       const listEl = document.getElementById('kalanProjectsList');
 
       if (listEl) {
         listEl.innerHTML = PROJECTS.map(
           (p, i) => `
-          <div class="project-row" data-idx="${i}" role="button" tabindex="0">
+          <a class="project-row" data-idx="${i}" href="${p.href}">
             <span class="project-title">
               <span>${p.title}</span>
               <svg class="project-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -886,27 +850,9 @@
               </svg>
             </span>
             <span class="project-meta" data-prox>${p.meta}</span>
-          </div>`
+          </a>`
         ).join('');
 
-        listEl.querySelectorAll('.project-row').forEach((row) => {
-          const item = PROJECTS[Number(row.dataset.idx)];
-          const trigger = () => {
-            if (!item) return;
-            if (item.comingSoon) {
-              showToast('整理上传中 · Coming soon');
-            } else {
-              window.location.href = item.href;
-            }
-          };
-          row.addEventListener('click', trigger);
-          row.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              trigger();
-            }
-          });
-        });
       }
 
       /* Email: hover shows tooltip bubble, click directly copies address */

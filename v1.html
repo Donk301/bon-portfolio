@@ -49,12 +49,18 @@
   </noscript>
   <link rel="stylesheet" href="./styles.css?v=132" />
   <link rel="stylesheet" href="./dengwo-showcase.css?v=3" />
+  <script src="./data/site-works.js?v=1"></script>
   <script>
+    const oldWork = location.hash.startsWith('#work/') ? location.hash.slice(6).split('/')[0] : '';
+    if (!new URLSearchParams(location.search).has('legacy')) {
+      if (oldWork) window.BON_SITE.redirectLegacy(oldWork);
+      else location.replace(new URL('./' + (location.hash || '#works'), location.href).href);
+    }
     if (location.search.indexOf('from=v2') !== -1) {
       document.documentElement.classList.add('v2-case-mode');
     }
   </script>
-  <link rel="stylesheet" href="./case-navigation.css?v=1" />
+  <link rel="stylesheet" href="./case-navigation.css?v=3" />
 </head>
 <body>
   <!-- Architectural 1.5px Scroll Progress Hairline -->
@@ -335,6 +341,6 @@
   <!-- Minimal Floating Toast Pill -->
   <div class="site-toast mono" id="siteToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=162"></script>
+  <script type="module" src="./app.js?v=163"></script>
 </body>
 </html>
