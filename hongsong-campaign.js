@@ -683,7 +683,18 @@
   document.getElementById('lightboxClose').addEventListener('click', () => lb.close());
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 
-  // 7. Bottom Scroll-to-Top
+  // 7. Editorial "更多 +" Expandable Header Toggle
+  document.querySelectorAll('.udl-editorial-block').forEach((block) => {
+    const btn = block.querySelector('.udl-more-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const expanded = block.classList.toggle('is-expanded');
+      btn.setAttribute('aria-expanded', String(expanded));
+      btn.textContent = expanded ? '收起 −' : '更多 +';
+    });
+  });
+
+  // 8. Bottom Scroll-to-Top
   document.getElementById('caseScrollTopBtn')?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' });
   });

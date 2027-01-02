@@ -234,7 +234,7 @@ a { color: inherit; text-decoration: none; }
   object-fit: cover;
 }
 
-/* 2. Editorial Case Intro (1:1 Aligned with Design Skill & Case Studies) */
+/* 2. Editorial Case Intro (1:1 Aligned with APP设计 & Case Studies) */
 .udl-editorial-block {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -245,17 +245,23 @@ a { color: inherit; text-decoration: none; }
 }
 .udl-ed-title {
   margin: 0;
-  font-size: clamp(28px, 2.6vw, 40px);
+  font-size: clamp(26px, 2.35vw, 34px);
   font-weight: 400;
   line-height: 1.38;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
+.udl-collapse {
+  display: none;
+}
+.udl-editorial-block.is-expanded .udl-collapse {
+  display: block;
+}
 .udl-meta-stack {
-  margin-top: 28px;
+  margin-top: 36px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 .udl-meta-label {
   display: block;
@@ -269,20 +275,34 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.65;
   color: var(--ink);
 }
+.udl-ed-prose {
+  max-width: 560px;
+}
+.udl-ed-prose-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.udl-ed-prose-more {
+  margin-top: 24px;
+}
 .udl-ed-prose p {
-  margin: 0 0 18px;
-  font-size: 16px;
-  line-height: 1.85;
-  color: var(--ink-secondary);
+  margin: 0;
+  font-size: clamp(18px, 1.45vw, 22px);
+  font-weight: 400;
+  line-height: 1.72;
+  letter-spacing: -0.005em;
+  color: var(--ink);
 }
 .udl-more-toggle {
-  margin-top: 2px;
+  margin-top: 32px;
   border: none;
   background: transparent;
-  padding: 6px 0;
-  font-size: 13px;
+  padding: 4px 0;
+  font-size: 16px;
   font-weight: 400;
   color: var(--ink-muted);
+  cursor: pointer;
   transition: color 0.2s var(--ease);
 }
 .udl-more-toggle:hover {
