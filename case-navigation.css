@@ -123,3 +123,9 @@ body[data-reel="brand"] .case-bottom-actions { flex-wrap: wrap; justify-content:
 /* Icon-only back control, consistent across all work detail pages. */
 .work-page-nav .work-page-back { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
 .work-page-nav .work-page-back svg { display: block; flex: 0 0 auto; }
+
+/* Full-bleed case artwork, with all navigation reserved for the footer. */
+body[data-work-id] .work-page-nav { display: none !important; }
+.work-footer-center { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; text-align: center; }
+.work-case-footer .work-footer-home { font-weight: 500; }
+@media (max-width: 640px) { .work-footer-center { flex-direction: column; gap: 0; } }

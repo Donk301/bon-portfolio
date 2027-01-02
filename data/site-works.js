@@ -97,7 +97,16 @@
     top.type = 'button';
     top.textContent = '返回顶部 ↑';
     top.addEventListener('click', () => scrollTarget?.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
-    footer.replaceChildren(link(previous, 'prev'), top, link(next, 'next'));
+    const center = document.createElement('div');
+    center.className = 'work-footer-center';
+    const homeLink = document.createElement('a');
+    homeLink.className = 'work-footer-link work-footer-home';
+    homeLink.href = home;
+    homeLink.textContent = '作品集';
+    homeLink.setAttribute('aria-label', '返回作品集');
+    center.append(homeLink, top);
+    const empty = () => document.createElement('span');
+    footer.replaceChildren(previous ? link(previous, 'prev') : empty(), center, next ? link(next, 'next') : empty());
   }
   window.BON_SITE = { works, home, resolve, redirectLegacy, mountFooter };
   document.addEventListener('DOMContentLoaded', () => {
